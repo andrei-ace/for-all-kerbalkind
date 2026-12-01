@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fly two seasons of an alternate space race in Kerbal Space Program. Watch the films, explore the missions and download the campaign.">
+  <meta name="theme-color" content="#101619">
+  <title>For All Kerbalkind · Campaign Archive</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="archive.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#campaign">Skip to the campaign</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="mark" href="./" aria-label="For All Kerbalkind home"><span aria-hidden="true"></span>FOR ALL<br>KERBALKIND</a>
+      <nav aria-label="Main">
+        <a href="#campaign">Seasons</a>
+        <a href="#hangar">Hangar</a>
+        <a class="nav-download" href="#install">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <img class="hero-image" src="assets/pathfinder-ignition.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>A Kerbal Space Program campaign</p>
+          <h1 id="title">For All<br>Kerbalkind</h1>
+          <p class="hero-summary">Fly an alternate space race from the first Mun landing to a crewed outpost at Shackleton.</p>
+          <div class="actions">
+            <a class="button primary play" href="assets/season-2.mp4" data-film="2"><span aria-hidden="true"></span>Watch Season 2</a>
+            <a class="button quiet" href="#campaign">Explore the missions</a>
+          </div>
+        </div>
+        <p class="hero-caption"><strong>Pathfinder</strong> · NERVA ignition above Kerbin</p>
+      </div>
+    </section>
+
+    <section class="shell campaign" id="campaign" aria-labelledby="campaign-title">
+      <header class="section-heading">
+        <h2 id="campaign-title">The campaign</h2>
+        <p>Fly each chapter from the Scenarios menu, or work through the same flights in Career.</p>
+      </header>
+
+      <article class="season" id="season-1" aria-labelledby="season-1-title">
+        <div class="season-media">
+          <a class="poster" href="assets/season-1.mp4" data-film="1" aria-label="Play the Season 1 film">
+            <img src="assets/season-1.jpg" alt="The Soviet N1 lifting off from the Kerbal Space Center" width="1920" height="1080" loading="lazy">
+            <span class="poster-control"><i aria-hidden="true"></i>Play the film</span>
+          </a>
+        </div>
+        <div class="season-brief">
+          <p class="eyebrow"><span></span>Season 1</p>
+          <h3 id="season-1-title">The race to the Mun</h3>
+          <p>The Soviet N1 reaches for the first landing. Apollo follows, then a Saturn V carries the first permanent habitat to Shackleton.</p>
+          <ol class="missions">
+            <li><details><summary>Red Mun</summary><p>Launch the N1, descend in the LK, then rendezvous with the Soviet orbiter for the flight home.</p></details></li>
+            <li><details><summary>Apollo 11</summary><p>Fly the Saturn V from the pad, land Eagle and bring both spacecraft back together in Mun orbit.</p></details></li>
+            <li><details><summary>Jamestown</summary><p>Survey the polar shelf, deliver the habitat and put its detachable airlock into service.</p></details></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="season season-two" id="season-2" aria-labelledby="season-2-title">
+        <div class="season-media">
+          <a class="poster" href="assets/season-2.mp4" data-film="2" aria-label="Play the Season 2 film">
+            <img src="assets/season-2.jpg" alt="The original Jamestown habitat at Shackleton" width="1920" height="1080" loading="lazy">
+            <span class="poster-control"><i aria-hidden="true"></i>Play the film</span>
+          </a>
+        </div>
+        <div class="season-brief">
+          <p class="eyebrow"><span></span>Season 2</p>
+          <h3 id="season-2-title">The Jamestown Expansion</h3>
+          <p>The original habitat becomes the anchor of a larger base. A carrier-launched orbiter escorts the next shipment to the Mun.</p>
+          <ol class="missions">
+            <li><details><summary>Sea Dragon</summary><p>Launch offshore and deliver the power annex to the polar shelf.</p></details></li>
+            <li><details><summary>Jamestown Expansion</summary><p>Land the heavy power hall, rig the rover and lifting jib, then fit and staff a seven-berth wing.</p></details></li>
+            <li><details><summary>Pathfinder</summary><p>Release from the carrier, escort Sea Dragon 17 into Mun orbit and return the orbiter to the KSC runway.</p></details></li>
+            <li><details><summary>Apollo–Soyuz</summary><p>Dock in Kerbin orbit, exchange a visitor and bring both crews home.</p></details></li>
+            <li><details><summary>Jamestown Blackout</summary><p>Use the manual landing radar, reset the annex breaker on EVA and board the shelter with both rescuers.</p></details></li>
+          </ol>
+        </div>
+      </article>
+    </section>
+
+    <section class="hangar" id="hangar" aria-labelledby="hangar-title">
+      <div class="shell">
+        <header class="section-heading">
+          <h2 id="hangar-title">Inside the hangar</h2>
+          <p>The same vehicles and modular parts fly in the campaign and build in Sandbox.</p>
+        </header>
+        <div class="hangar-switch" aria-label="Hardware to inspect" hidden>
+          <button type="button" data-craft="pathfinder" aria-controls="pathfinder" aria-pressed="true">Pathfinder</button>
+          <button type="button" data-craft="jamestown" aria-controls="jamestown" aria-pressed="false">Jamestown</button>
+          <button type="button" data-craft="sea-dragon" aria-controls="sea-dragon" aria-pressed="false">Sea Dragon</button>
+        </div>
+        <figure class="dossier" id="pathfinder" data-dossier>
+          <img src="assets/carrier.jpg" alt="Pathfinder mounted above its four-engine aircraft carrier in flight" width="1600" height="900" loading="lazy">
+          <figcaption>
+            <p class="eyebrow"><span></span>Air-launched orbiter</p>
+            <h3>Pathfinder</h3>
+            <p>Two shoulder jets take over after release. The centerline NERVA handles orbital flight, and the cargo bay contains a standard docking port and articulated arm.</p>
+            <p>Three Sandbox saves let you try the relay, a refueling depot and the station junction.</p>
+          </figcaption>
+        </figure>
+        <figure class="dossier" id="jamestown" data-dossier>
+          <img src="assets/outpost.jpg" alt="The original habitat connected to the solar crown, corridors, laboratory and Power Hall" width="1600" height="900" loading="lazy">
+          <figcaption>
+            <p class="eyebrow"><span></span>Shackleton polar outpost</p>
+            <h3>Jamestown</h3>
+            <p>One solar-powered transporter and a detachable lifting jib place the rooms one at a time. The original habitat stays at the center of the expansion.</p>
+            <p>Practice surface refueling or drive the rover separately before starting the build.</p>
+          </figcaption>
+        </figure>
+        <figure class="dossier" id="sea-dragon" data-dossier>
+          <img src="assets/sea-dragon.jpg" alt="Sea Dragon lifting a lunar shipment out of Kerbin’s ocean" width="1920" height="1080" loading="lazy">
+          <figcaption>
+            <p class="eyebrow"><span></span>Offshore heavy lift</p>
+            <h3>Sea Dragon</h3>
+            <p>The ocean-launched freighter carries a 5 m core. The Heavy flights give the expansion hardware more room than the original Saturn V delivery.</p>
+            <p>The freight practice starts with five loaded stacks afloat and a crew rotation in Mun orbit.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell install" id="install" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">Fly both seasons</h2>
+        <p>Includes all eight scenarios, editor craft and six Sandbox practice saves. Use KSP 1.12.5 with Breaking Ground, ModuleManager, Contract Configurator and Harmony.</p>
+        <p>Extract the gameplay ZIP into KSP, then open <strong>Start Game › Scenarios</strong>.</p>
+        <p>For a preview upgrade, follow <strong>Install.txt</strong> in the ZIP to carry over your scenario progress.</p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="assets/FAMSeasons.zip" download>Download for KSP</a>
+        <a class="button quiet" href="https://github.com/andrei-ace/for-all-kerbalkind">View source on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="shell"><strong>For All Kerbalkind</strong><p>An unofficial fan campaign inspired by <em>For All Mankind</em>.</p></div></footer>
+
+  <dialog class="film" aria-labelledby="film-title">
+    <div class="film-heading"><h2 id="film-title">Campaign film</h2><form method="dialog"><button type="submit" autofocus>Close film</button></form></div>
+    <video controls playsinline preload="none" tabindex="0"></video>
+  </dialog>
+</body>
+</html>
