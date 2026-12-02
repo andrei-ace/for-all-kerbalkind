@@ -1,0 +1,33 @@
+For All Kerbalkind · Seasons 1 and 2
+
+Use Kerbal Space Program 1.12.5 with Breaking Ground, ModuleManager,
+Contract Configurator and its Harmony dependency. The mod was tested with
+ModuleManager 4.2.3 and Contract Configurator 2.14.0.
+
+First install
+
+Close KSP. Extract GameData, Ships and saves into the folder that contains
+KSP and merge the folders. Open Start Game > Scenarios and choose a chapter.
+The demos/season-2 folder holds six optional Sandbox saves and a separate
+Yard Assembly scenario. Copy Sandbox practice saves into an existing Sandbox
+save folder and load them in game. Copy Jamestown - Yard Assembly.sfs into
+saves/scenarios and start it from the Scenarios menu.
+
+Upgrading an existing install
+
+Back up saves/scenarios. Move your old GameData/FAMSeasons outside GameData
+before extracting the new archive. If you have the earlier Season 2
+preview, move the four old scenario .sfs templates and matching banners
+out of saves/scenarios and its banners folder. The table gives their
+names without extensions. Rename matching progress folders in
+saves/scenarios to the new names before extracting. If the new folder
+already exists, keep the old progress in the backup.
+
+Earlier preview                       Current scenario
+FAM S2.5 Jamestown Expansion          FAM S2.2 Jamestown Expansion
+FAM S2.2 Pathfinder                   FAM S2.3 Pathfinder
+FAM S2.3 Apollo-Soyuz                  FAM S2.4 Apollo-Soyuz
+FAM S2.4 Jamestown Blackout            FAM S2.5 Jamestown Blackout
+
+Project and flight guides
+https://github.com/andrei-ace/for-all-kerbalkind

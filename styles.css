@@ -80,16 +80,18 @@ details p { padding: 0 .45rem .8rem 0; color: var(--muted); }
 
 .hangar { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--panel); border-block: 1px solid var(--line); }
 .hangar-switch { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1.25rem; }
-.hangar-switch button { padding: .5rem .9rem; background: transparent; border: 1px solid #627078; font-weight: 700; }
-.hangar-switch button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--space); }
-.hangar-switch button:hover { border-color: var(--amber); }
+.hangar-switch a { padding: .5rem .9rem; background: transparent; border: 1px solid #627078; font-weight: 700; }
+.hangar-switch a[aria-current] { background: var(--amber); border-color: var(--amber); color: var(--space); }
+.hangar-switch a:hover { border-color: var(--amber); }
 .dossier { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; border: 1px solid var(--line); background: #0e1518; }
+.dossier[id] { scroll-margin-top: 1.5rem; }
 .dossier + .dossier { margin-top: 1.3rem; }
 .dossier img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .dossier figcaption { padding: clamp(1rem, 3.2vw, 2.7rem); }
 .install { display: grid; grid-template-columns: 1.45fr 1fr; align-items: end; gap: 2rem; padding-block: clamp(3.5rem, 8vw, 7rem); }
 .install p { margin-top: .75rem; color: var(--muted); }
 .install .actions { justify-content: end; }
+.inline-links a { color: var(--amber); text-decoration: underline; text-underline-offset: .15em; }
 .foot { border-top: 1px solid var(--line); padding-block: 1.4rem; color: var(--muted); }
 .foot .shell { display: flex; gap: .5rem 1.6rem; flex-wrap: wrap; justify-content: space-between; }
 .foot strong { color: var(--paper); }
@@ -101,6 +103,7 @@ details p { padding: 0 .45rem .8rem 0; color: var(--muted); }
 .film-heading button { background: transparent; border: 1px solid var(--line); padding: .34rem .68rem; white-space: nowrap; }
 .film-heading button:hover { border-color: var(--amber); }
 .film video { width: 100%; max-height: 79svh; aspect-ratio: 16 / 9; background: #05070a; }
+.film-file { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .65rem .9rem; color: var(--muted); }
 
 @media (max-width: 51rem) {
   .shell { width: calc(100% - 2.6rem); }
