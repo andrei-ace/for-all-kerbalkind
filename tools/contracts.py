@@ -148,7 +148,7 @@ def moon_landing(soviet):
             L3,
             None,
             "The first pilot to step onto the Mun will fly alone for the last few kilometres. Send two in the LOK, then move one into the LK.",
-            "Land an LK pilot, redock in Mun orbit and recover both crew on Kerbin.",
+            "Land an LK pilot, reunite by docking or EVA in Mun orbit and recover both crew on Kerbin.",
             "The LK crew is home after the Soviet landing.",
             40000,
             45000,
@@ -207,7 +207,7 @@ def moon_landing(soviet):
         )
     )
     c.child(group("Ascend", "Return the same lander to Mun orbit", state("ORBITING"), vessel=lander_key))
-    c.child(docking("Reunite", key, lander_key, "Dock the returning lander to the waiting orbiter"))
+    c.child(docking("Reunite", key, lander_key, "Reunite in Mun orbit by docking or EVA"))
     c.child(
         group(
             "BringThemHome",

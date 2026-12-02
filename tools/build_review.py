@@ -351,6 +351,8 @@ def configure(game, folder, bases):
                     node_at(cfg, "bottom", nodes[marker], joint_size)
             if ident in BOARDING:
                 BOARDING[ident].install(cfg)
+            if ident in {"famLOK", "famLK", "famApolloCM", "famLMAscent"}:
+                cfg.child(module("ModuleSAS", SASServiceLevel=0))
             cfg.write(folder / (ident + ".cfg"))
             configs[ident] = cfg
     for stage, ident in TAIL_FINS.items():

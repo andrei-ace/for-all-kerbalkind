@@ -125,6 +125,11 @@ PART
         dockUId = 0
         dockNodeIdx = 0
     }
+    MODULE
+    {
+        name = ModuleSAS
+        isEnabled = True
+    }
 }
 PART
 {

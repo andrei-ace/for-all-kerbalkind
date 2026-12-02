@@ -366,15 +366,23 @@ internal static class ScenarioSmoke
         lander.Vessel.Landed = false;
         lander.Vessel.Orbiting = true;
         lander.Vessel.Periapsis = 30000;
+        independentLander.Position = orbiter.Vessel.Position + new Vector3d(300, 0, 0);
         plan.Advance(frame);
         Expect(plan, prefix + 1);
         frame.Parts.Remove("descent");
         plan.Advance(frame);
         Expect(plan, prefix + 2);
-        lander.Vessel = orbiter.Vessel;
+        bool eva = plan.Mission == "red-mun";
+        if (eva)
+        {
+            independentLander.Loaded = orbiter.Vessel.Loaded = true;
+            independentLander.Position = orbiter.Vessel.Position + new Vector3d(25, 0, 0);
+        }
+        else lander.Vessel = orbiter.Vessel;
         plan.Advance(frame);
         Expect(plan, prefix + 3);
         orbiter.Crew = orbiter.Crew.Concat(lander.Crew).ToArray();
+        lander.Crew = Array.Empty<string>();
         if (survey)
         {
             plan.Advance(frame);
@@ -382,7 +390,7 @@ internal static class ScenarioSmoke
             orbiter.Core = true;
         }
         plan.Advance(frame);
-        Expect(plan, prefix + 4);
+        Expect(plan, prefix + (eva ? 5 : 4));
         lander.Vessel = independentLander;
         plan.Advance(frame);
         Expect(plan, prefix + 5);

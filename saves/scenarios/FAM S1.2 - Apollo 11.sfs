@@ -215,6 +215,12 @@ GAME
                     state = Ready
                     dockUId = 0
                 }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
+                }
                 RESOURCE
                 {
                     name = ElectricCharge
@@ -749,6 +755,12 @@ GAME
                 MODULE
                 {
                     name = RetractableLadder
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleSAS
                     isEnabled = True
                     stagingEnabled = True
                 }

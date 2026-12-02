@@ -211,6 +211,12 @@ GAME
                     state = Ready
                     dockUId = 0
                 }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
+                }
                 RESOURCE
                 {
                     name = ElectricCharge

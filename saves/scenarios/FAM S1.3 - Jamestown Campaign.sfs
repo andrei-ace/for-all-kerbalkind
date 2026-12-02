@@ -226,6 +226,12 @@ GAME
                     isEnabled = True
                     stagingEnabled = True
                 }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
+                }
                 RESOURCE
                 {
                     name = LiquidFuel
@@ -629,6 +635,12 @@ GAME
                     stagingEnabled = False
                     state = Ready
                     dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
                 }
                 RESOURCE
                 {
@@ -3707,6 +3719,12 @@ GAME
                     stagingEnabled = False
                     state = Ready
                     dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
                 }
                 RESOURCE
                 {

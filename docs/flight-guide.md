@@ -40,15 +40,17 @@ The table uses the VAB stage numbers. KSP removes empty stages as hardware drops
 
 Load **FAM S1 - N1-L3**. Put both Kerbals in the LOK and leave the LK empty. Lift off on Block A at stage 7. Stages 6 and 5 start Blocks B and V. The escape tower leaves with the first staging event after liftoff. Stage 4 starts Block G for the transfer and insertion. A low Mun parking orbit leaves a short return climb for the LK.
 
-Cut throttle before stage 3. It releases the LOK and LK from the spent transfer stage and arms their engines at zero throttle. Turn the LOK, select its nose port as the control point, and dock nose-to-nose with the LK. Transfer one Kerbal, undock, and briefly control the LOK until the orbit objective checks off. Keep the other Kerbal in orbit.
+Cut throttle before stage 3. It releases the LOK and LK from the spent transfer stage and arms their engines at zero throttle. Both cabins have basic SAS, even with an engineer at the controls. Match speeds and bring the cabins close. Transfer one Kerbal by EVA or dock nose-to-nose and use crew transfer. Undock if needed and briefly control the LOK until the orbit objective checks off. Keep the other Kerbal in orbit.
 
-Land the LK on its four-foot platform. Once touchdown registers, zero the throttle and stage away the platform. The orange total below staging shows the LK's remaining ascent delta-v. Throttle up after clearing the platform. Rendezvous with the LOK and move the pilot back to the return cabin. Undock and leave the LK in Mun orbit before the return burn. Follow the Kerbin recovery procedure below.
+For docking, choose **Control from Here** on your nose port and **Set as Target** on the other vessel’s port. Use SAS to hold attitude and RCS translation for the final approach.
+
+Land the LK on its four-foot platform. Once touchdown registers, zero the throttle and stage away the platform. The orange total below staging shows the LK's remaining ascent delta-v. Throttle up after clearing the platform. Rendezvous with the LOK and move the pilot back by docking or EVA. Leave the LK in Mun orbit before the return burn. Follow the Kerbin recovery procedure below.
 
 ## 2. Apollo 11
 
-Load **FAM S1 - Saturn V Apollo** with three Kerbals in the command module. Stages 6, 5 and 4 start the S-IC, S-II and S-IVB. Use the restartable S-IVB for transfer and insertion. At zero throttle, stage 3 exposes the LM, releases the two spacecraft, and arms their engines. Turn the command ship and dock with the LM. Transfer two Kerbals, undock and control the lone command pilot until the orbit objective registers.
+Load **FAM S1 - Saturn V Apollo** with three Kerbals in the command module. Stages 6, 5 and 4 start the S-IC, S-II and S-IVB. Use the restartable S-IVB for transfer and insertion. At zero throttle, stage 3 exposes the LM, releases the two spacecraft, and arms their engines. Transfer two Kerbals to the LM by docking or EVA. Leave the spacecraft separate and control the lone command pilot until the orbit objective registers.
 
-Land the LM, cut throttle and leave the descent stage on the surface at stage 2. Dock the ascent cabin to the waiting command ship and transfer both crew back. Undock the LM and use the service engine for the return. Follow the Kerbin recovery procedure below.
+Land the LM, cut throttle and leave the descent stage on the surface at stage 2. Rendezvous with the command ship and transfer both crew back by docking or EVA. Leave the LM in Mun orbit and use the service engine for the return. Follow the Kerbin recovery procedure below.
 
 ## 3. Jamestown Campaign
 
@@ -132,7 +134,7 @@ The in-flight **Mission Checklist** highlights the next objective and marks it c
 
 | Scenario | What the checklist verifies |
 | --- | --- |
-| Red Mun | Launch N1 from the pad, crew the LK in Mun orbit, land and redock, then bring both Kerbals home. |
+| Red Mun | Launch N1 from the pad, crew the LK in Mun orbit, land, then reunite by docking or EVA and bring both Kerbals home. |
 | Apollo 11 | Launch Saturn V, crew Eagle in Mun orbit, land and redock, then bring all three crew home. |
 | Jamestown Campaign | Bring back Falcon's core, land the habitat upright and powered within 1.2 km of the site, and park the two-seat crew beside it with rescue fuel. Fly the same LSAM to Osprey, refuel its service module, and bring Ellyn into Jamestown. |
 

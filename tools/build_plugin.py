@@ -84,6 +84,7 @@ def compile_plugin(game, dotnet):
             ],
             extra_sources=[
                 "src/StagingPolicy.cs",
+                "src/LunarCareer.cs",
                 "src/ScenarioPlan.cs",
                 "src/ScenarioObjectives.cs",
                 "src/CrewAppearance.cs",

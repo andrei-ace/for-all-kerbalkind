@@ -58,7 +58,7 @@ Watch the Soviet and American flights in KSP, from liftoff on Kerbin to a crewed
 
 | Mission | Starting point | Objective |
 | --- | --- | --- |
-| [Red Mun](saves/scenarios/FAM%20S1.1%20-%20Red%20Mun.sfs) | Soviet N1-L3 on the Kerbin launchpad, with two Kerbals aboard the LOK | Launch, land the LK, redock in Mun orbit, and recover both crew. |
+| [Red Mun](saves/scenarios/FAM%20S1.1%20-%20Red%20Mun.sfs) | Soviet N1-L3 on the Kerbin launchpad, with two Kerbals aboard the LOK | Launch, land the LK, reunite by docking or EVA, and recover both crew. |
 | [Apollo 11](saves/scenarios/FAM%20S1.2%20-%20Apollo%2011.sfs) | American Saturn V on the Kerbin launchpad, with three Kerbals aboard Columbia | Land two Kerbals in Eagle and return all three crew to Kerbin. |
 | [Jamestown Campaign](saves/scenarios/FAM%20S1.3%20-%20Jamestown%20Campaign.sfs) | Apollo 15’s Falcon on the Mun near Shackleton in daylight, with Endeavour, the habitat delivery stack, the LSAM, and Osprey in Mun orbit | Return a Shackleton core, deliver and crew the base, and use the same LSAM for the rescue. |
 

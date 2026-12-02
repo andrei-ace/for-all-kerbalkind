@@ -129,6 +129,11 @@ PART
         dockUId = 0
         dockNodeIdx = 0
     }
+    MODULE
+    {
+        name = ModuleSAS
+        isEnabled = True
+    }
 }
 PART
 {
@@ -588,6 +593,11 @@ PART
     MODULE
     {
         name = RetractableLadder
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleSAS
         isEnabled = True
     }
 }

@@ -284,7 +284,7 @@ namespace FAMSeasons
                             f["orbiter"].Vessel.Periapsis >= f["orbiter"].Vessel.Atmosphere)));
                 Add("orbiter", "Bring the lunar train to the Mun",
                     "Insert into Mun orbit. At zero throttle, stage to release both spacecraft and arm their engines. " +
-                    "Dock to board the lander, then undock.",
+                    "Board the lander by docking or EVA. Leave the two vessels flying separately.",
                     f => InMunOrbit(f["orbiter"]) && InMunOrbit(f["lander"]) &&
                         !Joined(f["orbiter"], f["lander"]) && HasCrew(f["orbiter"], orbitCrew) &&
                         HasCrew(f["lander"], landerCrew));
@@ -305,15 +305,15 @@ namespace FAMSeasons
                     "At zero throttle, stage away the landing deck. Check the orange delta-v total below staging, " +
                     "then throttle up once clear and establish a low Mun orbit.",
                 f => InMunOrbit(f["lander"]) && HasCrew(f["lander"], landerCrew) && !Joined(f["lander"], f["descent"]));
-            Add("lander", "Dock with the command ship",
-                survey ? "Rendezvous with Endeavour. Target its nose port and dock the two cabins in Mun orbit." :
-                    "Target the command ship's nose port and dock the two cabins in Mun orbit.",
-                f => InMunOrbit(f["lander"]) && Joined(f["lander"], f["orbiter"]));
+            Add("lander", "Rendezvous with the command ship",
+                "Match orbits and approach at low relative speed. Dock at the nose port or bring the cabins close for an EVA transfer.",
+                f => InMunOrbit(f["lander"]) && InMunOrbit(f["orbiter"]) &&
+                    (CloseInOrbit(f["lander"], f["orbiter"]) || HasCrew(f["orbiter"], returnCrew)));
             Add("orbiter", survey ? "Move the crew and core into Endeavour" : "Reunite the crew",
                 survey ? "Move both Kerbals into Endeavour. On EVA, use Store samples on its command module." :
-                    "Transfer the landing crew into the return cabin while still docked.",
-                f => Joined(f["lander"], f["orbiter"]) && CabinReady(f["orbiter"], returnCrew, survey));
-            Add("orbiter", "Undock the lander", "Leave the lander in Mun orbit and use the service engine for the Kerbin return.",
+                    "Move the landing crew into the return cabin through the docking port or board it on EVA.",
+                f => InMunOrbit(f["orbiter"]) && CabinReady(f["orbiter"], returnCrew, survey));
+            Add("orbiter", "Leave the lander in Mun orbit", "Undock if the cabins are joined, then use the service engine for the Kerbin return.",
                 f => InMunOrbit(f["orbiter"]) && !Joined(f["orbiter"], f["lander"]) &&
                     CabinReady(f["orbiter"], returnCrew, survey));
             AddReentry(returnCrew, survey);
