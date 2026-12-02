@@ -38,18 +38,23 @@ if (typeof film.showModal === 'function') {
 const links = [...document.querySelectorAll('.hangar-switch a')];
 const dossiers = [...document.querySelectorAll('[data-dossier]')];
 
-function showCraft(scroll = false) {
-  const linked = links.find(link => link.hash === location.hash);
-  if (!linked && scroll) return;
-  const current = linked ?? links[0];
+function showCraft() {
+  const current = links.find(link => link.hash === location.hash) ?? links[0];
   for (const link of links) {
     if (link === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
   const target = document.getElementById(current.hash.slice(1));
   for (const dossier of dossiers) dossier.hidden = dossier !== target;
-  if (scroll) target.scrollIntoView();
 }
 
-window.addEventListener('hashchange', () => showCraft(true));
+for (const link of links) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+    showCraft();
+  });
+}
+window.addEventListener('hashchange', showCraft);
 showCraft();
