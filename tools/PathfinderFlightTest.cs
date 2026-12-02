@@ -130,6 +130,24 @@ public sealed partial class PathfinderFlightTest : MonoBehaviour
         Need(steeringWheels==1,"Only the nose gear should steer");
     }
 
+    static void VerifyOrbiterTireContact(Vessel v)
+    {
+        var up = (Vector3)Up(v);
+        foreach (var wheel in v.FindPartModulesImplementing<ModuleWheelBase>().Where(w => IsWheel(w.part, "SmallGearBay")))
+        {
+            var tire = wheel.part.FindModelTransform("wheel")?.GetComponent<MeshFilter>();
+            Need(tire != null && tire.sharedMesh != null && tire.sharedMesh.isReadable, "Pathfinder's tire mesh is unavailable");
+            var tread = tire.sharedMesh.vertices.Select(tire.transform.TransformPoint)
+                .OrderBy(point => Vector3.Dot(point, up)).First();
+            var runway = Physics.RaycastAll(tread + 2 * up, -up, 4, ~0, QueryTriggerInteraction.Ignore)
+                .FirstOrDefault(hit => hit.collider.name == "runway_collider");
+            Need(runway.collider != null, "The KSC pavement must be under each Pathfinder tire");
+            float gap = runway.distance - 2;
+            Need(Math.Abs(gap) < .10f, $"Pathfinder tire tread at {wheel.part.orgPos} is {gap:F3} m from the pavement");
+            Debug.Log(Tag + $"TIRE at {wheel.part.orgPos}: tread to pavement {gap:F3} m");
+        }
+    }
+
     static void InspectRunway(Vessel v)
     {
         const double latitude = -.0486, longitude = -74.61;
@@ -821,6 +839,9 @@ public sealed partial class PathfinderFlightTest : MonoBehaviour
              "Pathfinder rolled outside the runway before stopping");
         if (escortMode=="mission" && HighLogic.CurrentGame.Mode==Game.Modes.SCENARIO)
             yield return new WaitForSeconds(3);
+        else if (!carrier)
+            yield return new WaitForSeconds(1);
+        if (!carrier) VerifyOrbiterTireContact(v);
         if (!string.IsNullOrEmpty(escortMode)) Stores(v,"parked at KSC");
         Save(carrier ? "carrier-landed" : approachFixture ? "pf-fixture-landed" : "pf-runway-landing", v);
     }

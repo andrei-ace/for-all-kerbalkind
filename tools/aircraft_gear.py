@@ -136,8 +136,9 @@ def part_config(kind,stock,scale):
     wheel=modules['ModuleWheelBase'];spring=modules['ModuleWheelSuspension']
     if kind==ORBITER:
         setfield(model,'scale',','.join([str(scale)]*3))
-        for module,keys in ((wheel,('radius','groundHeightOffset')),(spring,('suspensionDistance',))):
-            for key in keys:module.set(key,round(float(module.values(key)[0])*scale,5))
+        # KSP applies the model scale to the suspension. Fit the contact radius
+        # in local units to the scaled LY-10 tire with the strut under load.
+        wheel.set('radius',.22)
     else:
         radius,height,*_=geometry(kind)
         model.set('model','FAMSeasons/Season2/Parts/'+kind)

@@ -66,6 +66,7 @@ public sealed partial class PathfinderFlightTest
                 Debug.Log(Tag+$"GROUND BALANCE {fuel:F0} LF: CoM {center.y:F3} m, main axle {axle:F3} m, " +
                           $"margin {center.y-axle:F3} m, {Grounded(v,"SmallGearBay")} tires grounded, pitch {Pitch(v):F2}°");
                 Need(center.y>axle && Grounded(v,"SmallGearBay")==3,"The fuel range must retain a positive nose-wheel load");
+                VerifyOrbiterTireContact(v);
             }
         }
         v.ActionGroups.SetGroup(KSPActionGroup.SAS, false);

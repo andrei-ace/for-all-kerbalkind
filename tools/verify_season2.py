@@ -514,6 +514,9 @@ def verify(root,game):
                 need(gimbals.get("Nozzle") == gimbals.get("famGimbal") == 4, "Rhino nozzle and thrust axis must share their stock 4-degree travel")
     need((root/"GameData/FAMSeasons/Season2/Patches/CarrierTurbofan.cfg").read_text()==hw.carrier_turbofan().render()+"\n",
          "Carrier engine variant differs from the actual stock Goliath patch")
+    fitted_gear = hw.stock_configs(game)[hw.ORBITER_GEAR]
+    need(cfg[hw.ORBITER_GEAR].render() == fitted_gear.render(),
+         "Pathfinder gear must use the generated contact radius and stock suspension dimensions")
     modes={one(m,"engineID"):m for m in cfg[hw.DRIVE].children("MODULE") if m.values("name")==["ModuleEnginesFX"]}
     need(one(cfg[hw.RAIL],"fuelCrossFeed")=="False" and one(cfg[hw.DEPOT],"fuelCrossFeed")=="True",
          "The launch rail must isolate the depot while its docking ports can transfer propellant")

@@ -341,10 +341,11 @@ def write_fleet(game):
         hw.part_definition(p).write(parts/(p.id+".cfg"))
         copyfile(hw.ART/"parts"/(p.id+".mu"),parts/(p.id+".mu"))
     copyfile(hw.ART/"parts/livery.png",parts/"livery.png")
-    configs=load_configs(game)
+    flight_gear = hw.stock_configs(game)
     for kind in (C5_MAIN,C5_NOSE,PF_GEAR):
-        configs[kind].write(parts/(kind+".cfg"))
+        flight_gear[kind].write(parts/(kind+".cfg"))
         if kind!=PF_GEAR:copyfile(hw.ART/"parts"/(kind+".mu"),parts/(kind+".mu"))
+    configs=load_configs(game)
     for ship in editor_fleet(configs):
         ship.render(configs).write(ROOT/"Ships"/ship.editor/(ship.title+".craft"))
     return configs
