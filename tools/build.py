@@ -72,6 +72,7 @@ def package(game, dist=ROOT / "dist", flight_candidate=False):
             ROOT / "docs/jamestown-landing-site.md",
             ROOT / "docs/how-season-1-was-made.md",
             ROOT / "docs/season-1-model-review.md",
+            ROOT / "docs/campaign-scenarios.gif",
             ROOT / "docs/season-1-fleet.png",
             ROOT / "docs/season-1-scenarios.gif",
             ROOT / "docs/season-1-in-ksp.jpg",

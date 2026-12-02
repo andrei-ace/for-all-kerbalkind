@@ -4,7 +4,7 @@ For All Kerbalkind is a fan-made mod for **Kerbal Space Program 1.12.5** that le
 
 Season 1 takes the Soviet N1 and Apollo 11 to the Mun and establishes Jamestown. Season 2 picks up at that same outpost. Deliver its power annex, build a laboratory and power hall onto the original outpost, fly Pathfinder from a carrier to escort Sea Dragon 17 to the Mun, dock Apollo and Soyuz, then bring a repair crew down to Shackleton. The mod includes modular parts, editor ships, Career contracts and standalone scenarios for both seasons. Both seasons share a surveyed landing shelf at 83.10809° S, 21.77676° E. [Shackleton landing chart](docs/jamestown-landing-site.md)
 
-![Animated Season 1 preview showing the N1 and Saturn V launches, the LK landing, the Apollo rendezvous, and the Jamestown campaign](docs/season-1-scenarios.gif)
+![Animated preview of both seasons, from the first Mun landings and original Jamestown to the expanded outpost, Pathfinder escort and Apollo–Soyuz](docs/campaign-scenarios.gif)
 
 After installation, choose **Start Game → Scenarios → Red Mun** to begin on the launchpad with a crew and an on-screen checklist. In **Career**, the three Season 1 missions lead into the five Season 2 chapters. In **Sandbox**, load the supplied ships or use their parts to build your own. [Season 1 fleet plate](docs/season-1-fleet.png)
 
@@ -33,6 +33,33 @@ The film opens at the base established in Season 1. Sea Dragon brings the power 
 | [Jamestown Blackout](saves/scenarios/FAM%20S2.5%20Jamestown%20Blackout.sfs) | Land at the annex, reset its breaker on EVA and shelter the repair crew. |
 
 Choose **Start Game → Scenarios → FAM S2** for the playable chapters. Fit the **LR-2 Mun landing radar** to any craft for manual guidance. The annex and rescue ferry each carry one, with four stock LT-05 legs and roof-mounted OX-STAT solar panels. Soyuz carries two folding SP-W arrays. Pathfinder has selectable air-breathing and orbital propulsion, a docking port and an articulated cargo arm. Three Sandbox flights put its relay, refueling depot or station junction in orbit. At Jamestown, practice refueling the LSAM on EVA or drive the solar-powered transporter with a pilot on local radio watch. [Sandbox demo files](demos/season-2/) · [Season 2 flight guide and landing controls](docs/season-2-flight-guide.md)
+
+### Season 2 model review
+
+![Blender review of the assembled Jamestown expansion. The original habitat is on the left, the solar-crowned control room is in the center, the laboratory is behind it and the power hall is on the right.](docs/models/s2-expansion-outpost.jpg)
+
+A straight passage connects the original Season 1 habitat to the control room. The rear elbow leads to the laboratory, and the short collar connects the power hall. Use the detachable jib to place the smaller modules along the route shown in Yard Control. The tractor’s lift table picks up the power hall directly. [Editable Blender assembly](art/season-2/modular/jamestown-expansion.blend) · [Annotated floor plan](docs/models/s2-expansion-layout.jpg) · [Completed wing in KSP](docs/models/s2-expansion-ksp-outpost.jpg) · [Assembly guide](docs/season-2-flight-guide.md#building-the-wing)
+
+To start after the hall lands, copy the **Jamestown - Yard Assembly** save into `saves/scenarios` in your KSP installation and open it from **Start Game → Scenarios**. You begin aboard the tractor with the hall already on its pad. Follow the Mission Checklist to unload the equipment and build the wing. [Download the Yard Assembly save](https://andrei-ace.github.io/for-all-kerbalkind/demos/season-2/Jamestown%20-%20Yard%20Assembly.sfs) · [Save in the source checkout](demos/season-2/Jamestown%20-%20Yard%20Assembly.sfs)
+
+### Season 2 cast
+
+The roster follows the supplied KSP scenarios and the crew-rotation practice flight. [Series cast credits](https://www.apple.com/tv-pr/originals/for-all-mankind/cast-crew/) · [Wubbo Ockels at ESA](https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/astronauts/wubbo-j-ockels)
+
+| Counterpart | Kerbal | Season 2 assignment |
+| --- | --- | --- |
+| Campaign character | Jules Kerman | Radio watch in the original Jamestown habitat |
+| Campaign character | Rina Kerman | Jamestown control room watch |
+| Campaign character | Mira Kerman | LSAM rotation pilot, power hall crew |
+| Campaign character | Tobin Kerman | LSAM rotation engineer, laboratory crew |
+| Ed Baldwin | Eddwin Kerman | Pathfinder pilot on the Sea Dragon 17 escort |
+| Molly Cobb | Mollie Kerman | Pathfinder pilot on the Sea Dragon 17 escort |
+| Danielle Poole | Danni Kerman | Apollo crew on the joint flight |
+| Wubbo Ockels | Wubbo Kerman | Apollo crew on the joint flight |
+| — | Aleksei Kerman and Lev Kerman | Returning Red Mun crew aboard Soyuz |
+| Gordo Stevens | Gordo Kerman | LSAM crew on the Blackout rescue |
+| Tracy Stevens | Tracie Kerman | LSAM crew on the Blackout rescue |
+| Ellen Waverly | Ellyn Kerman | Apollo pilot in the crew-rotation practice |
 
 ## Install and start
 
