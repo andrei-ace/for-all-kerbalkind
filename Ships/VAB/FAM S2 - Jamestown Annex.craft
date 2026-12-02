@@ -1,0 +1,674 @@
+ship = FAM S2 - Jamestown Annex
+version = 1.12.5
+description = Two-berth repair shelter with four stock retractable landing struts.
+type = VAB
+size = 4.26,2.946441,4.26
+steamPublishedFileId = 0
+persistentId = 3609416748
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Lander
+PART
+{
+    part = famAnnex_539702110
+    partName = Part
+    persistentId = 1140197168
+    pos = 0,3.046441,0
+    attPos = 0,0,0
+    attPos0 = 0,3.046441,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famAnnexDeck_1462502344
+    link = famLandingRadar_3376977515
+    link = solarPanels5_3192891133
+    link = solarPanels5_787528556
+    link = solarPanels5_1509395450
+    link = solarPanels5_1630779808
+    attN = bottom,famAnnexDeck_1462502344_0|-0.9|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 320
+        maxAmount = 320
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = MonoPropellant
+        amount = 18
+        maxAmount = 18
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleCommand
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDataTransmitter
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleReactionWheel
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceContainer
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceExperiment
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleInventoryPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleRCSFX
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleSAS
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = FAMAnnexPower
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = RetractableLadder
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famAnnexDeck_1462502344
+    partName = Part
+    persistentId = 2919323281
+    pos = 0,1.746441,0
+    attPos = 0,0,0
+    attPos0 = 0,-1.3,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 0
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = miniLandingLeg_3458552434
+    link = miniLandingLeg_3106038500
+    link = miniLandingLeg_658962247
+    link = miniLandingLeg_1346488273
+    attN = top,famAnnex_539702110_0|0.4|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 139.5
+        maxAmount = 139.5
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 170.5
+        maxAmount = 170.5
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = miniLandingLeg_3458552434
+    partName = Part
+    persistentId = 2915832357
+    pos = 1.373678,1.895,3.144587e-18
+    attPos = 0,0,0
+    attPos0 = 1.373678,0.1485589,3.144587e-18
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnexDeck_1462502344
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = miniLandingLeg_3106038500
+    partName = Part
+    persistentId = 1647729609
+    pos = 7.907175e-17,1.895,1.373678
+    attPos = 0,0,0
+    attPos0 = 7.907175e-17,0.1485589,1.373678
+    rot = 0,0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnexDeck_1462502344
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = miniLandingLeg_658962247
+    partName = Part
+    persistentId = 1432117948
+    pos = -1.373678,1.895,1.650824e-16
+    attPos = 0,0,0
+    attPos0 = -1.373678,0.1485589,1.650824e-16
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnexDeck_1462502344
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = miniLandingLeg_1346488273
+    partName = Part
+    persistentId = 4080602999
+    pos = -2.51093e-16,1.895,-1.373678
+    attPos = 0,0,0
+    attPos0 = -2.51093e-16,0.1485589,-1.373678
+    rot = -0,-0.7071068,-0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0,-0.7071068,-0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnexDeck_1462502344
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famLandingRadar_3376977515
+    partName = Part
+    persistentId = 3758934687
+    pos = 0,2.826441,1.254907
+    attPos = 0,0,0
+    attPos0 = 0,-0.22,1.254907
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnex_539702110
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3192891133
+    partName = Part
+    persistentId = 1036526237
+    pos = -0.45,3.959441,-0.255
+    attPos = 0,0,0
+    attPos0 = -0.45,0.913,-0.255
+    rot = -0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnex_539702110
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_787528556
+    partName = Part
+    persistentId = 4048018721
+    pos = -0.45,3.959441,0.255
+    attPos = 0,0,0
+    attPos0 = -0.45,0.913,0.255
+    rot = -0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnex_539702110
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1509395450
+    partName = Part
+    persistentId = 1436860222
+    pos = 0.45,3.959441,-0.255
+    attPos = 0,0,0
+    attPos0 = 0.45,0.913,-0.255
+    rot = -0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnex_539702110
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1630779808
+    partName = Part
+    persistentId = 1677657879
+    pos = 0.45,3.959441,0.255
+    attPos = 0,0,0
+    attPos0 = 0.45,0.913,0.255
+    rot = -0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famAnnex_539702110
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}

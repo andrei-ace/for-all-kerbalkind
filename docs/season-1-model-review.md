@@ -4,7 +4,7 @@ These are the modular ships supplied in Season 1. Each assembly has separate edi
 
 ![Season 1 launch vehicles, lunar spacecraft and Jamestown](season-1-fleet.png)
 
-[Watch the Season 1 flights on YouTube](https://www.youtube.com/watch?v=cf8Nhy6frKE) · [In-game poster](season-1-in-ksp.jpg) · [Animated mission intro](season-1-scenarios.gif)
+[Season 1 in-game film](season-1-in-ksp.mp4) · [Original YouTube trailer](https://www.youtube.com/watch?v=cf8Nhy6frKE) · [In-game poster](season-1-in-ksp.jpg) · [Animated mission intro](season-1-scenarios.gif)
 
 ## Review in KSP Sandbox
 
@@ -23,7 +23,7 @@ Use **Jamestown Outpost** for an unobstructed view of the replaceable tanks and 
 
 ## Jamestown
 
-The Phase 1 floor plan gives Jamestown a circular pressure room, four straight-sided alcoves, and a detachable cylindrical airlock at the front. The blue windows sit between the facets. Six stock arrays spread over the roof. A stock HG-5 relay and Pegasus I ladder sit beside the spare cabin hatch. The docking collars, descent motors, and hydraulic legs are independently replaceable in the VAB. [Assembled outpost](models/jamestown-assembled.jpg) · [Daylight view in KSP](jamestown-on-the-mun.jpg) · [Editable assembly](../art/season-1/modular/jamestown.blend)
+The Phase 1 floor plan gives Jamestown a circular pressure room, four straight-sided alcoves, and a detachable cylindrical airlock at the front. The blue windows sit between the facets. Six stock arrays spread over the roof. A stock HG-5 relay overlooks the rear service hatch and its folding Kelus ladder. The fixed Pegasus grips reach an inspection plate across the rear docking collar. The docking collars, descent motors, and hydraulic legs are independently replaceable in the VAB. [Rear entrance](models/s2-jamestown-service-hatch.jpg) · [Assembled outpost](models/jamestown-assembled.jpg) · [Daylight view in KSP](jamestown-on-the-mun.jpg) · [Editable assembly](../art/season-1/modular/jamestown.blend)
 
 | Part | Role |
 | --- | --- |
@@ -39,7 +39,7 @@ The Phase 1 floor plan gives Jamestown a circular pressure room, four straight-s
 
 ![Detached airlock and folding stair flight at left, outpost on four extended hydraulic cylinders at right](models/jamestown-hardware.jpg)
 
-The hinge, four tread colliders, threshold and ground shoe travel with the airlock. At boarding height the flight folds down 137° from the outer hatch. The first tread from the ground is 0.229 m high. The rubber shoe ends 2 mm above the unloaded foot plane, and all four bare Spark bells clear that plane by 0.210 m.
+The hinge, threshold, treads, handholds and ground shoes travel with the airlock. At boarding height the four main treads fold down 137° from the outer hatch. The first tread from the ground is 0.229 m high. The rubber shoe ends 2 mm above the unloaded foot plane, and all four bare Spark bells clear that plane by 0.210 m. At expansion height a narrower three-tread flight slides out under the main stairs. [Fully extended stairway](models/s2-jamestown-raised-stairs.jpg)
 
 | Level-ground setting | Piston stroke | Lateral port centre | Stair position |
 | --- | ---: | ---: | --- |

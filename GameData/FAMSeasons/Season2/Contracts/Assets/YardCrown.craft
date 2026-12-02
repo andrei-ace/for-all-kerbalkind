@@ -1,0 +1,2084 @@
+ship = FAM S2 - Freight D - Solar Crown
+version = 1.12.5
+description = At zero throttle after touchdown, open the upper transport port and select Undock or Decouple Node. Switch to the empty frame, enable SAS and choose Activate Engine on its four Sparks. Lift straight up until clear of the cargo. Fly the frame clear of the crane approach, land and cut throttle. The uncovered lower port belongs to the cargo.
+type = VAB
+size = 7.2,6.15,7.2
+steamPublishedFileId = 0
+persistentId = 260632096
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Lander
+PART
+{
+    part = famExpansionCrown_2804612715
+    partName = Part
+    persistentId = 3816959629
+    pos = 0,2.452,0
+    attPos = 0,0,0
+    attPos0 = 0,2.452,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = dockingPort2_3492663037
+    link = solarPanels5_1227136839
+    link = solarPanels5_1042526161
+    link = solarPanels5_2689022578
+    link = solarPanels5_3611298532
+    link = solarPanels5_1313430366
+    link = solarPanels5_961440712
+    link = solarPanels5_2851173977
+    link = solarPanels5_3740681935
+    link = solarPanels5_923237454
+    link = solarPanels5_1073761496
+    link = solarPanels5_3641253218
+    link = solarPanels5_2920164852
+    link = solarPanels5_812300375
+    link = solarPanels5_1198360769
+    link = solarPanels5_3731151227
+    link = solarPanels5_2841897453
+    link = solarPanels5_970781820
+    link = solarPanels5_1323025642
+    link = solarPanels5_472526733
+    link = solarPanels5_1798119195
+    link = solarPanels5_4062465697
+    link = solarPanels5_2233695799
+    link = solarPanels5_457698196
+    link = solarPanels5_1816189698
+    link = solarPanels5_4115237560
+    link = solarPanels5_2186197550
+    link = solarPanels5_317827007
+    link = solarPanels5_1710659369
+    link = solarPanels5_87105228
+    link = solarPanels5_1916153434
+    link = solarPanels5_3946807264
+    link = solarPanels5_2620936054
+    link = solarPanels5_39639765
+    link = solarPanels5_1968958019
+    link = solarPanels5_3964845049
+    link = solarPanels5_2606074735
+    link = dockingPort3_199923454
+    attN = nadir,dockingPort2_3492663037_0|-0.997117|0
+    attN = handling,dockingPort3_199923454_0|1.48|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 480
+        maxAmount = 480
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = dockingPort2_3492663037
+    partName = Part
+    persistentId = 1769369550
+    pos = 0,1.454883,0
+    attPos = 0,0,0
+    attPos0 = 0,-0.9971168,0
+    rot = 1,0,0,0
+    attRot = 0,0,0,1
+    attRot0 = 1,0,0,0
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionCrown_2804612715_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleColorChanger
+        isEnabled = True
+    }
+}
+PART
+{
+    part = solarPanels5_1227136839
+    partName = Part
+    persistentId = 277765845
+    pos = 1.038,1.862,0
+    attPos = 0,0,0
+    attPos0 = 1.038,-0.59,0
+    rot = 0,0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1042526161
+    partName = Part
+    persistentId = 1889762349
+    pos = 1.038,2.385,0
+    attPos = 0,0,0
+    attPos0 = 1.038,-0.067,0
+    rot = 0,0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2689022578
+    partName = Part
+    persistentId = 88594636
+    pos = 1.038,2.908,0
+    attPos = 0,0,0
+    attPos0 = 1.038,0.456,0
+    rot = 0,0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3611298532
+    partName = Part
+    persistentId = 389659354
+    pos = 0.8989344,1.862,0.519
+    attPos = 0,0,0
+    attPos0 = 0.8989344,-0.59,0.519
+    rot = 0,0.5,0,0.8660254
+    attRot = 0,0,0,1
+    attRot0 = 0,0.5,0,0.8660254
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1313430366
+    partName = Part
+    persistentId = 3910050108
+    pos = 0.8989344,2.385,0.519
+    attPos = 0,0,0
+    attPos0 = 0.8989344,-0.067,0.519
+    rot = 0,0.5,0,0.8660254
+    attRot = 0,0,0,1
+    attRot0 = 0,0.5,0,0.8660254
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_961440712
+    partName = Part
+    persistentId = 2935159330
+    pos = 0.8989344,2.908,0.519
+    attPos = 0,0,0
+    attPos0 = 0.8989344,0.456,0.519
+    rot = 0,0.5,0,0.8660254
+    attRot = 0,0,0,1
+    attRot0 = 0,0.5,0,0.8660254
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2851173977
+    partName = Part
+    persistentId = 1204455341
+    pos = 0.519,1.862,0.8989344
+    attPos = 0,0,0
+    attPos0 = 0.519,-0.59,0.8989344
+    rot = 0,0.258819,0,0.9659258
+    attRot = 0,0,0,1
+    attRot0 = 0,0.258819,0,0.9659258
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3740681935
+    partName = Part
+    persistentId = 2723341218
+    pos = 0.519,2.385,0.8989344
+    attPos = 0,0,0
+    attPos0 = 0.519,-0.067,0.8989344
+    rot = 0,0.258819,0,0.9659258
+    attRot = 0,0,0,1
+    attRot0 = 0,0.258819,0,0.9659258
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_923237454
+    partName = Part
+    persistentId = 3418373165
+    pos = 0.519,2.908,0.8989344
+    attPos = 0,0,0
+    attPos0 = 0.519,0.456,0.8989344
+    rot = 0,0.258819,0,0.9659258
+    attRot = 0,0,0,1
+    attRot0 = 0,0.258819,0,0.9659258
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1073761496
+    partName = Part
+    persistentId = 1660093583
+    pos = 6.355917e-17,1.862,1.038
+    attPos = 0,0,0
+    attPos0 = 6.355917e-17,-0.59,1.038
+    rot = 0,3.061617e-17,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,3.061617e-17,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3641253218
+    partName = Part
+    persistentId = 2592359335
+    pos = 6.355917e-17,2.385,1.038
+    attPos = 0,0,0
+    attPos0 = 6.355917e-17,-0.067,1.038
+    rot = 0,3.061617e-17,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,3.061617e-17,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2920164852
+    partName = Part
+    persistentId = 522878064
+    pos = 6.355917e-17,2.908,1.038
+    attPos = 0,0,0
+    attPos0 = 6.355917e-17,0.456,1.038
+    rot = 0,3.061617e-17,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,3.061617e-17,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_812300375
+    partName = Part
+    persistentId = 2769744228
+    pos = -0.519,1.862,0.8989344
+    attPos = 0,0,0
+    attPos0 = -0.519,-0.59,0.8989344
+    rot = 0,-0.258819,0,0.9659258
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.258819,0,0.9659258
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1198360769
+    partName = Part
+    persistentId = 1414122608
+    pos = -0.519,2.385,0.8989344
+    attPos = 0,0,0
+    attPos0 = -0.519,-0.067,0.8989344
+    rot = 0,-0.258819,0,0.9659258
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.258819,0,0.9659258
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3731151227
+    partName = Part
+    persistentId = 271952522
+    pos = -0.519,2.908,0.8989344
+    attPos = 0,0,0
+    attPos0 = -0.519,0.456,0.8989344
+    rot = 0,-0.258819,0,0.9659258
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.258819,0,0.9659258
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2841897453
+    partName = Part
+    persistentId = 2713635333
+    pos = -0.8989344,1.862,0.519
+    attPos = 0,0,0
+    attPos0 = -0.8989344,-0.59,0.519
+    rot = 0,-0.5,0,0.8660254
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.5,0,0.8660254
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_970781820
+    partName = Part
+    persistentId = 4052253712
+    pos = -0.8989344,2.385,0.519
+    attPos = 0,0,0
+    attPos0 = -0.8989344,-0.067,0.519
+    rot = 0,-0.5,0,0.8660254
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.5,0,0.8660254
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1323025642
+    partName = Part
+    persistentId = 3309197627
+    pos = -0.8989344,2.908,0.519
+    attPos = 0,0,0
+    attPos0 = -0.8989344,0.456,0.519
+    rot = 0,-0.5,0,0.8660254
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.5,0,0.8660254
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_472526733
+    partName = Part
+    persistentId = 2260282555
+    pos = -1.038,1.862,1.271183e-16
+    attPos = 0,0,0
+    attPos0 = -1.038,-0.59,1.271183e-16
+    rot = 0,-0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1798119195
+    partName = Part
+    persistentId = 789621565
+    pos = -1.038,2.385,1.271183e-16
+    attPos = 0,0,0
+    attPos0 = -1.038,-0.067,1.271183e-16
+    rot = 0,-0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_4062465697
+    partName = Part
+    persistentId = 2473772512
+    pos = -1.038,2.908,1.271183e-16
+    attPos = 0,0,0
+    attPos0 = -1.038,0.456,1.271183e-16
+    rot = 0,-0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2233695799
+    partName = Part
+    persistentId = 2012211483
+    pos = -0.8989344,1.862,-0.519
+    attPos = 0,0,0
+    attPos0 = -0.8989344,-0.59,-0.519
+    rot = 0,-0.8660254,0,0.5
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.8660254,0,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_457698196
+    partName = Part
+    persistentId = 154619994
+    pos = -0.8989344,2.385,-0.519
+    attPos = 0,0,0
+    attPos0 = -0.8989344,-0.067,-0.519
+    rot = 0,-0.8660254,0,0.5
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.8660254,0,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1816189698
+    partName = Part
+    persistentId = 94178381
+    pos = -0.8989344,2.908,-0.519
+    attPos = 0,0,0
+    attPos0 = -0.8989344,0.456,-0.519
+    rot = 0,-0.8660254,0,0.5
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.8660254,0,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_4115237560
+    partName = Part
+    persistentId = 3831592423
+    pos = -0.519,1.862,-0.8989344
+    attPos = 0,0,0
+    attPos0 = -0.519,-0.59,-0.8989344
+    rot = 0,-0.9659258,0,0.258819
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.9659258,0,0.258819
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2186197550
+    partName = Part
+    persistentId = 550583770
+    pos = -0.519,2.385,-0.8989344
+    attPos = 0,0,0
+    attPos0 = -0.519,-0.067,-0.8989344
+    rot = 0,-0.9659258,0,0.258819
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.9659258,0,0.258819
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_317827007
+    partName = Part
+    persistentId = 1537381046
+    pos = -0.519,2.908,-0.8989344
+    attPos = 0,0,0
+    attPos0 = -0.519,0.456,-0.8989344
+    rot = 0,-0.9659258,0,0.258819
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.9659258,0,0.258819
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1710659369
+    partName = Part
+    persistentId = 2855660573
+    pos = -1.906775e-16,1.862,-1.038
+    attPos = 0,0,0
+    attPos0 = -1.906775e-16,-0.59,-1.038
+    rot = 0,-1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,-1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_87105228
+    partName = Part
+    persistentId = 204753660
+    pos = -1.906775e-16,2.385,-1.038
+    attPos = 0,0,0
+    attPos0 = -1.906775e-16,-0.067,-1.038
+    rot = 0,-1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,-1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1916153434
+    partName = Part
+    persistentId = 1964395540
+    pos = -1.906775e-16,2.908,-1.038
+    attPos = 0,0,0
+    attPos0 = -1.906775e-16,0.456,-1.038
+    rot = 0,-1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,-1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3946807264
+    partName = Part
+    persistentId = 544494421
+    pos = 0.519,1.862,-0.8989344
+    attPos = 0,0,0
+    attPos0 = 0.519,-0.59,-0.8989344
+    rot = 0,0.9659258,0,0.258819
+    attRot = 0,0,0,1
+    attRot0 = 0,0.9659258,0,0.258819
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2620936054
+    partName = Part
+    persistentId = 2841215674
+    pos = 0.519,2.385,-0.8989344
+    attPos = 0,0,0
+    attPos0 = 0.519,-0.067,-0.8989344
+    rot = 0,0.9659258,0,0.258819
+    attRot = 0,0,0,1
+    attRot0 = 0,0.9659258,0,0.258819
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_39639765
+    partName = Part
+    persistentId = 218407797
+    pos = 0.519,2.908,-0.8989344
+    attPos = 0,0,0
+    attPos0 = 0.519,0.456,-0.8989344
+    rot = 0,0.9659258,0,0.258819
+    attRot = 0,0,0,1
+    attRot0 = 0,0.9659258,0,0.258819
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1968958019
+    partName = Part
+    persistentId = 1597017567
+    pos = 0.8989344,1.862,-0.519
+    attPos = 0,0,0
+    attPos0 = 0.8989344,-0.59,-0.519
+    rot = 0,0.8660254,0,0.5
+    attRot = 0,0,0,1
+    attRot0 = 0,0.8660254,0,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3964845049
+    partName = Part
+    persistentId = 3846496539
+    pos = 0.8989344,2.385,-0.519
+    attPos = 0,0,0
+    attPos0 = 0.8989344,-0.067,-0.519
+    rot = 0,0.8660254,0,0.5
+    attRot = 0,0,0,1
+    attRot0 = 0,0.8660254,0,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2606074735
+    partName = Part
+    persistentId = 3560443627
+    pos = 0.8989344,2.908,-0.519
+    attPos = 0,0,0
+    attPos0 = 0.8989344,0.456,-0.519
+    rot = 0,0.8660254,0,0.5
+    attRot = 0,0,0,1
+    attRot0 = 0,0.8660254,0,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionCrown_2804612715
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = dockingPort3_199923454
+    partName = Part
+    persistentId = 1165980487
+    pos = 0,3.932,0
+    attPos = 0,0,0
+    attPos0 = 0,1.48,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = dockingPort3_2095949416
+    attN = bottom,famExpansionCrown_2804612715_0|0|0
+    attN = top,dockingPort3_2095949416_0|0.147411|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = PreAttached
+        dockUId = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort3_2095949416
+    partName = Part
+    persistentId = 592043012
+    pos = 0,4.226823,-1.805269e-17
+    attPos = 0,0,0
+    attPos0 = 0,0.2948228,-1.805269e-17
+    rot = 1,0,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 1,0,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famYardSlingSolarCrown_1248888843
+    attN = top,dockingPort3_199923454_0|0.147411|0
+    attN = bottom,famYardSlingSolarCrown_1248888843_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = PreAttached
+        dockUId = 0
+        ACTIONS
+        {
+            UndockAction
+            {
+                actionGroup = Custom09
+            }
+            DecoupleAction
+            {
+                actionGroup = Custom09
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famYardSlingSolarCrown_1248888843
+    partName = Part
+    persistentId = 1373737266
+    pos = 0,4.05,-1.805269e-17
+    attPos = 0,0,0
+    attPos0 = 0,-0.1768228,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famYardFreightLander_1031256221
+    attN = cargo,dockingPort3_2095949416_0|0.176823|0
+    attN = frame,famYardFreightLander_1031256221_0|2.79|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famYardFreightLander_1031256221
+    partName = Part
+    persistentId = 3797924808
+    pos = 0,4.05,-1.805269e-17
+    attPos = 0,0,0
+    attPos0 = 0,0,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = liquidEngineMini.v2_2759780647
+    link = liquidEngineMini.v2_3547978161
+    link = liquidEngineMini.v2_1293765650
+    link = liquidEngineMini.v2_974814340
+    link = solarPanels5_2735942974
+    link = solarPanels5_3558088104
+    attN = cargo,famYardSlingSolarCrown_1248888843_0|2.79|0
+    attN = outboard0,liquidEngineMini.v2_2759780647_-3.54|-2.01|-0.88
+    attN = outboard1,liquidEngineMini.v2_3547978161_-3.54|-2.01|0.88
+    attN = outboard2,liquidEngineMini.v2_1293765650_3.54|-2.01|-0.88
+    attN = outboard3,liquidEngineMini.v2_974814340_3.54|-2.01|0.88
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 860
+        maxAmount = 860
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 20.6347
+        maxAmount = 270
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 25.2202
+        maxAmount = 330
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    VESSELNAMING
+    {
+        name = Solar Crown descent frame
+        type = Lander
+        priority = 1
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_2759780647
+    partName = Part
+    persistentId = 400174600
+    pos = -3.54,2.04,-0.88
+    attPos = 0,0,0
+    attPos0 = -3.54,-2.01,-0.88
+    rot = -0,-0,-0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = -0,-0,-0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1031256221_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_3547978161
+    partName = Part
+    persistentId = 3918469391
+    pos = -3.54,2.04,0.88
+    attPos = 0,0,0
+    attPos0 = -3.54,-2.01,0.88
+    rot = -0,-0,-0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = -0,-0,-0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1031256221_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_1293765650
+    partName = Part
+    persistentId = 1244950772
+    pos = 3.54,2.04,-0.88
+    attPos = 0,0,0
+    attPos0 = 3.54,-2.01,-0.88
+    rot = 0,0,0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1031256221_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_974814340
+    partName = Part
+    persistentId = 2131701657
+    pos = 3.54,2.04,0.88
+    attPos = 0,0,0
+    attPos0 = 3.54,-2.01,0.88
+    rot = 0,0,0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1031256221_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = solarPanels5_2735942974
+    partName = Part
+    persistentId = 538291082
+    pos = -3.242,5.52,-1.805269e-17
+    attPos = 0,0,0
+    attPos0 = -3.242,1.47,0
+    rot = 0,-0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famYardFreightLander_1031256221
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3558088104
+    partName = Part
+    persistentId = 2324241319
+    pos = 3.242,5.52,-1.805269e-17
+    attPos = 0,0,0
+    attPos0 = 3.242,1.47,0
+    rot = 0,0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famYardFreightLander_1031256221
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}

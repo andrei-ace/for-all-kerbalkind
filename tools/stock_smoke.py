@@ -28,7 +28,7 @@ def run(game, payload, dotnet):
             program,
             "exe",
             [*managers, plugin],
-            extra_sources=["tools/ScenarioSmoke.cs"],
+            extra_sources=["tools/ScenarioSmoke.cs", "tools/FreightUpgradeSmoke.cs"],
         )
         if platform.system() == "Darwin":
             runtime = game / "KSP.app/Contents/Frameworks/libmonobdwgc-2.0.dylib"

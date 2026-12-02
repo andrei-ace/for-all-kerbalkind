@@ -20,7 +20,13 @@ if [[ ! -x "$game_binary" ]]; then
 fi
 
 install_args=(--ksp-root "$game_dir")
-if [[ -f "$game_dir/saves/default/persistent.sfs" ]]; then
+sandbox_name="${FAM_SANDBOX:-For All Kerbalkind Sandbox}"
+if [[ -f "$game_dir/saves/$sandbox_name/persistent.sfs" ]]; then
+    install_args+=(--sandbox "$sandbox_name")
+elif [[ -n "${FAM_SANDBOX:-}" ]]; then
+    printf 'Sandbox save not found: %s\n' "$sandbox_name" >&2
+    exit 1
+elif [[ -f "$game_dir/saves/default/persistent.sfs" ]] && grep -Eq '^[[:space:]]*Mode = SANDBOX[[:space:]]*$' "$game_dir/saves/default/persistent.sfs"; then
     install_args+=(--sandbox default)
 fi
 python3 "$repo_dir/tools/install_local.py" "${install_args[@]}"

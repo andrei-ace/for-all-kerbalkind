@@ -95,6 +95,16 @@ def meshes(root):
     return [o for o in [root, *root.children_recursive] if o.type == "MESH" and not o.hide_render]
 
 
+def ladder_pose(root, extended):
+    for obj in [root,*root.children_recursive]:
+        if obj.animation_data:
+            for track in obj.animation_data.nla_tracks:
+                if "retract" in track.name.lower():
+                    for strip in track.strips:
+                        strip.use_animated_time=True
+                        strip.strip_time=strip.action_frame_start if extended else strip.action_frame_end
+
+
 def triangles(root, trim_above=float("inf")):
     vertices, faces = [], []
     for obj in meshes(root):
@@ -305,6 +315,27 @@ def build_assembly(scene, spec, stock_parts, split_parts):
         root.location = piece.position
         root.rotation_mode = "QUATERNION"
         root.rotation_quaternion = piece.rotation
+        from lander_access import BOARDING
+        fit = BOARDING.get("famJamestown" if piece.name == HULL else piece.name)
+        if fit:
+            from vendor.mu import Mu
+            folder = "ladderTelescopicBay" if fit.long else "ladderTelescopic"
+            path = stock_parts/"Utility"/folder/"model.mu"
+            case = load_mesh(path)
+            case.parent = root
+            case.location = fit.point(fit.radius,0,fit.height)
+            case.rotation_mode = "QUATERNION"
+            case.rotation_quaternion = Quaternion((0,0,1),radians(fit.bearing-180))
+            case.scale = (1,1,fit.vertical_scale)
+            # Exclude the stock helper meshes that have no Unity renderer.
+            def invisible(obj):
+                result = {obj.transform.name} if hasattr(obj,"shared_mesh") and not hasattr(obj,"renderer") else set()
+                for child in obj.children: result.update(invisible(child))
+                return result
+            hidden=invisible(Mu().read(path).obj)
+            for obj in case.children_recursive:
+                if strip_nnn(obj.name) in hidden: obj.hide_render=True
+            ladder_pose(case,False)
         roots.append((piece, root))
     return roots
 
@@ -386,8 +417,8 @@ def check_canopy(scene, entries):
                 raise ValueError(f"{first} intersects {second} during deployment at frame {frame}")
 
 
-def fairing_shell(scene, origin, cutaway):
-    profile = cargo_fairing()
+def fairing_shell(scene, origin, cutaway, profile=None):
+    profile = cargo_fairing() if profile is None else profile
     stations = 32
     sectors = range(4, 23) if cutaway else range(stations)
     vertices, faces = [], []
@@ -561,11 +592,13 @@ def save_editable(scene, entries, destination):
     # Keep the native model files portable by storing exact stock attachment references as empties.
     for piece, root in entries:
         if piece.stock:
+            model_scale = tuple(root.scale)
             for obj in [*root.children_recursive, root]:
                 bpy.data.objects.remove(obj, do_unlink=True)
             reference = bpy.data.objects.new(piece.name + " [stock]", None)
             scene.collection.objects.link(reference)
             reference.location = piece.position
+            reference.scale = model_scale
             reference.rotation_mode = "QUATERNION"
             reference.rotation_quaternion = piece.rotation
             reference.empty_display_type = "CIRCLE"

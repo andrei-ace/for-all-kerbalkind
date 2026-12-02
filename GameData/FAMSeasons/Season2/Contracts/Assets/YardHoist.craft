@@ -1,0 +1,1334 @@
+ship = FAM S2 - Freight A - Lifting Jib
+version = 1.12.5
+description = At zero throttle after touchdown, open the upper transport port and select Undock or Decouple Node. Wait for the jib to settle on all four wheels. Switch to the empty frame, enable SAS and choose Activate Engine on its four Sparks. Lift straight up until clear of the cargo. Fly the frame clear of the crane approach, land and cut throttle. Park the empty descent frame clear of the loading lane. The hook's shipping lock releases when the tractor docks.
+type = VAB
+size = 9,6.15,9
+steamPublishedFileId = 0
+persistentId = 1272299274
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Lander
+PART
+{
+    part = famExpansionHoist_3559724924
+    partName = Part
+    persistentId = 402167797
+    pos = 0,2.45,0
+    attPos = 0,0,0
+    attPos0 = 0,2.45,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = dockingPort2_2737448938
+    link = dockingPort3_975402576
+    link = dockingPort3_1294223046
+    link = solarPanels5_3544240997
+    link = solarPanels5_2756174835
+    link = solarPanels5_1028567625
+    link = solarPanels5_1246331615
+    link = solarPanels5_3673595726
+    link = solarPanels5_2918297560
+    link = roverWheel1_3030908512
+    link = roverWheel1_3282095862
+    link = roverWheel1_1521065804
+    link = roverWheel1_766423002
+    attN = tractor,dockingPort2_2737448938_0|0.0928832|0
+    attN = handling,dockingPort3_975402576_0|3.93|-0.96
+    attN = hook,dockingPort3_1294223046_0|1.4498|-4.85
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 3200
+        maxAmount = 3200
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleRoboticServoPiston
+        isEnabled = True
+        targetExtension = 0
+        servoIsLocked = True
+        traverseVelocity = 0.075
+        ACTIONS
+        {
+            ServoDisgageLockAction
+            {
+                actionGroup = Custom08
+            }
+        }
+    }
+    MODULE
+    {
+        name = FAMYardLiftControls
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleAnimateGeneric
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort2_2737448938
+    partName = Part
+    persistentId = 61233198
+    pos = 0,2.542883,0
+    attPos = 0,0,0
+    attPos0 = 0,0.0928832,0
+    rot = 1,0,0,0
+    attRot = 0,0,0,1
+    attRot0 = 1,0,0,0
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionHoist_3559724924_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleColorChanger
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort3_975402576
+    partName = Part
+    persistentId = 2408965979
+    pos = 0,6.38,-0.96
+    attPos = 0,0,0
+    attPos0 = 0,3.93,-0.96
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = dockingPort3_3016374905
+    attN = bottom,famExpansionHoist_3559724924_0|0|0
+    attN = top,dockingPort3_3016374905_0|0.147411|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = PreAttached
+        dockUId = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort3_1294223046
+    partName = Part
+    persistentId = 2965110187
+    pos = 0,3.8998,-4.85
+    attPos = 0,0,0
+    attPos0 = 0,1.4498,-4.85
+    rot = 1,0,0,0
+    attRot = 0,0,0,1
+    attRot0 = 1,0,0,0
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionHoist_3559724924_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = solarPanels5_3544240997
+    partName = Part
+    persistentId = 2329390819
+    pos = -1.96,2.93,-0.12
+    attPos = 0,0,0
+    attPos0 = -1.96,0.48,-0.12
+    rot = -0.6123724,-0.3535534,0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,-0.3535534,0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2756174835
+    partName = Part
+    persistentId = 1269006420
+    pos = -1.96,2.93,0.44
+    attPos = 0,0,0
+    attPos0 = -1.96,0.48,0.44
+    rot = -0.6123724,-0.3535534,0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,-0.3535534,0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1028567625
+    partName = Part
+    persistentId = 969866457
+    pos = -1.96,2.93,1
+    attPos = 0,0,0
+    attPos0 = -1.96,0.48,1
+    rot = -0.6123724,-0.3535534,0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,-0.3535534,0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1246331615
+    partName = Part
+    persistentId = 2442643191
+    pos = 1.96,2.93,-0.12
+    attPos = 0,0,0
+    attPos0 = 1.96,0.48,-0.12
+    rot = -0.6123724,0.3535534,-0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,0.3535534,-0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_3673595726
+    partName = Part
+    persistentId = 3025431335
+    pos = 1.96,2.93,0.44
+    attPos = 0,0,0
+    attPos0 = 1.96,0.48,0.44
+    rot = -0.6123724,0.3535534,-0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,0.3535534,-0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2918297560
+    partName = Part
+    persistentId = 2042683097
+    pos = 1.96,2.93,1
+    attPos = 0,0,0
+    attPos0 = 1.96,0.48,1
+    rot = -0.6123724,0.3535534,-0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,0.3535534,-0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = roverWheel1_3030908512
+    partName = Part
+    persistentId = 2896082249
+    pos = -2.24,1.66107,-1.88
+    attPos = 0,0,0
+    attPos0 = -2.24,-0.7889302,-1.88
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}
+PART
+{
+    part = roverWheel1_3282095862
+    partName = Part
+    persistentId = 3614539328
+    pos = -2.24,1.66107,1.1
+    attPos = 0,0,0
+    attPos0 = -2.24,-0.7889302,1.1
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}
+PART
+{
+    part = roverWheel1_1521065804
+    partName = Part
+    persistentId = 715411587
+    pos = 2.24,1.66107,-1.88
+    attPos = 0,0,0
+    attPos0 = 2.24,-0.7889302,-1.88
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}
+PART
+{
+    part = roverWheel1_766423002
+    partName = Part
+    persistentId = 4026803901
+    pos = 2.24,1.66107,1.1
+    attPos = 0,0,0
+    attPos0 = 2.24,-0.7889302,1.1
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_3559724924
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}
+PART
+{
+    part = dockingPort3_3016374905
+    partName = Part
+    persistentId = 2988295377
+    pos = 0,6.674823,-0.96
+    attPos = 0,0,0
+    attPos0 = 0,0.2948228,0
+    rot = 1,0,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 1,0,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famYardSlingLiftingJibRaised_3301772015
+    attN = top,dockingPort3_975402576_0|0.147411|0
+    attN = bottom,famYardSlingLiftingJibRaised_3301772015_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = PreAttached
+        dockUId = 0
+        ACTIONS
+        {
+            UndockAction
+            {
+                actionGroup = Custom09
+            }
+            DecoupleAction
+            {
+                actionGroup = Custom09
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famYardSlingLiftingJibRaised_3301772015
+    partName = Part
+    persistentId = 16829124
+    pos = 0,4.05,-1.1
+    attPos = 0,0,0
+    attPos0 = 0,-2.624823,-0.14
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famYardFreightLander_1573149525
+    attN = cargo,dockingPort3_3016374905_0|2.62482|0.14
+    attN = frame,famYardFreightLander_1573149525_0|2.79|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famYardFreightLander_1573149525
+    partName = Part
+    persistentId = 1520990336
+    pos = 0,4.05,-1.1
+    attPos = 0,0,0
+    attPos0 = 0,4.440892e-16,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = liquidEngineMini.v2_717450179
+    link = liquidEngineMini.v2_3128718930
+    link = liquidEngineMini.v2_3447408324
+    link = liquidEngineMini.v2_2676665763
+    link = solarPanels5_3901594933
+    link = solarPanels5_1904528527
+    attN = cargo,famYardSlingLiftingJibRaised_3301772015_0|2.79|0
+    attN = outboard0,liquidEngineMini.v2_717450179_-3.54|-2.01|-0.88
+    attN = outboard1,liquidEngineMini.v2_3128718930_-3.54|-2.01|0.88
+    attN = outboard2,liquidEngineMini.v2_3447408324_3.54|-2.01|-0.88
+    attN = outboard3,liquidEngineMini.v2_2676665763_3.54|-2.01|0.88
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 860
+        maxAmount = 860
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 20.6347
+        maxAmount = 270
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 25.2202
+        maxAmount = 330
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    VESSELNAMING
+    {
+        name = Lifting Jib descent frame
+        type = Lander
+        priority = 1
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_717450179
+    partName = Part
+    persistentId = 471804404
+    pos = -3.54,2.04,-1.98
+    attPos = 0,0,0
+    attPos0 = -3.54,-2.01,-0.88
+    rot = -0,-0,-0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = -0,-0,-0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1573149525_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_3128718930
+    partName = Part
+    persistentId = 896348374
+    pos = -3.54,2.04,-0.22
+    attPos = 0,0,0
+    attPos0 = -3.54,-2.01,0.88
+    rot = -0,-0,-0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = -0,-0,-0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1573149525_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_3447408324
+    partName = Part
+    persistentId = 3888654183
+    pos = 3.54,2.04,-1.98
+    attPos = 0,0,0
+    attPos0 = 3.54,-2.01,-0.88
+    rot = 0,0,0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1573149525_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = liquidEngineMini.v2_2676665763
+    partName = Part
+    persistentId = 3286703237
+    pos = 3.54,2.04,-0.22
+    attPos = 0,0,0
+    attPos0 = 3.54,-2.01,0.88
+    rot = 0,0,0.1993679,0.9799247
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0.1993679,0.9799247
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famYardFreightLander_1573149525_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleEnginesFX
+        isEnabled = True
+        stagingEnabled = False
+        thrustPercentage = 100
+        ACTIONS
+        {
+            ActivateAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleJettison
+        isEnabled = True
+        isJettisoned = True
+        stagingEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleGimbal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+        selectedVariant = Bare
+    }
+    MODULE
+    {
+        name = FXModuleAnimateThrottle
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = solarPanels5_3901594933
+    partName = Part
+    persistentId = 769930087
+    pos = -3.242,5.52,-1.1
+    attPos = 0,0,0
+    attPos0 = -3.242,1.47,0
+    rot = 0,-0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,-0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famYardFreightLander_1573149525
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1904528527
+    partName = Part
+    persistentId = 1363365480
+    pos = 3.242,5.52,-1.1
+    attPos = 0,0,0
+    attPos0 = 3.242,1.47,0
+    rot = 0,0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famYardFreightLander_1573149525
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}

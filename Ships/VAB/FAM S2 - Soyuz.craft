@@ -1,0 +1,465 @@
+ship = FAM S2 - Soyuz
+version = 1.12.5
+description = Two cosmonauts return in the bell-shaped descent capsule.
+type = VAB
+size = 4.9,5.08,4.9
+steamPublishedFileId = 0
+persistentId = 2274445892
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Ship
+PART
+{
+    part = famSoyuzCabin_1996537632
+    partName = Part
+    persistentId = 137832733
+    pos = 0,3.53,0
+    attPos = 0,0,0
+    attPos0 = 0,3.53,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = parachuteRadial_495542
+    link = parachuteRadial_2567888396
+    link = Separator.1_3993628314
+    link = Separator.1_124406703
+    attN = top,Separator.1_3993628314_0|0.71|0
+    attN = bottom,Separator.1_124406703_0|-0.71|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 320
+        maxAmount = 320
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = MonoPropellant
+        amount = 18
+        maxAmount = 18
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Ablator
+        amount = 150
+        maxAmount = 150
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = parachuteRadial_495542
+    partName = Part
+    persistentId = 338323495
+    pos = 0.6186661,3.494273,-0.6186661
+    attPos = 0,0,0
+    attPos0 = 0.6186661,-0.03572697,-0.6186661
+    rot = 0.07833318,-0.3813054,0.03244667,0.9205527
+    attRot = 0,0,0,1
+    attRot0 = 0.07833318,-0.3813054,0.03244667,0.9205527
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = 0
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famSoyuzCabin_1996537632
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = parachuteRadial_2567888396
+    partName = Part
+    persistentId = 839914673
+    pos = -0.5957692,3.489316,0.5957692
+    attPos = 0,0,0
+    attPos0 = -0.5957692,-0.0406842,0.5957692
+    rot = 0.01750521,0.9229124,-0.04226132,0.3822828
+    attRot = 0,0,0,1
+    attRot0 = 0.01750521,0.9229124,-0.04226132,0.3822828
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = 0
+    resPri = 0
+    dstg = 0
+    sidx = 1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famSoyuzCabin_1996537632
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = Separator.1_3993628314
+    partName = Part
+    persistentId = 2479189449
+    pos = 0,4.29,0
+    attPos = 0,0,0
+    attPos0 = 0,0.76,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 1
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famSoyuzOrbital_1886223161
+    attN = bottom,famSoyuzCabin_1996537632_0|-0.05|0
+    attN = top,famSoyuzOrbital_1886223161_0|0.05|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famSoyuzOrbital_1886223161
+    partName = Part
+    persistentId = 2591812815
+    pos = 0,5.21,0
+    attPos = 0,0,0
+    attPos0 = 0,0.92,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,Separator.1_3993628314_0|-0.87|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 320
+        maxAmount = 320
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = MonoPropellant
+        amount = 18
+        maxAmount = 18
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleCommand
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDataTransmitter
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleReactionWheel
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceContainer
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceExperiment
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleInventoryPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleRCSFX
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+}
+PART
+{
+    part = Separator.1_124406703
+    partName = Part
+    persistentId = 48977426
+    pos = 0,2.77,0
+    attPos = 0,0,0
+    attPos0 = 0,-0.76,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 1
+    resPri = 0
+    dstg = 0
+    sidx = 1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famSoyuzService_2657294869
+    attN = top,famSoyuzCabin_1996537632_0|0.05|0
+    attN = bottom,famSoyuzService_2657294869_0|-0.05|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famSoyuzService_2657294869
+    partName = Part
+    persistentId = 2954381739
+    pos = 0,1.86,0
+    attPos = 0,0,0
+    attPos0 = 0,-0.91,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 2
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = solarPanels1_3915655811
+    link = solarPanels1_2044409618
+    attN = top,Separator.1_124406703_0|0.86|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 60.3
+        maxAmount = 60.3
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 73.7
+        maxAmount = 73.7
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = solarPanels1_3915655811
+    partName = Part
+    persistentId = 807779782
+    pos = -1.043,1.98,0
+    attPos = 0,0,0
+    attPos0 = -1.043,0.12,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famSoyuzService_2657294869
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels1_2044409618
+    partName = Part
+    persistentId = 560947486
+    pos = 1.043,1.98,0
+    attPos = 0,0,0
+    attPos0 = 1.043,0.12,0
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famSoyuzService_2657294869
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}

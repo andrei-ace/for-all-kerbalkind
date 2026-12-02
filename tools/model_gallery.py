@@ -8,26 +8,29 @@ from tempfile import TemporaryDirectory
 from parts import ROOT
 
 
-def linked_images(root):
+def linked_images(root, *, awaiting_film=False):
     gallery = (root / "docs/models").resolve()
     references = set()
     guide = root / "docs/season-1-model-review.md"
-    for doc in (root / "README.md", guide):
+    guides = [guide, root / "docs/season-2-model-review.md", root / "docs/jamestown-landing-site.md"]
+    for doc in (root / "README.md", *(p for p in guides if p.is_file())):
         links = re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8"))
         for link in links:
             path = link.partition("#")[0]
             if not path or "://" in path:
                 continue
             target = (doc.parent / path).resolve()
+            if awaiting_film and target==(root/"docs/season-2-in-ksp.mp4").resolve():
+                continue
             if target.parent == gallery:
                 references.add(target)
-            elif doc == guide and not target.exists():
+            elif doc in guides and not target.exists():
                 raise ValueError(f"Missing gallery link in {doc.name}: {link}")
     return references
 
 
-def review_images(root):
-    references = linked_images(root)
+def review_images(root, *, awaiting_film=False):
+    references = linked_images(root,awaiting_film=awaiting_film)
     files = {p.resolve() for p in (root / "docs/models").iterdir() if p.is_file() and not p.name.startswith(".")}
     if not references or files != references:
         missing = sorted(p.name for p in references - files)

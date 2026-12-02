@@ -1,5 +1,7 @@
 # Season 1 flight guide
 
+Watch the N1 and Saturn V flights and the first habitat at Shackleton. The campaign continues there in Season 2. [Season 1 film](season-1-in-ksp.mp4) · [Season 2 film](season-2-in-ksp.mp4) · [Season 2 flight guide](season-2-flight-guide.md)
+
 Season 1 follows three missions around stock Kerbin and the Mun. Career starts with the Soviet Red Mun flight, followed by the American Apollo 11 and Jamestown flights. The Scenarios menu lets you start any of the three directly.
 
 ## Research and facilities
@@ -58,7 +60,7 @@ Return the sample aboard **Endeavour**. Next, fly the uncrewed **Jamestown** hab
 
 ### Into the Crater
 
-In Career, load **FAM S1 - Apollo 15 Survey**. Its Shackleton Polar Core Sampler is fitted to the LM landing deck. The campaign contract marks **77° S, 12° E**. An inclined or polar approach saves a large plane change near the Mun. In the scenario, Falcon already sits near the site.
+In Career, load **FAM S1 - Apollo 15 Survey**. Its Shackleton Polar Core Sampler is fitted to the LM landing deck. The campaign marks **83.10809° S, 21.77676° E** on a shelf west of a two-lobed crater. Falcon starts 105 m northwest of the habitat aim point. From Jamestown the near rim is about 0.85 km away on a bearing of 051° true. Use the flat ground on the base side of the rim. [Polar approach chart](jamestown-landing-site.md)
 
 Land within 1.2 km of the marker with a Kerbal aboard. Open the sampler, select **Drill a regolith core** and keep the result. On EVA use **Take the core**, then board the ascent cabin. After rendezvous, move the experiment into the return cabin using an EVA Kerbal and its **Store samples** action. Check **Review samples** before discarding the lander. Recover the experiment on Kerbin to finish the contract.
 
@@ -68,7 +70,7 @@ Load **FAM S1 - Jamestown Delivery** and leave both the habitat and airlock empt
 
 Start turning east on the first stage. As the S-IC burns out, keep the nose near the **surface prograde** marker through separation. The tail fins leave with the booster. The S-II steers with its engine cluster. On the tested ascent the handoff came at 23.9 km and 725 m/s, and the second stage settled within 0.5° of the commanded heading seven seconds later. Continue pitching toward the horizon as the air thins.
 
-Circularize at about 80 km over Kerbin before starting the transfer. During transfer, adjust the Mun encounter so the incoming path passes over a pole and the projected ground track crosses Shackleton at **77° S**. Capture retrograde near **34 km** and wait for a pass over the site. A late 90° plane change in that circular orbit costs about **746 m/s**. Use terrain altitude for final braking. Falcon's landing shelf is about **6 km above the Mun's datum**.
+Circularize at about 80 km over Kerbin before starting the transfer. During transfer, adjust the Mun encounter so the incoming path passes over a pole and the projected ground track crosses the shelf at **83.11° S**. Capture retrograde near **34 km** and wait for a pass over the site. A late 90° plane change in that circular orbit costs about **746 m/s**. Use terrain altitude for final braking. The habitat aim point is **6,175 m above the Mun’s datum**. The ground beneath its feet slopes 0.04°. A clear landing area extends to the west and south for the later freight deliveries.
 
 After the delivery-stage release, right-click the habitat and choose **Release roof airlock**. You can also select **Decouple** on the TS-12 between the roof and the airlock. Wait until the ring has drifted sideways past the roof port and both collars read **Ready**. This took 8–11 seconds at normal physics speed in the tested flights. Switch to the airlock, choose **Control From Here** on its Clamp-O-Tron, target the front port and translate with RCS. The airlock carries its own probe, power and monopropellant. The standalone scenario starts with the airlock already on the side. Before descent, choose **Control From Here** on the habitat’s fixed roof port and keep the stairs stowed.
 
@@ -101,7 +103,11 @@ Wait for the parking objective. Lower and lock the frame. With the stairs folded
 
 Walk up, board at the hatch, then **Transfer Crew** from the one-seat airlock into the habitat so the checklist registers the resident. In the scenario send Danni inside and keep Tracie aboard the LSAM for the rescue.
 
-To leave down the stairs later, transfer a Kerbal from the hull into the docked airlock, then choose **EVA** on that Kerbal's portrait. The hull also has a separate exit.
+To use the stairs, transfer a Kerbal into the docked airlock and choose **EVA** on that Kerbal's portrait. Hold **S** to descend using the stair handholds, then press **Space** to release at the foot. To return, use **F** to grab, **W** to climb and **B** at the hatch. The lower three treads extend as the outpost rises. In the full-lift test their shoe settled 3.5 cm above the four loaded footpads. [Raised stairs](models/s2-jamestown-raised-stairs.jpg)
+
+The hull also has a rear entrance for use at boarding height. Face the rear docking port from outside. The hatch with the blue window and gold rails is on your left. Select **Extend Ladder** on the habitat. The three fixed grips across the docking collar lead to a maintenance plate. [Rear service entrance](models/s2-jamestown-service-hatch.jpg)
+
+On the LK, Eagle, Falcon and the original LSAM, select **Extend Ladder** on the cabin before EVA. Use **S** to descend, **Space** to let go, **F** to grab again and **W** to climb. Press **B** when the hatch offers boarding.
 
 ### Apollo 24 rescue
 
@@ -166,7 +172,7 @@ The stock community map budgets **3,400 m/s** to an 80 km Kerbin orbit, **860 m/
 
 In KSP the delivery stack reached a **76.0 × 87.7 km** parking orbit on the first two stages. Peak dynamic pressure was 15.8 kPa. The S-II still held 0.447 t of propellant at separation, the S-IVB had its full 1,920 m/s, and the four landing tanks retained their 1.76 t launch load. From that parking orbit the 860 m/s transfer and 310 m/s capture allowances leave **750 m/s** for targeting and other corrections. A separate release check from the saved orbit confirmed that one staging command cleared the fairing and S-IVB and armed all four Sparks.
 
-The upper-stage figures include the packed outpost. Its four separate descent tanks carry 1.76 t of propellant through delivery. In the campaign's circular **34 km**, **90°** Mun orbit, the uncrewed outpost has **2.61 Mun TWR** with the Sparks limited to 35%. A finite-thrust calculation using the scenario save and Falcon's 6.04 km shelf used **726 m/s** and left **248 m/s**. It assumes an aligned ground track, starts powered braking 6 km above the shelf and targets a 1 m/s touchdown. In KSP, the same 37-part outpost landed 450 m from the Shackleton marker with 228 m/s left. After 30 seconds on its feet it was tilted 2.4° and moving at 0.002 m/s.
+The upper-stage figures include the packed outpost. Its four separate descent tanks carry 1.76 t of propellant through delivery. In the campaign's circular **34 km**, **90°** Mun orbit, the uncrewed outpost has **2.61 Mun TWR** with the Sparks limited to 35%. The saved polar orbit passes within 41 m of the site. With an aligned ground track, the finite-thrust descent model starts powered braking 6 km above the shelf and reaches a 1 m/s touchdown with **248 m/s** left for steering or a divert. In a KSP 1.12.5 test from that orbit, the 37-part habitat touched down 0.09 m from the marker at 0.74 m/s with 0.344 t of propellant left. All four shoes stayed on the ground, and the cabin settled **0.067° from horizontal** after 30 seconds. The film and flight photograph show the earlier site. [Current landing chart and measured habitat tilt](jamestown-landing-site.md)
 
 An ideal transfer from an 80 km circular Kerbin orbit to the Mun’s orbital radius costs 856 m/s and arrives with 365 m/s of excess speed relative to the Mun. At a 34 km Mun periapsis that gives a 303 m/s circularization burn.
 

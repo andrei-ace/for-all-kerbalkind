@@ -1,0 +1,620 @@
+ship = FAM S2 - Surface Transporter
+version = 1.12.5
+description = Drive under the frame. Raise the lift to capture the hall, then lift its feet clear.
+type = SPH
+size = 3.13,1.00693,3.46
+steamPublishedFileId = 0
+persistentId = 3447054903
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Rover
+PART
+{
+    part = famExpansionTransporter_2870998059
+    partName = Part
+    persistentId = 1431575838
+    pos = 0,1.50893,0
+    attPos = 0,0,0
+    attPos0 = 0,1.50893,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = dockingPort2_3692610749
+    link = roverWheel1_1158780167
+    link = roverWheel1_840344977
+    link = roverWheel1_2893164594
+    link = roverWheel1_3681878180
+    link = roverWheel1_1115443486
+    link = roverWheel1_897278344
+    link = solarPanels5_2781117465
+    attN = top,dockingPort2_3692610749_0|-0.0328832|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 420
+        maxAmount = 420
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleCommand
+        isEnabled = True
+        activeControlPointName = forward
+    }
+    MODULE
+    {
+        name = ModuleSAS
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleReactionWheel
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleRoboticServoPiston
+        isEnabled = True
+        targetExtension = 0
+        servoIsLocked = False
+        traverseVelocity = 0.08
+    }
+    MODULE
+    {
+        name = ModuleLight
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDataTransmitter
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FAMYardLiftControls
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort2_3692610749
+    partName = Part
+    persistentId = 1252235763
+    pos = 0,1.476047,0
+    attPos = 0,0,0
+    attPos0 = 0,-0.0328832,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionTransporter_2870998059_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleColorChanger
+        isEnabled = True
+    }
+}
+PART
+{
+    part = roverWheel1_1158780167
+    partName = Part
+    persistentId = 3179085341
+    pos = -1.015,1.37,-1.18
+    attPos = 0,0,0
+    attPos0 = -1.015,-0.1389302,-1.18
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionTransporter_2870998059
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 18
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        autoTorque = False
+        driveLimiter = 55
+    }
+}
+PART
+{
+    part = roverWheel1_840344977
+    partName = Part
+    persistentId = 824213325
+    pos = -1.015,1.37,0
+    attPos = 0,0,0
+    attPos0 = -1.015,-0.1389302,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionTransporter_2870998059
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 18
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        autoTorque = False
+        driveLimiter = 55
+    }
+}
+PART
+{
+    part = roverWheel1_2893164594
+    partName = Part
+    persistentId = 1356045682
+    pos = -1.015,1.37,1.18
+    attPos = 0,0,0
+    attPos0 = -1.015,-0.1389302,1.18
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionTransporter_2870998059
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 18
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        autoTorque = False
+        driveLimiter = 55
+    }
+}
+PART
+{
+    part = roverWheel1_3681878180
+    partName = Part
+    persistentId = 1696638509
+    pos = 1.015,1.37,-1.18
+    attPos = 0,0,0
+    attPos0 = 1.015,-0.1389302,-1.18
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionTransporter_2870998059
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 18
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        autoTorque = False
+        driveLimiter = 55
+    }
+}
+PART
+{
+    part = roverWheel1_1115443486
+    partName = Part
+    persistentId = 3867115157
+    pos = 1.015,1.37,0
+    attPos = 0,0,0
+    attPos0 = 1.015,-0.1389302,0
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionTransporter_2870998059
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 18
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        autoTorque = False
+        driveLimiter = 55
+    }
+}
+PART
+{
+    part = roverWheel1_897278344
+    partName = Part
+    persistentId = 370918768
+    pos = 1.015,1.37,1.18
+    attPos = 0,0,0
+    attPos0 = 1.015,-0.1389302,1.18
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionTransporter_2870998059
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 18
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        autoTorque = False
+        driveLimiter = 55
+    }
+}
+PART
+{
+    part = solarPanels5_2781117465
+    partName = Part
+    persistentId = 4237950052
+    pos = 0,1.71693,-1.19
+    attPos = 0,0,0
+    attPos0 = 0,0.208,-1.19
+    rot = -0.5,0.5,0.5,0.5
+    attRot = 0,0,0,1
+    attRot0 = -0.5,0.5,0.5,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionTransporter_2870998059
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}

@@ -1010,7 +1010,8 @@ def verify_campaign(root, parts, costs, budgets, game):
         sum(costs[t] for t in (POLAR, HAB, LOGISTICS)) <= int(one(contracts[1], "rewardScience")),
         "Apollo 11 must fund the combined Jamestown research",
     )
-    need(site == {("-77.0", "12.0", "Mun")}, "Inconsistent survey coordinates")
+    need({(float(lat),float(lon),body) for lat,lon,body in site} == {(SITE_LAT,SITE_LON,"Mun")},
+         "Jamestown's Career waypoint disagrees with the surveyed landing region")
     final = contracts[-1]
     sequence = final.children("PARAMETER")[0]
     tasks = sequence.children("PARAMETER")
@@ -1330,11 +1331,20 @@ def verify_scenario_vessel(vessel, start, parts):
         lat, lon = (math.radians(float(one(vessel, k))) for k in ("lat", "lon"))
         up = world_direction(floats(one(vessel, "rot")), (0, 1, 0))
         radial = (math.cos(lat) * math.cos(lon), math.sin(lat), math.cos(lat) * math.sin(lon))
+        normal = radial
+        if start.location.ground_grade is not None:
+            east, north = start.location.ground_grade
+            tangent_east = (-math.sin(lon), 0, math.cos(lon))
+            tangent_north = (-math.sin(lat)*math.cos(lon), math.cos(lat), -math.sin(lat)*math.sin(lon))
+            normal = tuple((r-east*e-north*n)/math.hypot(1,east,north)
+                           for r,e,n in zip(radial,tangent_east,tangent_north))
+            need(abs(float(one(vessel,"alt"))-float(one(vessel,"hgt"))-start.location.altitude) < .001,
+                 f"{name} must stand on its surveyed terrain")
         need(
-            math.dist(up, radial) < 1e-5
+            math.dist(up, normal) < 1e-5
             and float(one(vessel, "hgt")) > 0
             and one(vessel, "skipGroundPositioning") == "False",
-            f"{name} needs an upright ground pose",
+            f"{name} needs a pose normal to its supporting surface",
         )
     else:
         a, e = (float(one(orbit, k)) for k in ("SMA", "ECC"))
@@ -1480,6 +1490,8 @@ def verify(root=ROOT, game=None):
     count = verify_campaign(root, installed_parts, costs, budgets, game)
     starts = verify_scenarios(root, installed_parts, game)
     verify_mount_regressions(root, installed_parts, game)
+    from verify_season2 import verify as verify_second_season
+    verify_second_season(root,game)
     print(
         f"{len(parts)} part models, {len(costs)} new R&D nodes, {count} linked contracts, "
         f"{len(ships)} VAB craft, {len(budgets)} audited launch staging sequences, {starts} scenario entries"

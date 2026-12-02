@@ -77,9 +77,10 @@ def compile_plugin(game, dotnet):
             "src/HabitatCondition.cs",
             binary,
             "library",
-            extra_references=[
+            extra_references=[game / "GameData/000_Harmony/0Harmony.dll"] + [
                 managed_directory(game) / name
-                for name in ("UnityEngine.IMGUIModule.dll", "UnityEngine.TextRenderingModule.dll")
+                for name in ("UnityEngine.IMGUIModule.dll", "UnityEngine.TextRenderingModule.dll",
+                             "UnityEngine.AnimationModule.dll", "UnityEngine.PhysicsModule.dll")
             ],
             extra_sources=[
                 "src/StagingPolicy.cs",
@@ -88,6 +89,22 @@ def compile_plugin(game, dotnet):
                 "src/CrewAppearance.cs",
                 "src/DockControls.cs",
                 "src/BaseLift.cs",
+                "src/AnnexPower.cs",
+                "src/AnnexEngineMounts.cs",
+                "src/PayloadRail.cs",
+                "src/CarrierReference.cs",
+                "src/AircraftControlUpgrade.cs",
+                "src/RescueFrameUpgrade.cs",
+                "src/TractorPanelUpgrade.cs",
+                "src/FreightRigUpgrade.cs",
+                "src/SurfaceService.cs",
+                "src/MunLandingGuidance.cs",
+                "src/YardAssemblyComputer.cs",
+                "src/SeasonTwoScenario.cs",
+                "src/SeaDragonEscort.cs",
+                "src/JamestownExpansion.cs",
+                "src/JamestownSite.cs",
+                "src/SeasonTwoContracts.cs",
             ],
         )
         os.replace(binary, destination)

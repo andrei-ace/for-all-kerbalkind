@@ -459,7 +459,42 @@ def collar(surface, root, p):
     root.children.append(node("dockingNode", (0, 0, z), (math.sqrt(0.5), math.sqrt(0.5), 0, 0)))
 
 
-def cabin_hatch(surface, root, hatch_radius, hatch_z):
+def cabin_hatch(surface, root, hatch_radius, hatch_z, boarding=None):
+    if boarding:
+        yaw = math.radians(boarding.bearing + 90)
+        rot = (cos(yaw/2), 0, 0, sin(yaw/2))
+        at = boarding.point
+        def plate(radius, side, height, size, finish):
+            surface.box(at(radius, side, height), size, finish, yaw)
+
+        plate(hatch_radius-.025, 0, hatch_z, (.61,.13,.73), "gasket")
+        plate(hatch_radius+.045, 0, hatch_z, (.54,.035,.65), "alloy")
+        plate(hatch_radius+.070, 0, hatch_z+.18, (.31,.025,.15), "glass")
+        plate(hatch_radius+.095, .18, hatch_z-.07, (.035,.045,.15), "warning")
+        # A bolted threshold bridges the pressure shell to the upper end of the Kelus.
+        inner, outer = hatch_radius-.065, boarding.radius-.025
+        z = hatch_z-.37
+        size = (.57, outer-inner, .044)
+        threshold = at((inner+outer)/2, 0, z)
+        surface.box(threshold, size, "steel", yaw)
+        box_collider(root, "Boarding sill", threshold, size, rotation=rot)
+        for side in (-.285,.285):
+            for height in (z-.05, hatch_z+.25):
+                surface.beam(at(hatch_radius-.04,side,height), at(boarding.radius+.035,side,height), .023, "alloy")
+            surface.beam(at(boarding.radius+.035,side,z-.05), at(boarding.radius+.035,side,hatch_z+.25), .021, "gold")
+        if boarding.long:
+            # The telescoping cassette sits below the pressure door. An anchored
+            # transfer rung spans the short step between its rails and the sill.
+            height = z-.17
+            for side in (-.16,.16):
+                surface.beam(at(hatch_radius-.02,side,height),at(boarding.radius+.125,side,height),.018,"steel")
+            surface.beam(at(boarding.radius+.125,-.16,height),at(boarding.radius+.125,.16,height),.020,"alloy")
+        # This grip stays on the cabin, including after ascent-stage separation.
+        # A stock EVA aligns the suit centre with the grip transform. Keep the
+        # helmet and backpack outside the solid sill and on the Kelus climb line.
+        box_collider(root, "Airlock", at(boarding.radius+.32,0,hatch_z+.02), (.60,.44,.68), True, rot)
+        box_collider(root, "Ladder", at(boarding.radius+.32,0,hatch_z-.23), (.52,.35,.98), True, rot)
+        return
     # Hatch normal faces the -Y side, matching the stock upright pod convention.
     y = -hatch_radius
     surface.box((0, y + 0.025, hatch_z), (0.61, 0.13, 0.73), "gasket")
@@ -528,7 +563,7 @@ def rcs_fittings(surface, root, height, hatch_radius):
             root.children.append(node("rcsJet", pos, rot))
 
 
-def cabin(surface, root, p):
+def cabin(surface, root, p, *, stock_solar=False):
     r, lo, hi = p.radius, -p.height / 2, p.height / 2
     if p.role == "cm":
         profile = [
@@ -640,10 +675,16 @@ def cabin(surface, root, p):
 
             pane(side * 0.404, 0.408, 0.49, 0.025, "ink")
             pane(side * 0.404, 0.354, 0.43, 0.041, "glass")
-            surface.box((side * 1.06, -0.1, hi - 0.13), (0.57, 1.22, 0.075), "solar")
+            if stock_solar:
+                # A bolted shoulder shelf presents a flat seat to the stock OX-STAT.
+                surface.box((side * .94, -.10, .747), (.40, .53, .06), "alloy")
+                for fore in (-.28, .08):
+                    surface.beam((side * .82, fore, .53), (side * 1.08, fore, .722), .027, "steel")
+            else:
+                surface.box((side * 1.06, -0.1, hi - 0.13), (0.57, 1.22, 0.075), "solar")
             surface.box((side * 0.99, 0.02, -0.28), (0.24, 0.76, 0.40), "white")
             surface.box((side * 1.13, 0.03, -0.25), (0.035, 0.35, 0.08), "red")
-        hatch_r = r * 0.94
+        hatch_r = r * (.94 if stock_solar else .99)
     else:
         profile = [
             (lo, r * 0.69),
@@ -676,7 +717,8 @@ def cabin(surface, root, p):
     if p.role == "cm":
         apollo_hatch(surface, root, profile)
     else:
-        cabin_hatch(surface, root, hatch_r, 0.02)
+        from lander_access import BOARDING
+        cabin_hatch(surface, root, hatch_r, .02, BOARDING.get("famLSAMRescueCab" if stock_solar else p.id))
     collar(surface, root, p)
     rcs_fittings(surface, root, p.height, hatch_r)
     if p.thrust:
@@ -687,6 +729,15 @@ def joint(root, name, position, downward=False):
     root.children.append(node(name, position, (0, 1, 0, 0) if downward else (1, 0, 0, 0)))
 
 
+def bare_landing_frame(surface, root, p):
+    """The modular upper deck and tank interface, before installing any fixed landing outriggers."""
+    hi, r = p.height/2, p.radius
+    profile = [(hi-.28,r*.873),(hi-.18,r),(hi,r*.87)]
+    surface.lathe(profile,"steel",8,angle=pi/8)
+    hull_collider(root,profile,8)
+    joint(root,"fuelMount",(0,0,hi-.28),downward=True)
+
+
 def landing_frame(surface, root, p, fuel=None, motor=None):
     r, lo, hi = p.radius, -p.height / 2, p.height / 2
     paint = {"lkframe": "olive", "lmframe": "gold", "cradle": "ivory", "lsamframe": "steel"}[p.role]
@@ -695,13 +746,10 @@ def landing_frame(surface, root, p, fuel=None, motor=None):
         fuel_skin, fuel_root = fuel
         motor_skin, motor_root = motor
         frame_base, motor_top = hi - 0.28, lo + 0.38
-        frame_profile = [(frame_base, r * 0.873), (hi - 0.18, r), (hi, r * 0.87)]
         fuel_profile = [(motor_top, r * 0.68), (motor_top + 0.05, r * 0.87), (frame_base, r * 0.873)]
-        surface.lathe(frame_profile, "steel", 8, angle=pi / 8)
-        hull_collider(root, frame_profile, 8)
+        bare_landing_frame(surface,root,p)
         fuel_skin.lathe(fuel_profile, paint, 8, angle=pi / 8)
         hull_collider(fuel_root, fuel_profile, 8)
-        joint(root, "fuelMount", (0, 0, frame_base), downward=True)
         joint(fuel_root, "frameMount", (0, 0, frame_base))
         joint(fuel_root, "engineMount", (0, 0, motor_top), downward=True)
         joint(motor_root, "fuelMount", (0, 0, motor_top))
@@ -844,13 +892,23 @@ def jamestown_hull_review(surface, root, p, arrays, radio_mount):
     surface.box((0, y - 0.034, HAB_PORT_Y), (1.31, 0.068, 1.29), "alloy")
     box_collider(root, "Rear Alcove", (0, y - 0.14, HAB_PORT_Y), (1.21, 0.28, 1.21))
     # Keep an EVA hatch on the service side when the airlock is away from the cabin.
-    hatch_x, hatch_y = -0.91, 1.54
+    hatch_x, hatch_y = 0.91, 1.54
     surface.box((hatch_x, hatch_y, -0.18), (0.57, 0.09, 0.61), "steel")
     surface.box((hatch_x, hatch_y + 0.05, -0.18), (0.46, 0.025, 0.53), "ivory")
     surface.box((hatch_x, hatch_y + 0.065, -0.025), (0.24, 0.025, 0.13), "glass")
     # KSP spawns the Kerbal along the hatch's local back axis with local up as head-up.
-    box_collider(root, "Airlock", (hatch_x, hatch_y + 0.25, -0.19), (0.55, 0.42, 0.62), True, (0, 0, 0, 1))
-    box_collider(root, "Ladder", (hatch_x, hatch_y + 0.26, -0.60), (0.55, 0.36, 0.85), True, (0, 0, 0, 1))
+    box_collider(root, "Airlock", (hatch_x, 2.19, -.19), (.55,.60,.62), True, (0,0,0,1))
+    box_collider(root, "Ladder", (hatch_x, 2.26, -.52), (.49,.38,.99), True, (0,0,0,1))
+    # Support the Kelus at the hatch sill. The Pegasus on the other side of the
+    # docking collar serves the inspection plate and has its own EVA approach.
+    for x in (hatch_x-.13, hatch_x+.13):
+        surface.beam((x,1.47,-.69), (x,1.94,-.69), .024, "steel")
+        surface.beam((x,1.49,-.86), (x,1.91,-.69), .019, "alloy")
+    surface.box((hatch_x,1.75,-.67), (.34,.38,.043), "alloy")
+    box_collider(root,"Service boarding sill",(hatch_x,1.75,-.67),(.34,.38,.043))
+    for x in (hatch_x-.24,hatch_x+.24):
+        surface.beam((x,1.51,-.22),(x,1.97,-.22),.018,"alloy")
+        surface.beam((x,1.97,-.22),(x,1.97,-.66),.018,"gold")
     # Provide an independent roof exit while the four side stations carry modules.
     hx, hy = 0.85, -0.38
     surface.box((hx, hy, 0.592), (0.62, 0.70, 0.055), "steel")
@@ -898,6 +956,10 @@ def jamestown_hull_review(surface, root, p, arrays, radio_mount):
         surface.beam((u, y + 0.20, z - 0.055), (u, y + 0.20, z - 0.52), 0.040, "steel")
     surface.beam((x - 0.25, y + 0.20, z - 0.52), (x + 0.25, y + 0.20, z - 0.055), 0.035, "steel")
     surface.box((-0.87, 1.518, -0.57), (0.29, 0.09, 0.50), "alloy")
+    surface.box((-.87,1.548,-.08),(.40,.052,.29),"steel")
+    for x in (-1.03,-.71):
+        for z in (-.18,.02):
+            surface.box((x,1.583,z),(.028,.022,.028),"alloy")
 
 
 def jamestown_airlock(surface, root):
@@ -934,8 +996,8 @@ def jamestown_airlock(surface, root):
         ((side * 0.490, 0.205, upper + 0.005), (0, 0, 1), (-side * 0.22, -1, 0.65))
         for side in (-1, 1)
     ], radius=0.072, distance=8, spread=94, intensity=1.25)
-    box_collider(root, "Airlock", (0, -0.04, upper + 0.25), (0.62, 0.42, 0.92), True, (sqrt(0.5), -sqrt(0.5), 0, 0))
-    box_collider(root, "Ladder", (0, -0.39, upper + 0.19), (0.57, 0.42, 0.80), True, (sqrt(0.5), -sqrt(0.5), 0, 0))
+    box_collider(root, "Airlock", (0,-.04,upper+.43), (.62,.56,.92), True, (sqrt(.5),-sqrt(.5),0,0))
+    box_collider(root, "Ladder", (0,-.34,upper+.48), (.57,.36,.95), True, (sqrt(.5),-sqrt(.5),0,0))
     joint(root, "airlockDockPlane", (0, 0, lower), downward=True)
     rcs_fittings(surface, root, AIRLOCK_LENGTH, 0.66)
     review_stairs(root)
@@ -1002,6 +1064,27 @@ def review_stairs(root):
     sides.box((0, toe_y, toe_z), shoe, "gasket")
     add_skin(hinge, sides, "Exterior stair stringers and toe")
     box_collider(hinge, "Ground shoe", (0, toe_y, toe_z), shoe)
+    rake = -3*pi/4
+    grip_rotation = (cos(rake/2),sin(rake/2),0,0)
+    box_collider(hinge, "Stair handhold", (0,-.28,.79), (.53,.38,1.69), True, grip_rotation,"Ladder")
+    # A narrower lower flight nests under the fixed treads. It follows the actual
+    # measured lift stroke on the ground and stays nested during the 137-degree fold.
+    slide = node("stairExtension")
+    hinge.children.append(slide)
+    lower = Surface()
+    for i in (2, 3, 4):
+        position = (0, -i*rise-.070, i*run-.095)
+        size = (.51,.034,.175)
+        lower.box(position, size, "alloy")
+        lower.box((0,position[1]+.018,position[2]+.064), (.44,.004,.020), "warning")
+        box_collider(slide, "Extension tread "+str(i-1), position, size)
+    for x in (-.243,.243):
+        lower.beam((x,-.396,.233), (x, toe_y+.048,toe_z-.065), .019, "steel")
+    toe = (0, toe_y+.042, toe_z-.050)
+    lower.box(toe, (.54,.026,.11), "gasket")
+    box_collider(slide, "Extension shoe", toe, (.54,.026,.11))
+    box_collider(slide,"Extension handhold",(0,-.45,.94),(.46,.32,1.05),True,grip_rotation,"Ladder")
+    add_skin(slide,lower,"Exterior telescoping stair flight")
     clip = mu.MuClip()
     clip.name, clip.lbCenter, clip.lbSize, clip.wrapMode = STAIR_CLIP, (0, 0, 0), (4, 4, 4), 0
     fractions = [i / 24 for i in range(25)]

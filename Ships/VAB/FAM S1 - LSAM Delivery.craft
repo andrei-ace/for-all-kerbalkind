@@ -114,6 +114,11 @@ PART
         dockUId = 0
         dockNodeIdx = 0
     }
+    MODULE
+    {
+        name = RetractableLadder
+        isEnabled = True
+    }
 }
 PART
 {

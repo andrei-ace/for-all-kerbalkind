@@ -1,0 +1,726 @@
+ship = LSAM
+version = 1.12.5
+description = 
+type = VAB
+size = 3.68,3.7,3.68
+steamPublishedFileId = 0
+persistentId = 2138303257
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Lander
+PART
+{
+    part = famLSAMRescueCab_3653564325
+    partName = Part
+    persistentId = 1305659523
+    pos = 0,3.79,0
+    attPos = 0,0,0
+    attPos0 = 0,3.79,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famRescueTank_2932066099
+    link = solarPanels5_2685947649
+    link = solarPanels5_1269136880
+    attN = bottom,famRescueTank_2932066099_0|-0.91|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 320
+        maxAmount = 320
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = MonoPropellant
+        amount = 55
+        maxAmount = 55
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleCommand
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDataTransmitter
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleReactionWheel
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceContainer
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceExperiment
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleInventoryPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleRCSFX
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = RetractableLadder
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famRescueTank_2932066099
+    partName = Part
+    persistentId = 3189124127
+    pos = 0,2.7,0
+    attPos = 0,0,0
+    attPos0 = 0,-1.09,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famLSAMRescueFrame_936023689
+    link = famLandingRadar_1017269606
+    attN = top,famLSAMRescueCab_3653564325_0|0.18|0
+    attN = bottom,famLSAMRescueFrame_936023689_0|-0.18|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 40.5
+        maxAmount = 40.5
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 49.5
+        maxAmount = 49.5
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famLSAMRescueFrame_936023689
+    partName = Part
+    persistentId = 351016390
+    pos = 0,1.76,0
+    attPos = 0,0,0
+    attPos0 = 0,-0.94,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famLSAMDriveTank_1087219231
+    attN = bottom,famLSAMDriveTank_1087219231_0|0.48|0
+    attN = top,famRescueTank_2932066099_0|0.76|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famLSAMDriveTank_1087219231
+    partName = Part
+    persistentId = 4033119821
+    pos = 0,1.76,0
+    attPos = 0,0,0
+    attPos0 = 0,0,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famLSAMDriveMotor_3735630780
+    link = miniLandingLeg_2846753578
+    link = miniLandingLeg_816272016
+    link = miniLandingLeg_1201693190
+    link = miniLandingLeg_3609165719
+    attN = top,famLSAMRescueFrame_936023689_0|0.48|0
+    attN = bottom,famLSAMDriveMotor_3735630780_0|-0.38|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 243
+        maxAmount = 243
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 297
+        maxAmount = 297
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famLSAMDriveMotor_3735630780
+    partName = Part
+    persistentId = 2222846551
+    pos = 0,1.76,0
+    attPos = 0,0,0
+    attPos0 = 0,0,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famLSAMDriveTank_1087219231_0|-0.38|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = miniLandingLeg_2846753578
+    partName = Part
+    persistentId = 2713965754
+    pos = 1.313678,1.608559,3.144587e-18
+    attPos = 0,0,0
+    attPos0 = 1.313678,-0.1514411,3.144587e-18
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famLSAMDriveTank_1087219231
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Retracted
+        position = 0
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = miniLandingLeg_816272016
+    partName = Part
+    persistentId = 397935943
+    pos = 7.539781e-17,1.608559,1.313678
+    attPos = 0,0,0
+    attPos0 = 7.539781e-17,-0.1514411,1.313678
+    rot = 0,0.7071068,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0.7071068,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famLSAMDriveTank_1087219231
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Retracted
+        position = 0
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = miniLandingLeg_1201693190
+    partName = Part
+    persistentId = 130737815
+    pos = -1.313678,1.608559,1.577345e-16
+    attPos = 0,0,0
+    attPos0 = -1.313678,-0.1514411,1.577345e-16
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famLSAMDriveTank_1087219231
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Retracted
+        position = 0
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = miniLandingLeg_3609165719
+    partName = Part
+    persistentId = 1653251946
+    pos = -2.400712e-16,1.608559,-1.313678
+    attPos = 0,0,0
+    attPos0 = -2.400712e-16,-0.1514411,-1.313678
+    rot = -0,-0.7071068,-0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0,-0.7071068,-0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famLSAMDriveTank_1087219231
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Retracted
+        position = 0
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelLock
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = solarPanels5_2685947649
+    partName = Part
+    persistentId = 52050926
+    pos = -0.94,4.565,-0.1
+    attPos = 0,0,0
+    attPos0 = -0.94,0.775,-0.1
+    rot = -0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famLSAMRescueCab_3653564325
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1269136880
+    partName = Part
+    persistentId = 1590905373
+    pos = 0.94,4.565,-0.1
+    attPos = 0,0,0
+    attPos0 = 0.94,0.775,-0.1
+    rot = -0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = -0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famLSAMRescueCab_3653564325
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famLandingRadar_1017269606
+    partName = Part
+    persistentId = 2285917366
+    pos = 0,2.7,1.0135
+    attPos = 0,0,0
+    attPos0 = 0,0,1.0135
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famRescueTank_2932066099
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}

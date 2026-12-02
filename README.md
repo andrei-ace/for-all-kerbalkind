@@ -2,26 +2,57 @@
 
 For All Kerbalkind is a fan-made mod for **Kerbal Space Program 1.12.5** that lets you fly the alternate-history space race from the TV series *For All Mankind*. The show imagines that the Soviet Union lands on the Moon first and the race continues. In the game, you launch from the Kerbals’ home planet, Kerbin, and fly to its moon, the Mun.
 
-Season 1 is playable now. Fly the Soviet N1 and its lunar lander, take Apollo 11 to the surface and bring its crew home, then deliver Jamestown and turn it into a working base. The mod adds modular rocket and spacecraft parts, ready-to-fly ships, research unlocks and missions that track what you accomplish in flight.
+Season 1 takes the Soviet N1 and Apollo 11 to the Mun and establishes Jamestown. Season 2 picks up at that same outpost. Deliver its power annex, build a laboratory and power hall onto the original outpost, fly Pathfinder from a carrier to escort Sea Dragon 17 to the Mun, dock Apollo and Soyuz, then bring a repair crew down to Shackleton. The mod includes modular parts, editor ships, Career contracts and standalone scenarios for both seasons. Both seasons share a surveyed landing shelf at 83.10809° S, 21.77676° E. [Shackleton landing chart](docs/jamestown-landing-site.md)
 
 ![Animated Season 1 preview showing the N1 and Saturn V launches, the LK landing, the Apollo rendezvous, and the Jamestown campaign](docs/season-1-scenarios.gif)
 
-After installation, choose **Start Game → Scenarios → Red Mun** to begin on the launchpad with a crew and an on-screen checklist. In **Career**, research the hardware and unlock the three missions in order. In **Sandbox**, load the supplied ships or use their parts to build your own. [Fleet and hardware still](docs/season-1-fleet.png)
+After installation, choose **Start Game → Scenarios → Red Mun** to begin on the launchpad with a crew and an on-screen checklist. In **Career**, the three Season 1 missions lead into the five Season 2 chapters. In **Sandbox**, load the supplied ships or use their parts to build your own. [Season 1 fleet plate](docs/season-1-fleet.png)
 
 ## From the first Mun landing to Jamestown
 
 Watch the Soviet and American flights in KSP, from liftoff on Kerbin to a crewed outpost on the Mun.
 
-[![Watch The Race to the Mun, the For All Kerbalkind Season 1 trailer, on YouTube](https://i.ytimg.com/vi/cf8Nhy6frKE/maxresdefault.jpg)](https://www.youtube.com/watch?v=cf8Nhy6frKE)
+[![Play the Season 1 in-game film, The Race to the Mun](docs/season-1-in-ksp.jpg)](docs/season-1-in-ksp.mp4)
 
-[Watch the 44-second trailer on YouTube](https://www.youtube.com/watch?v=cf8Nhy6frKE) · [How we built the mod and filmed the trailer](docs/how-season-1-was-made.md) · [Flight guide](docs/flight-guide.md) · [Jamestown in daylight](docs/jamestown-on-the-mun.jpg)
+[Watch on the campaign site](https://andrei-ace.github.io/for-all-kerbalkind/#season-1) · [Original YouTube trailer](https://www.youtube.com/watch?v=cf8Nhy6frKE) · [How we built the mod and filmed the trailer](docs/how-season-1-was-made.md) · [Flight guide](docs/flight-guide.md) · [Jamestown in daylight](docs/jamestown-on-the-mun.jpg)
+
+## Season 2 · The Jamestown expansion
+
+[![Play the Season 2 in-game film, The Jamestown Expansion](docs/season-2-in-ksp.jpg)](docs/season-2-in-ksp.mp4)
+
+The film opens at the base established in Season 1. Sea Dragon brings the power annex, and a rover fits the first new corridor. The Yard Control computer tracks the build as the jib raises the control room. The finished wing gives way to Pathfinder’s Mun escort and runway return, Apollo–Soyuz, and the rescue at Shackleton. [Cinematic MP4](docs/season-2-in-ksp.mp4) · [Watch the yard sequence](https://andrei-ace.github.io/for-all-kerbalkind/#yard-controls) · [Daylight Yard Control still](site/yard-assembly-console.png)
+
+[Animated fleet introduction](docs/season-2-scenarios.gif) · [Hardware and editable models](docs/season-2-model-review.md)
+
+| Standalone demo | Fly this chapter |
+| --- | --- |
+| [Sea Dragon](saves/scenarios/FAM%20S2.1%20Sea%20Dragon.sfs) | Launch from the ocean and deliver the annex to Jamestown. |
+| [Jamestown Expansion](saves/scenarios/FAM%20S2.2%20Jamestown%20Expansion.sfs) | Land the power hall, unload the tractor and its detachable jib, then fit each corridor, room and solar crown individually. Dock seven berths and staff the new wing. |
+| [Pathfinder](saves/scenarios/FAM%20S2.3%20Pathfinder.sfs) | Air-launch from the carrier, rendezvous with Sea Dragon 17 above Kerbin, escort the freighter into Mun orbit and bring the crew back to the KSC runway. |
+| [Apollo–Soyuz](saves/scenarios/FAM%20S2.4%20Apollo-Soyuz.sfs) | Dock in Kerbin orbit, exchange a visitor and bring both crews home. |
+| [Jamestown Blackout](saves/scenarios/FAM%20S2.5%20Jamestown%20Blackout.sfs) | Land at the annex, reset its breaker on EVA and shelter the repair crew. |
+
+Choose **Start Game → Scenarios → FAM S2** for the playable chapters. Fit the **LR-2 Mun landing radar** to any craft for manual guidance. The annex and rescue ferry each carry one, with four stock LT-05 legs and roof-mounted OX-STAT solar panels. Soyuz carries two folding SP-W arrays. Pathfinder has selectable air-breathing and orbital propulsion, a docking port and an articulated cargo arm. Three Sandbox flights put its relay, refueling depot or station junction in orbit. At Jamestown, practice refueling the LSAM on EVA or drive the solar-powered transporter with a pilot on local radio watch. [Sandbox demo files](demos/season-2/) · [Season 2 flight guide and landing controls](docs/season-2-flight-guide.md)
 
 ## Install and start
 
 1. Enable the **Breaking Ground** expansion for Jamestown's servos and hydraulic landing gear. Install ModuleManager, Contract Configurator and its Harmony dependency alongside For All Kerbalkind. The release was tested with ModuleManager 4.2.3 and Contract Configurator 2.14.0. [ModuleManager](https://github.com/sarbian/ModuleManager/releases) · [Contract Configurator](https://github.com/KSP-RO/ContractConfigurator/releases) · [Harmony for KSP](https://github.com/KSPModdingLibs/HarmonyKSP/releases)
-2. Download `FAMSeasons.zip` from the release you want. Unzip it into the folder that contains KSP and merge `GameData`, `Ships`, and `saves/scenarios`. The base game supplies the recovery parachutes, cabin interiors and engine effects. [GitHub Releases](https://github.com/andrei-ace/for-all-kerbalkind/releases)
-3. In Sandbox, enter the VAB and select **Load**. Search for **FAM S1**. Choose **Jamestown Outpost** to inspect the landed assembly or **Jamestown Delivery** to fly its Saturn V. If a save hides stock craft, copy the six `.craft` files from `Ships/VAB` into `saves/<your save>/Ships/VAB`.
+2. Download `FAMSeasons.zip` from the release you want. For a first install, unzip it into the folder that contains KSP and merge `GameData`, `Ships`, and `saves/scenarios`. For an existing install, follow the upgrade steps below first. The base game supplies the recovery parachutes, cabin interiors and engine effects. [GitHub Releases](https://github.com/andrei-ace/for-all-kerbalkind/releases)
+3. In Sandbox, enter the VAB and select **Load**. Search for **FAM S1** or **FAM S2**. Open the SPH for the Pathfinder carrier and orbiter. If a save hides stock craft, copy the supplied files from `Ships/VAB` and `Ships/SPH` into the matching folders under `saves/<your save>/Ships`.
 4. In Career, start with stock **Heavy Rocketry** and **Survivability**, then **Mun Launch Vehicles** and **Soviet L3 Landing System**. Upgrade the Launch Pad and Astronaut Complex to level 2. Mission Control offers **Red Mun → Apollo 11 → Jamestown Campaign** as you complete each predecessor and unlock every part on the supplied mission craft. Purchase individual parts when your difficulty settings require it. Science mode uses the same research tree.
+
+### Upgrade a manual ZIP install
+
+1. Close KSP. Move the old `GameData/FAMSeasons` folder outside `GameData` before extracting the new archive. This clears out the previous contract definitions. Back up `saves/scenarios` before moving any progress.
+2. If you have the earlier Season 2 preview, move the four old scenario `.sfs` templates out of `saves/scenarios` and their matching `.png` banners out of `saves/scenarios/banners`. The table gives their filenames without extensions.
+3. If you have progress, rename the matching progress folders under `saves/scenarios` to the new names. Keep the older progress folder in your backup if the new folder already exists. Then extract the new archive and use **Load** in the Scenarios menu to resume.
+
+| Earlier preview | Current scenario |
+| --- | --- |
+| `FAM S2.5 Jamestown Expansion` | `FAM S2.2 Jamestown Expansion` |
+| `FAM S2.2 Pathfinder` | `FAM S2.3 Pathfinder` |
+| `FAM S2.3 Apollo-Soyuz` | `FAM S2.4 Apollo-Soyuz` |
+| `FAM S2.4 Jamestown Blackout` | `FAM S2.5 Jamestown Blackout` |
 
 ## Season 1
 
@@ -39,7 +70,9 @@ The 47 custom parts unlock across six new research nodes. Apollo 11 awards enoug
 
 ![Blender review of modular Jamestown with a side airlock, four landing pads, and separate exposed tanks and stock Sparks](docs/models/jamestown-assembled.jpg)
 
-After jettisoning the delivery fairing, choose **Release roof airlock** on the habitat. The airlock carries its own folding stairs and boarding lights. Dock it at any of the four side ports and use that port’s F-12 servo to roll the stairs upright. **Gear** (default **G**) extends the four hydraulic legs for base expansion or retracts them for boarding. **Lights** (default **U**) switches the landing and stair lights. For a stairway EVA, lower the base, deploy the stairs and transfer a Kerbal into the airlock. [Model review, packing cutaway and flight controls](docs/season-1-model-review.md#jamestown)
+After jettisoning the delivery fairing, choose **Release roof airlock** on the habitat. Dock it at any of the four side ports and use that port’s F-12 servo to roll the stairs upright. **Gear** (default **G**) operates the hydraulic lift. Deploy the stairs and transfer a Kerbal into the airlock for EVA. A lower stair flight reaches toward the ground at expansion height. **Lights** (default **U**) switches the landing and stair lights. [Model review, packing cutaway and flight controls](docs/season-1-model-review.md#jamestown)
+
+For surface EVA from a lunar lander, choose **Extend Ladder** on its cabin. The rescue LSAM and the power annex each have a stock Kelus ladder between two landing legs. [LSAM boarding route](docs/models/s2-rescue-lsam-boarding.jpg) · [Annex boarding route](docs/models/s2-annex-boarding.jpg)
 
 ## Standalone scenarios
 
@@ -78,16 +111,15 @@ The standalone scenarios include all ten principal Season 1 profiles. The crew t
 
 | Season | Planned setting | Ships, technology and campaign direction |
 | --- | --- | --- |
-| 2 | Mun and Kerbin orbit | Expanded Jamestown, Sea Dragon cargo launches, Pathfinder and orbital rendezvous |
 | 3 | Kerbin orbit and Duna | Polaris, Phoenix, Sojourner and Mars-94 compete to establish a foothold at Happy Valley |
 | 4 | Duna and the asteroids | Unity crew transfers, Ranger asteroid handling and the Goldilocks capture |
 | 5 | Duna and Laythe | Surface hoppers and a Sojourner-T expedition to the stock analogue of Titan |
 
-The later seasons are a roadmap. Season 1 ships in this release.
+Seasons 3 through 5 are planned.
 
 ## Build from the source checkout
 
-The game payload lives in `GameData/FAMSeasons`, `Ships/VAB`, and `saves/scenarios`. The editable flight assemblies and exported meshes are under `art/season-1/modular/`. The generators in `tools/` define the individual parts, craft, research and missions. Use Python 3.10 or newer and a KSP installation with Breaking Ground. [Editable flight assemblies](art/season-1/modular/)
+The game payload lives in `GameData/FAMSeasons`, `Ships/VAB`, `Ships/SPH` and `saves/scenarios`. The generators in `tools/` define the parts, craft, research and missions. Use Python 3.10 or newer and a KSP installation with Breaking Ground. [Season 1 editable assemblies](art/season-1/modular/) · [Season 2 editable assemblies](art/season-2/modular/)
 
 ```sh
 python3 tools/verify.py --ksp-root "/path/to/Kerbal Space Program"
@@ -96,12 +128,16 @@ python3 tools/build.py --package-only --ksp-root "/path/to/Kerbal Space Program"
 
 The second command verifies the extracted archive and writes `dist/FAMSeasons.zip`. The GitHub release tag identifies the version. To regenerate configs, ships, contracts and scenario starts, run the build without `--package-only`. The Blender workflow uses the KSP add-on to inspect the exported meshes with actual stock and DLC fittings. [Blender KSP add-on revision](https://github.com/taniwha/io_object_mu/tree/ff04234928b2e66f92d2d1325225e9a29f0b415c)
 
+Open `site/index.html` directly from the working checkout to preview the showcase. The preview loads its images and films from the checkout and downloads playable files from GitHub Pages. After building the release, run `python3 tools/build_site.py --output "/path/to/new showcase"` to export it for GitHub Pages with the existing films, compact gameplay ZIP and individual practice saves.
+
+To export the edited Jamestown expansion modules, run `blender -b art/season-2/modular/jamestown-expansion.blend --python tools/blender_expansion_parts.py -- --from-scene` before building. The generator writes the ten KSP meshes and their textures. The stock ports, wheels, engines and solar panels come from the player’s installation.
+
 ```sh
 python3 tools/build.py --ksp-root "/path/to/Kerbal Space Program"
 FAM_KSP_ROOT="/path/to/isolated KSP" ./dist/"For All Kerbalkind.command" --install-only
 ```
 
-On macOS, the launcher installs the archive into the specified game. To open the launcher from Finder, save the absolute path to your isolated KSP folder on one line in `dist/.ksp-root`.
+On macOS, the launcher installs the archive into the specified game. To open it from Finder, save the absolute path to your isolated KSP folder on one line in `dist/.ksp-root`. Set `FAM_SANDBOX` to the name of an existing Sandbox save to install the editor craft and three orbital practice flights there.
 
 The .NET SDK compiles the gameplay plug-in against the assemblies in your KSP installation. KSP runs the compiled plug-in with Unity's Mono runtime. The stock smoke test uses the game's configuration reader. On macOS it uses the bundled Mono runtime and Command Line Tools. On Linux install Mono for the test runner.
 
@@ -110,9 +146,14 @@ python3 tools/build_plugin.py --ksp-root "/path/to/Kerbal Space Program"
 python3 tools/stock_smoke.py --ksp-root "/path/to/Kerbal Space Program"
 python3 tools/test_campaign.py --ksp-root "/path/to/Kerbal Space Program" --output "/path/to/new/test"
 python3 tools/test_saturn_ascent.py --ksp-root "/path/to/Kerbal Space Program" --output "/path/to/new/ascent-test"
+python3 tools/test_pathfinder.py --escort mission --ksp-root "/path/to/Kerbal Space Program" --output "/path/to/new/escort-flight"
+python3 tools/test_pathfinder_bay.py --ksp-root "/path/to/Kerbal Space Program" --output "/path/to/new/bay-test"
+python3 tools/test_lander_access.py --ksp-root "/path/to/Kerbal Space Program" --output "/path/to/new/boarding-test"
 ```
 
-The release checks apply the research patch to the 63-node stock tree and validate the packaged configs, crew, attachment poses, staging and fuel. The desktop campaign test opens all three menu entries, launches both pad stacks, discards and keeps Falcon's sample, resumes its checklist, and checks mission eligibility in a new Career. The launcher in `dist` syncs the verified archive before starting the isolated game.
+The release checks apply the research patches to the stock tree and validate the packaged configs, crew, attachment poses, staging and fuel. The desktop campaign test opens all eight scenario entries, checks fresh starts and resumed progress, inspects the Season 2 Sandbox catalogue, and loads the three orbital demos and the surface refueling practice flight. In Career it exercises the unlocks and tracked objectives. The launcher in `dist` syncs the verified archive before starting the isolated game.
+
+The boarding test uses stock EVA controls to descend, stand on the Mun, climb back up and reboard each cabin. It exercises Jamestown's stairs at both lift heights. Pass an existing rescue touchdown save with `--legacy` or an early ferry with its original cabin and four LT-05s with `--early-rescue` to check a saved flight.
 
 ### Record the in-game reel
 
@@ -124,6 +165,8 @@ python3 tools/render_scenarios.py --ksp-root "/path/to/Kerbal Space Program" --o
 ```
 
 Use `--shot <name>` to record an individual scene. To replace it in the full reel, run `--assemble --output <original-folder> --retake <completed-shot-folder>`. Each retained scene must have completed its flight checks. The output folder holds the raw frames, `stills/`, and `season-1-in-ksp.mp4`.
+
+For the Season 2 film, use `--season 2 --frames 100` and supply the checkpoint folder with `--flight-checkpoints`. The Pathfinder shots use `pf-carrier-climb.sfs`, `pf-pre-release.sfs`, `pf-airbreathing.sfs`, `pf-vacuum-burn.sfs`, `pf-mun-sunward-formation.sfs` and `pf-runway-landing.sfs`. The construction footage uses `construction-hall-final.sfs`, `yard-berth-passage.sfs` and `yard-hall-carried.sfs`. The completed outpost and rescue use `lsam-radar-final.sfs`, `lsam-touchdown.sfs`, `blackout-at-breaker.sfs` and `blackout-completed.sfs` from `tools/test_sea_dragon.py`. `--season 2 --list-shots` lists the scenes in film order. The assembled film and its poster are `season-2-in-ksp.mp4` and `season-2-in-ksp.jpg`.
 
 ## Credits
 

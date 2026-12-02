@@ -1,0 +1,208 @@
+ship = FAM S2 - Transfer Collar
+version = 1.12.5
+description = The upper Clamp-O-Tron Jr. takes the descent yoke or the yard crane hook. The larger ports serve the outpost.
+type = VAB
+size = 1.880234,2.917411,1.72
+steamPublishedFileId = 0
+persistentId = 3100495921
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Base
+PART
+{
+    part = famExpansionCollar_898791317
+    partName = Part
+    persistentId = 3082134056
+    pos = 0,2.85,0
+    attPos = 0,0,0
+    attPos0 = 0,2.85,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = dockingPort2_1117079299
+    link = dockingPort2_3684439737
+    link = dockingPort3_2895849007
+    attN = west,dockingPort2_1117079299_-0.657117|0|0
+    attN = east,dockingPort2_3684439737_0.657117|0|0
+    attN = handling,dockingPort3_2895849007_0|0.92|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = dockingPort2_1117079299
+    partName = Part
+    persistentId = 1017050500
+    pos = -0.6571168,2.85,0
+    attPos = 0,0,0
+    attPos0 = -0.6571168,0,0
+    rot = 0,0,0.7071068,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0.7071068,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionCollar_898791317_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleColorChanger
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort2_3684439737
+    partName = Part
+    persistentId = 119581302
+    pos = 0.6571168,2.85,0
+    attPos = 0,0,0
+    attPos0 = 0.6571168,0,0
+    rot = 0,0,-0.7071068,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0,0,-0.7071068,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionCollar_898791317_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleColorChanger
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort3_2895849007
+    partName = Part
+    persistentId = 987235506
+    pos = 0,3.77,0
+    attPos = 0,0,0
+    attPos0 = 0,0.92,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionCollar_898791317_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}

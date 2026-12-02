@@ -1,0 +1,738 @@
+ship = FAM S2 - Mobile Lifting Jib
+version = 1.12.5
+description = Drive the transporter beneath the counterweight, raise its table to the hitch, then use the mast extension to lift freight.
+type = SPH
+size = 5.58,5.236342,6.83
+steamPublishedFileId = 0
+persistentId = 2425425553
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Rover
+PART
+{
+    part = famExpansionHoist_4210957555
+    partName = Part
+    persistentId = 726984663
+    pos = 0,2.15893,0
+    attPos = 0,0,0
+    attPos0 = 0,2.15893,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = dockingPort2_2381917285
+    link = dockingPort3_351305183
+    link = dockingPort3_1677151561
+    link = solarPanels5_4254324970
+    link = solarPanels5_2325014652
+    link = solarPanels5_329103814
+    link = solarPanels5_1687849296
+    link = solarPanels5_4096103617
+    link = solarPanels5_2200085591
+    link = roverWheel1_3381572570
+    link = roverWheel1_3196683084
+    link = roverWheel1_662754038
+    link = roverWheel1_1351082592
+    attN = tractor,dockingPort2_2381917285_0|0.0928832|0
+    attN = handling,dockingPort3_351305183_0|3.93|-0.96
+    attN = hook,dockingPort3_1677151561_0|1.4498|-4.85
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 3200
+        maxAmount = 3200
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleRoboticServoPiston
+        isEnabled = True
+        targetExtension = 0
+        servoIsLocked = False
+        traverseVelocity = 0.075
+    }
+    MODULE
+    {
+        name = FAMYardLiftControls
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleAnimateGeneric
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort2_2381917285
+    partName = Part
+    persistentId = 3724404257
+    pos = 0,2.251813,0
+    attPos = 0,0,0
+    attPos0 = 0,0.0928832,0
+    rot = 1,0,0,0
+    attRot = 0,0,0,1
+    attRot0 = 1,0,0,0
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionHoist_4210957555_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleColorChanger
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort3_351305183
+    partName = Part
+    persistentId = 3707242038
+    pos = 0,6.08893,-0.96
+    attPos = 0,0,0
+    attPos0 = 0,3.93,-0.96
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionHoist_4210957555_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = dockingPort3_1677151561
+    partName = Part
+    persistentId = 4245813239
+    pos = 0,3.60873,-4.85
+    attPos = 0,0,0
+    attPos0 = 0,1.4498,-4.85
+    rot = 1,0,0,0
+    attRot = 0,0,0,1
+    attRot0 = 1,0,0,0
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famExpansionHoist_4210957555_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = solarPanels5_4254324970
+    partName = Part
+    persistentId = 190435762
+    pos = -1.96,2.63893,-0.12
+    attPos = 0,0,0
+    attPos0 = -1.96,0.48,-0.12
+    rot = -0.6123724,-0.3535534,0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,-0.3535534,0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2325014652
+    partName = Part
+    persistentId = 2883517430
+    pos = -1.96,2.63893,0.44
+    attPos = 0,0,0
+    attPos0 = -1.96,0.48,0.44
+    rot = -0.6123724,-0.3535534,0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,-0.3535534,0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_329103814
+    partName = Part
+    persistentId = 3653126836
+    pos = -1.96,2.63893,1
+    attPos = 0,0,0
+    attPos0 = -1.96,0.48,1
+    rot = -0.6123724,-0.3535534,0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,-0.3535534,0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1687849296
+    partName = Part
+    persistentId = 1982463570
+    pos = 1.96,2.63893,-0.12
+    attPos = 0,0,0
+    attPos0 = 1.96,0.48,-0.12
+    rot = -0.6123724,0.3535534,-0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,0.3535534,-0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_4096103617
+    partName = Part
+    persistentId = 2351055512
+    pos = 1.96,2.63893,0.44
+    attPos = 0,0,0
+    attPos0 = 1.96,0.48,0.44
+    rot = -0.6123724,0.3535534,-0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,0.3535534,-0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_2200085591
+    partName = Part
+    persistentId = 787374740
+    pos = 1.96,2.63893,1
+    attPos = 0,0,0
+    attPos0 = 1.96,0.48,1
+    rot = -0.6123724,0.3535534,-0.3535534,0.6123724
+    attRot = 0,0,0,1
+    attRot0 = -0.6123724,0.3535534,-0.3535534,0.6123724
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = roverWheel1_3381572570
+    partName = Part
+    persistentId = 2080744651
+    pos = -2.24,1.37,-1.88
+    attPos = 0,0,0
+    attPos0 = -2.24,-0.7889302,-1.88
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}
+PART
+{
+    part = roverWheel1_3196683084
+    partName = Part
+    persistentId = 1639459450
+    pos = -2.24,1.37,1.1
+    attPos = 0,0,0
+    attPos0 = -2.24,-0.7889302,1.1
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}
+PART
+{
+    part = roverWheel1_662754038
+    partName = Part
+    persistentId = 1907046967
+    pos = 2.24,1.37,-1.88
+    attPos = 0,0,0
+    attPos0 = 2.24,-0.7889302,-1.88
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}
+PART
+{
+    part = roverWheel1_1351082592
+    partName = Part
+    persistentId = 1105538023
+    pos = 2.24,1.37,1.1
+    attPos = 0,0,0
+    attPos0 = 2.24,-0.7889302,1.1
+    rot = 0,1,0,6.123234e-17
+    attRot = 0,0,0,1
+    attRot0 = 0,1,0,6.123234e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famExpansionHoist_4210957555
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 25
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 85
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelMotor
+        isEnabled = True
+        motorEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+        autoSpringDamper = False
+        springTweakable = 1.65
+        damperTweakable = 1.2
+    }
+}

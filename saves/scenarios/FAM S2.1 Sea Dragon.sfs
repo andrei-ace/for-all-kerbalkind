@@ -1,0 +1,4389 @@
+GAME
+{
+    version = 1.12.5
+    Title = FAM S2.1 Sea Dragon
+    Description = Season 2 begins at the base you established in Season 1. Launch Sea Dragon from the ocean, transfer its cargo to the Mun and park the powered annex within 200 m of Jamestown.
+    linkURL = 
+    linkCaption = 
+    Mode = SCENARIO
+    Status = 1
+    Seed = 1246134894
+    scene = 7
+    editor = None
+    flag = Squad/Flags/default
+    launchID = 3
+    modded = True
+    PARAMETERS
+    {
+        preset = Normal
+        FLIGHT
+        {
+            CanQuickSave = True
+            CanQuickLoad = True
+            CanAutoSave = True
+            CanUseMap = True
+            CanSwitchVesselsNear = True
+            CanSwitchVesselsFar = True
+            CanTimeWarpHigh = True
+            CanTimeWarpLow = True
+            CanEVA = True
+            CanIVA = True
+            CanBoard = True
+            CanRestart = True
+            CanLeaveToEditor = False
+            CanLeaveToTrackingStation = True
+            CanLeaveToSpaceCenter = True
+            CanLeaveToMainMenu = True
+        }
+        DIFFICULTY
+        {
+            EnableCommNet = False
+            MissingCrewsRespawn = False
+            ReentryHeatScale = 1
+        }
+        AdvancedParams
+        {
+            EnableKerbalExperience = False
+            ResourceTransferObeyCrossfeed = False
+        }
+    }
+    FLIGHTSTATE
+    {
+        version = 1.12.5
+        UT = 20000
+        activeVessel = 0
+        mapViewFiltering = -1026
+        commNetUIModeTracking = None
+        commNetUIModeFlight = None
+        VESSEL
+        {
+            pid = 1a0a6fa3132050e5972a12e3897c7bb2
+            persistentId = 4204758125
+            name = FAM S2 - Sea Dragon Delivery
+            type = Lander
+            sit = SPLASHED
+            landed = False
+            skipGroundPositioning = False
+            splashed = True
+            met = 0
+            lct = 20000
+            lastUT = 20000
+            root = 0
+            lat = -0.1
+            lon = -72.0
+            alt = 17.44
+            hgt = 17.44
+            nrm = 0,1,0
+            rot = -0.6990103,-0.1105193,-0.1107124,0.6977914
+            stg = 4
+            prst = False
+            ref = 2294491535
+            ctrl = True
+            altDispState = AGL
+            ORBIT
+            {
+                SMA = 300008.72
+                ECC = 0.9997
+                INC = 0.1
+                LPE = 90
+                LAN = -72.0
+                MNA = 3.141592653589793
+                EPH = 20000
+                REF = 1
+            }
+            ACTIONGROUPS
+            {
+            }
+            DISCOVERY
+            {
+                state = -1
+                lastObservedTime = 0
+                lifetime = Infinity
+                refTime = Infinity
+                size = 2
+            }
+            FLIGHTPLAN
+            {
+            }
+            CTRLSTATE
+            {
+                pitch = 0
+                yaw = 0
+                roll = 0
+                trimPitch = 0
+                trimYaw = 0
+                trimRoll = 0
+                mainThrottle = 0
+            }
+            VESSELMODULES
+            {
+            }
+            PART
+            {
+                name = famAnnex
+                cid = 2294491535
+                uid = 2294491535
+                mid = 2294491535
+                persistentId = 2038909671
+                launchID = 1
+                parent = 0
+                position = 0,0,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 1.85
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, -1
+                attN = bottom, 1
+                attN = side, -1
+                MODULE
+                {
+                    name = ModuleCommand
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleDataTransmitter
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleReactionWheel
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleScienceContainer
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleScienceExperiment
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleInventoryPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleRCSFX
+                    isEnabled = True
+                    stagingEnabled = False
+                }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleDockingNode
+                    isEnabled = True
+                    stagingEnabled = False
+                    state = Ready
+                    dockUId = 0
+                }
+                MODULE
+                {
+                    name = FAMAnnexPower
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = RetractableLadder
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                RESOURCE
+                {
+                    name = ElectricCharge
+                    amount = 320
+                    maxAmount = 320
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = MonoPropellant
+                    amount = 18
+                    maxAmount = 18
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = famAnnexDeck
+                cid = 4291041561
+                uid = 4291041561
+                mid = 2294491535
+                persistentId = 1069196284
+                launchID = 1
+                parent = 0
+                position = 0,-1.3,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 0
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 0
+                attm = 0
+                srfN = , -1
+                mass = 0.72
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                attN = top, 0
+                attN = bottom, 2
+                MODULE
+                {
+                    name = ModuleEnginesFX
+                    isEnabled = True
+                    stagingEnabled = True
+                    EngineIgnited = False
+                    staged = False
+                    currentThrottle = 0
+                }
+                MODULE
+                {
+                    name = ModuleAlternator
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = FAMAnnexEngineMounts
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                RESOURCE
+                {
+                    name = LiquidFuel
+                    amount = 139.5
+                    maxAmount = 139.5
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = Oxidizer
+                    amount = 170.5
+                    maxAmount = 170.5
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = famSeaCradle
+                cid = 1724729507
+                uid = 1724729507
+                mid = 2294491535
+                persistentId = 1956573506
+                launchID = 1
+                parent = 1
+                position = 0,-1.925,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 0
+                attm = 0
+                srfN = , -1
+                mass = 0.45
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 460.466
+                modMass = 0.57558
+                attN = top, 1
+                attN = bottom, 3
+                MODULE
+                {
+                    name = ModuleProceduralFairing
+                    isEnabled = True
+                    interstageCraftID = 0
+                    nArcs = 2
+                    ejectionForce = 60
+                    useClamshell = True
+                    stagingEnabled = True
+                    fsm = st_idle
+                    XSECTION
+                    {
+                        h = 0.00000
+                        r = 2.50000
+                    }
+                    XSECTION
+                    {
+                        h = 0.34000
+                        r = 2.50000
+                    }
+                    XSECTION
+                    {
+                        h = 2.88000
+                        r = 2.08000
+                    }
+                    XSECTION
+                    {
+                        h = 3.54000
+                        r = 0.80000
+                    }
+                    XSECTION
+                    {
+                        h = 3.83000
+                        r = 0.09000
+                    }
+                }
+                MODULE
+                {
+                    name = ModuleCargoBay
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleDecouple
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famSeaUpperTank
+                cid = 298481717
+                uid = 298481717
+                mid = 2294491535
+                persistentId = 3360529593
+                launchID = 1
+                parent = 2
+                position = 0,-8.715,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 2.65
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                attN = top, 2
+                attN = bottom, 4
+                RESOURCE
+                {
+                    name = LiquidFuel
+                    amount = 2250
+                    maxAmount = 2250
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = Oxidizer
+                    amount = 2750
+                    maxAmount = 2750
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = famSeaUpperMotor
+                cid = 2410605974
+                uid = 2410605974
+                mid = 2294491535
+                persistentId = 4177286160
+                launchID = 1
+                parent = 3
+                position = 0,-16.255,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 2
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 0
+                attm = 0
+                srfN = , -1
+                mass = 1.55
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                attN = top, 3
+                attN = bottom, 5
+                MODULE
+                {
+                    name = ModuleEnginesFX
+                    isEnabled = True
+                    stagingEnabled = True
+                    EngineIgnited = False
+                    staged = False
+                    currentThrottle = 0
+                }
+                MODULE
+                {
+                    name = ModuleAlternator
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleJettison
+                    isEnabled = True
+                    stagingEnabled = False
+                }
+                MODULE
+                {
+                    name = FAMStagePolicy
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famSeaRing
+                cid = 4171881728
+                uid = 4171881728
+                mid = 2294491535
+                persistentId = 606751657
+                launchID = 1
+                parent = 4
+                position = 0,-17.345,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 2
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 1
+                attm = 0
+                srfN = , -1
+                mass = 0.22
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                attN = top, 4
+                attN = bottom, 6
+                MODULE
+                {
+                    name = ModuleDecouple
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famSeaFirstTank
+                cid = 1637911738
+                uid = 1637911738
+                mid = 2294491535
+                persistentId = 2662291057
+                launchID = 1
+                parent = 5
+                position = 0,-22.66,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 6.4
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                attN = top, 5
+                attN = bottom, 7
+                RESOURCE
+                {
+                    name = LiquidFuel
+                    amount = 7560
+                    maxAmount = 7560
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = Oxidizer
+                    amount = 9240
+                    maxAmount = 9240
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = famSeaBallast
+                cid = 380091436
+                uid = 380091436
+                mid = 2294491535
+                persistentId = 3254075880
+                launchID = 1
+                parent = 6
+                position = 0,-28.18,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 2.2
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                attN = top, 6
+                attN = bottom, 8
+            }
+            PART
+            {
+                name = famSeaFirstMotor
+                cid = 2249761213
+                uid = 2249761213
+                mid = 2294491535
+                persistentId = 1502284475
+                launchID = 1
+                parent = 7
+                position = 0,-29.85,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 3
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 0
+                attm = 0
+                srfN = , -1
+                mass = 4.9
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                attN = top, 7
+                attN = bottom, -1
+                MODULE
+                {
+                    name = ModuleEnginesFX
+                    isEnabled = True
+                    stagingEnabled = True
+                    EngineIgnited = False
+                    staged = False
+                    currentThrottle = 0
+                }
+                MODULE
+                {
+                    name = ModuleAlternator
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = miniLandingLeg
+                cid = 4045377835
+                uid = 4045377835
+                mid = 2294491535
+                persistentId = 3902492181
+                launchID = 1
+                parent = 1
+                position = 1.373678,-1.151441,3.144587e-18
+                rotation = 0,1,0,6.123234e-17
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 1
+                mass = 0.015
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleWheelBase
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelSuspension
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDeployment
+                    isEnabled = True
+                    stagingEnabled = True
+                    stateString = Retracted
+                    position = 0
+                    ACTIONS
+                    {
+                        ActionToggle
+                        {
+                            actionGroup = Gear
+                        }
+                    }
+                }
+                MODULE
+                {
+                    name = ModuleWheelLock
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDamage
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = miniLandingLeg
+                cid = 2421142520
+                uid = 2421142520
+                mid = 2294491535
+                persistentId = 3595976638
+                launchID = 1
+                parent = 1
+                position = 7.907175e-17,-1.151441,1.373678
+                rotation = 0,0.7071068,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 1
+                mass = 0.015
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleWheelBase
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelSuspension
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDeployment
+                    isEnabled = True
+                    stagingEnabled = True
+                    stateString = Retracted
+                    position = 0
+                    ACTIONS
+                    {
+                        ActionToggle
+                        {
+                            actionGroup = Gear
+                        }
+                    }
+                }
+                MODULE
+                {
+                    name = ModuleWheelLock
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDamage
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = miniLandingLeg
+                cid = 3880289134
+                uid = 3880289134
+                mid = 2294491535
+                persistentId = 1695413698
+                launchID = 1
+                parent = 1
+                position = -1.373678,-1.151441,1.650824e-16
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 1
+                mass = 0.015
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleWheelBase
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelSuspension
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDeployment
+                    isEnabled = True
+                    stagingEnabled = True
+                    stateString = Retracted
+                    position = 0
+                    ACTIONS
+                    {
+                        ActionToggle
+                        {
+                            actionGroup = Gear
+                        }
+                    }
+                }
+                MODULE
+                {
+                    name = ModuleWheelLock
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDamage
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = miniLandingLeg
+                cid = 2118243028
+                uid = 2118243028
+                mid = 2294491535
+                persistentId = 2985191379
+                launchID = 1
+                parent = 1
+                position = -2.51093e-16,-1.151441,-1.373678
+                rotation = -0,-0.7071068,-0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 1
+                mass = 0.015
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleWheelBase
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelSuspension
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDeployment
+                    isEnabled = True
+                    stagingEnabled = True
+                    stateString = Retracted
+                    position = 0
+                    ACTIONS
+                    {
+                        ActionToggle
+                        {
+                            actionGroup = Gear
+                        }
+                    }
+                }
+                MODULE
+                {
+                    name = ModuleWheelLock
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleWheelDamage
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famLandingRadar
+                cid = 155640386
+                uid = 155640386
+                mid = 2294491535
+                persistentId = 1458625695
+                launchID = 1
+                parent = 0
+                position = 0,-0.22,1.254907
+                rotation = 0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.018
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, -1
+                attN = bottom, -1
+                MODULE
+                {
+                    name = FAMLandingRadar
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels5
+                cid = 2535618529
+                uid = 2535618529
+                mid = 2294491535
+                persistentId = 978118776
+                launchID = 1
+                parent = 0
+                position = -0.45,0.913,-0.255
+                rotation = -0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.005
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels5
+                cid = 3760539511
+                uid = 3760539511
+                mid = 2294491535
+                persistentId = 2159941465
+                launchID = 1
+                parent = 0
+                position = -0.45,0.913,0.255
+                rotation = -0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.005
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels5
+                cid = 2032932557
+                uid = 2032932557
+                mid = 2294491535
+                persistentId = 4188940712
+                launchID = 1
+                parent = 0
+                position = 0.45,0.913,-0.255
+                rotation = -0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.005
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels5
+                cid = 237708891
+                uid = 237708891
+                mid = 2294491535
+                persistentId = 1322249853
+                launchID = 1
+                parent = 0
+                position = 0.45,0.913,0.255
+                rotation = -0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.005
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = True
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+        }
+        VESSEL
+        {
+            pid = 7d156e6dd1ab53839e38fc11fac9e638
+            persistentId = 1497544891
+            name = Jamestown
+            type = Base
+            sit = LANDED
+            landed = True
+            skipGroundPositioning = False
+            splashed = False
+            met = 0
+            lct = 20000
+            lastUT = 20000
+            root = 0
+            lat = -83.1080906
+            lon = 21.7767579
+            alt = 6176.833
+            hgt = 2.000000494305939
+            nrm = 0,1,0
+            rot = 0.8264704,0.03336554,-0.5597894,0.0496908
+            stg = 1
+            prst = False
+            ref = 250126815
+            ctrl = True
+            altDispState = AGL
+            ORBIT
+            {
+                SMA = 103088.41650024716
+                ECC = 0.9997
+                INC = 83.1080906
+                LPE = 90
+                LAN = 21.7767579
+                MNA = 3.141592653589793
+                EPH = 20000
+                REF = 2
+            }
+            ACTIONGROUPS
+            {
+            }
+            DISCOVERY
+            {
+                state = -1
+                lastObservedTime = 0
+                lifetime = Infinity
+                refTime = Infinity
+                size = 2
+            }
+            FLIGHTPLAN
+            {
+            }
+            CTRLSTATE
+            {
+                pitch = 0
+                yaw = 0
+                roll = 0
+                trimPitch = 0
+                trimYaw = 0
+                trimRoll = 0
+                mainThrottle = 0
+            }
+            VESSELMODULES
+            {
+            }
+            PART
+            {
+                name = famJamestown
+                cid = 250126815
+                uid = 250126815
+                mid = 250126815
+                persistentId = 3472183339
+                launchID = 2
+                parent = 0
+                position = 0,0,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 2.49
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 22
+                attN = bottom, 1
+                attN = west, 18
+                attN = east, 20
+                attN = rear, 23
+                attN = airlock, 25
+                MODULE
+                {
+                    name = ModuleCommand
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleDataTransmitter
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleReactionWheel
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleScienceContainer
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleScienceExperiment
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleInventoryPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleRCSFX
+                    isEnabled = True
+                    stagingEnabled = False
+                }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceConverter
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = FAMDockControls
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = RetractableLadder
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                RESOURCE
+                {
+                    name = ElectricCharge
+                    amount = 2200
+                    maxAmount = 2200
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = MonoPropellant
+                    amount = 18
+                    maxAmount = 18
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = famJamestownFrame
+                cid = 2045743433
+                uid = 2045743433
+                mid = 250126815
+                persistentId = 1454362002
+                launchID = 2
+                parent = 0
+                position = 0,-2.05,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.56
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 0
+                attN = bottom, -1
+                attN = pod1, 2
+                attN = jack1, 10
+                attN = pod2, 4
+                attN = jack2, 12
+                attN = pod3, 6
+                attN = jack3, 14
+                attN = pod4, 8
+                attN = jack4, 16
+                MODULE
+                {
+                    name = FAMBaseLift
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleLight
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownDescentTank
+                cid = 3773219059
+                uid = 3773219059
+                mid = 250126815
+                persistentId = 1984291167
+                launchID = 2
+                parent = 1
+                position = -1.64,-1.06,-1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.0625
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 1
+                attN = bottom, 3
+                RESOURCE
+                {
+                    name = LiquidFuel
+                    amount = 39.6
+                    maxAmount = 45
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = Oxidizer
+                    amount = 48.4
+                    maxAmount = 55
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = liquidEngineMini.v2
+                cid = 2548166757
+                uid = 2548166757
+                mid = 250126815
+                persistentId = 3050927252
+                launchID = 2
+                parent = 2
+                position = -1.64,-1.45,-1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 0
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 0
+                attm = 0
+                srfN = , -1
+                mass = 0.13
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 2
+                attN = bottom, -1
+                MODULE
+                {
+                    name = ModuleEnginesFX
+                    isEnabled = True
+                    stagingEnabled = True
+                    thrustPercentage = 35
+                    EngineIgnited = False
+                    staged = False
+                    currentThrottle = 0
+                }
+                MODULE
+                {
+                    name = ModuleJettison
+                    isEnabled = True
+                    stagingEnabled = False
+                    isJettisoned = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleTestSubject
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                    selectedVariant = Bare
+                }
+                MODULE
+                {
+                    name = FXModuleAnimateThrottle
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownDescentTank
+                cid = 159737286
+                uid = 159737286
+                mid = 250126815
+                persistentId = 1949952976
+                launchID = 2
+                parent = 1
+                position = -1.64,-1.06,1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.0625
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 1
+                attN = bottom, 5
+                RESOURCE
+                {
+                    name = LiquidFuel
+                    amount = 39.6
+                    maxAmount = 45
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = Oxidizer
+                    amount = 48.4
+                    maxAmount = 55
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = liquidEngineMini.v2
+                cid = 2122470736
+                uid = 2122470736
+                mid = 250126815
+                persistentId = 3820028830
+                launchID = 2
+                parent = 4
+                position = -1.64,-1.45,1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 0
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 1
+                attm = 0
+                srfN = , -1
+                mass = 0.13
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 4
+                attN = bottom, -1
+                MODULE
+                {
+                    name = ModuleEnginesFX
+                    isEnabled = True
+                    stagingEnabled = True
+                    thrustPercentage = 35
+                    EngineIgnited = False
+                    staged = False
+                    currentThrottle = 0
+                }
+                MODULE
+                {
+                    name = ModuleJettison
+                    isEnabled = True
+                    stagingEnabled = False
+                    isJettisoned = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleTestSubject
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                    selectedVariant = Bare
+                }
+                MODULE
+                {
+                    name = FXModuleAnimateThrottle
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownDescentTank
+                cid = 3884647658
+                uid = 3884647658
+                mid = 250126815
+                persistentId = 1969222877
+                launchID = 2
+                parent = 1
+                position = 1.64,-1.06,-1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.0625
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 1
+                attN = bottom, 7
+                RESOURCE
+                {
+                    name = LiquidFuel
+                    amount = 39.6
+                    maxAmount = 45
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = Oxidizer
+                    amount = 48.4
+                    maxAmount = 55
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = liquidEngineMini.v2
+                cid = 2425107580
+                uid = 2425107580
+                mid = 250126815
+                persistentId = 447260117
+                launchID = 2
+                parent = 6
+                position = 1.64,-1.45,-1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 0
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 2
+                attm = 0
+                srfN = , -1
+                mass = 0.13
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 6
+                attN = bottom, -1
+                MODULE
+                {
+                    name = ModuleEnginesFX
+                    isEnabled = True
+                    stagingEnabled = True
+                    thrustPercentage = 35
+                    EngineIgnited = False
+                    staged = False
+                    currentThrottle = 0
+                }
+                MODULE
+                {
+                    name = ModuleJettison
+                    isEnabled = True
+                    stagingEnabled = False
+                    isJettisoned = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleTestSubject
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                    selectedVariant = Bare
+                }
+                MODULE
+                {
+                    name = FXModuleAnimateThrottle
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownDescentTank
+                cid = 3353069
+                uid = 3353069
+                mid = 250126815
+                persistentId = 3542675325
+                launchID = 2
+                parent = 1
+                position = 1.64,-1.06,1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.0625
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 1
+                attN = bottom, 9
+                RESOURCE
+                {
+                    name = LiquidFuel
+                    amount = 39.6
+                    maxAmount = 45
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = Oxidizer
+                    amount = 48.4
+                    maxAmount = 55
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = liquidEngineMini.v2
+                cid = 1999903099
+                uid = 1999903099
+                mid = 250126815
+                persistentId = 2670186903
+                launchID = 2
+                parent = 8
+                position = 1.64,-1.45,1.4
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = 0
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = 3
+                attm = 0
+                srfN = , -1
+                mass = 0.13
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 8
+                attN = bottom, -1
+                MODULE
+                {
+                    name = ModuleEnginesFX
+                    isEnabled = True
+                    stagingEnabled = True
+                    thrustPercentage = 35
+                    EngineIgnited = False
+                    staged = False
+                    currentThrottle = 0
+                }
+                MODULE
+                {
+                    name = ModuleJettison
+                    isEnabled = True
+                    stagingEnabled = False
+                    isJettisoned = True
+                }
+                MODULE
+                {
+                    name = ModuleGimbal
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleTestSubject
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                    selectedVariant = Bare
+                }
+                MODULE
+                {
+                    name = FXModuleAnimateThrottle
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = piston.02
+                cid = 4221749636
+                uid = 4221749636
+                mid = 250126815
+                persistentId = 1530165314
+                launchID = 2
+                parent = 1
+                position = -1.12,-1.256133,-1.83
+                rotation = -1,0,0,0
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.032
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 1
+                attN = top, 11
+                MODULE
+                {
+                    name = ModuleRoboticServoPiston
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetExtension = 0
+                    traverseVelocity = 0.08
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownFootpad
+                cid = 2359687442
+                uid = 2359687442
+                mid = 250126815
+                persistentId = 3718288415
+                launchID = 2
+                parent = 10
+                position = -1.12,-1.9,-1.83
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.014
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 10
+            }
+            PART
+            {
+                name = piston.02
+                cid = 363636904
+                uid = 363636904
+                mid = 250126815
+                persistentId = 693251070
+                launchID = 2
+                parent = 1
+                position = -1.12,-1.256133,1.83
+                rotation = -1,0,0,0
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.032
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 1
+                attN = top, 13
+                MODULE
+                {
+                    name = ModuleRoboticServoPiston
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetExtension = 0
+                    traverseVelocity = 0.08
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownFootpad
+                cid = 1655412798
+                uid = 1655412798
+                mid = 250126815
+                persistentId = 2610633317
+                launchID = 2
+                parent = 12
+                position = -1.12,-1.9,1.83
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.014
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 12
+            }
+            PART
+            {
+                name = piston.02
+                cid = 4241427869
+                uid = 4241427869
+                mid = 250126815
+                persistentId = 2466661670
+                launchID = 2
+                parent = 1
+                position = 1.12,-1.256133,-1.83
+                rotation = -1,0,0,0
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.032
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 1
+                attN = top, 15
+                MODULE
+                {
+                    name = ModuleRoboticServoPiston
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetExtension = 0
+                    traverseVelocity = 0.08
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownFootpad
+                cid = 2345155851
+                uid = 2345155851
+                mid = 250126815
+                persistentId = 272522216
+                launchID = 2
+                parent = 14
+                position = 1.12,-1.9,-1.83
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.014
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 14
+            }
+            PART
+            {
+                name = piston.02
+                cid = 314666161
+                uid = 314666161
+                mid = 250126815
+                persistentId = 116625832
+                launchID = 2
+                parent = 1
+                position = 1.12,-1.256133,1.83
+                rotation = -1,0,0,0
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.032
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 1
+                attN = top, 17
+                MODULE
+                {
+                    name = ModuleRoboticServoPiston
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetExtension = 0
+                    traverseVelocity = 0.08
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownFootpad
+                cid = 1707498535
+                uid = 1707498535
+                mid = 250126815
+                persistentId = 2341010071
+                launchID = 2
+                parent = 16
+                position = 1.12,-1.9,1.83
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.014
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 16
+            }
+            PART
+            {
+                name = rotoServo.02
+                cid = 4118364598
+                uid = 4118364598
+                mid = 250126815
+                persistentId = 1971631304
+                launchID = 2
+                parent = 0
+                position = -1.879157,-0.15,0
+                rotation = -0.5,0.5,0.5,0.5
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.06
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 0
+                attN = top, 19
+                MODULE
+                {
+                    name = ModuleRoboticRotationServo
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetAngle = 0
+                    traverseVelocity = 5
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = dockingPort2
+                cid = 2189324576
+                uid = 2189324576
+                mid = 250126815
+                persistentId = 1293513305
+                launchID = 2
+                parent = 18
+                position = -2.097117,-0.15,0
+                rotation = -0.5,0.5,0.5,0.5
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.05
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, -1
+                attN = bottom, 18
+                MODULE
+                {
+                    name = ModuleDockingNode
+                    isEnabled = True
+                    stagingEnabled = False
+                    state = Ready
+                    dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleColorChanger
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = rotoServo.02
+                cid = 3499072071
+                uid = 3499072071
+                mid = 250126815
+                persistentId = 3612781052
+                launchID = 2
+                parent = 0
+                position = 1.879157,-0.15,0
+                rotation = -0.5,-0.5,-0.5,0.5
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.06
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 0
+                attN = top, 21
+                MODULE
+                {
+                    name = ModuleRoboticRotationServo
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetAngle = 0
+                    traverseVelocity = 5
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = dockingPort2
+                cid = 2810751697
+                uid = 2810751697
+                mid = 250126815
+                persistentId = 2663405455
+                launchID = 2
+                parent = 20
+                position = 2.097117,-0.15,0
+                rotation = -0.5,-0.5,-0.5,0.5
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.05
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, -1
+                attN = bottom, 20
+                MODULE
+                {
+                    name = ModuleDockingNode
+                    isEnabled = True
+                    stagingEnabled = False
+                    state = Ready
+                    dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleColorChanger
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = dockingPort2
+                cid = 1048705899
+                uid = 1048705899
+                mid = 250126815
+                persistentId = 528750269
+                launchID = 2
+                parent = 0
+                position = 0,0.8,0
+                rotation = 0,0,0,1
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.05
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, -1
+                attN = bottom, 0
+                MODULE
+                {
+                    name = ModuleDockingNode
+                    isEnabled = True
+                    stagingEnabled = False
+                    state = Ready
+                    dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleColorChanger
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = rotoServo.02
+                cid = 1233570813
+                uid = 1233570813
+                mid = 250126815
+                persistentId = 3649736167
+                launchID = 2
+                parent = 0
+                position = 0,-0.15,1.58104
+                rotation = 0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.06
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 0
+                attN = top, 24
+                MODULE
+                {
+                    name = ModuleRoboticRotationServo
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetAngle = 0
+                    traverseVelocity = 5
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = dockingPort2
+                cid = 3621936734
+                uid = 3621936734
+                mid = 250126815
+                persistentId = 3682702362
+                launchID = 2
+                parent = 23
+                position = 0,-0.15,1.799
+                rotation = 0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.05
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, -1
+                attN = bottom, 23
+                MODULE
+                {
+                    name = ModuleDockingNode
+                    isEnabled = True
+                    stagingEnabled = False
+                    state = Ready
+                    dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleColorChanger
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = rotoServo.02
+                cid = 2699390664
+                uid = 2699390664
+                mid = 250126815
+                persistentId = 3895678844
+                launchID = 2
+                parent = 0
+                position = 0,-0.15,-1.515
+                rotation = -0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.06
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 0
+                attN = top, 26
+                MODULE
+                {
+                    name = ModuleRoboticRotationServo
+                    isEnabled = True
+                    stagingEnabled = True
+                    targetAngle = 0
+                    traverseVelocity = 5
+                    servoIsLocked = True
+                }
+                MODULE
+                {
+                    name = ModulePartVariants
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleResourceAutoShiftState
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = dockingPort2
+                cid = 971784050
+                uid = 971784050
+                mid = 250126815
+                persistentId = 2215088443
+                launchID = 2
+                parent = 25
+                position = 0,-0.15,-1.73296
+                rotation = -0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.05
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 27
+                attN = bottom, 25
+                MODULE
+                {
+                    name = ModuleDockingNode
+                    isEnabled = True
+                    stagingEnabled = False
+                    state = Ready
+                    dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleColorChanger
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = dockingPort2
+                cid = 1324027876
+                uid = 1324027876
+                mid = 250126815
+                persistentId = 3828798151
+                launchID = 2
+                parent = 26
+                position = 0,-0.15,-2.298726
+                rotation = 0,-0.7071068,-0.7071068,0
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.05
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = top, 26
+                attN = bottom, 28
+                MODULE
+                {
+                    name = ModuleDockingNode
+                    isEnabled = True
+                    stagingEnabled = False
+                    state = Ready
+                    dockUId = 0
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleColorChanger
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = famJamestownAirlock
+                cid = 3730051701
+                uid = 3730051701
+                mid = 250126815
+                persistentId = 3371741422
+                launchID = 2
+                parent = 27
+                position = 0,-0.15,-2.858726
+                rotation = -0.7071068,0,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 0
+                srfN = , -1
+                mass = 0.26
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, 27
+                MODULE
+                {
+                    name = ModuleAnimateGeneric
+                    isEnabled = True
+                    stagingEnabled = False
+                    animTime = 1
+                    animSwitch = False
+                }
+                MODULE
+                {
+                    name = ModuleCommand
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleSAS
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleReactionWheel
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleDataTransmitter
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleRCSFX
+                    isEnabled = True
+                    stagingEnabled = False
+                }
+                MODULE
+                {
+                    name = ModuleLight
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = FAMBoardingStairs
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                RESOURCE
+                {
+                    name = ElectricCharge
+                    amount = 75
+                    maxAmount = 75
+                    flowState = True
+                }
+                RESOURCE
+                {
+                    name = MonoPropellant
+                    amount = 12
+                    maxAmount = 12
+                    flowState = True
+                }
+            }
+            PART
+            {
+                name = solarPanels3
+                cid = 2840797923
+                uid = 2840797923
+                mid = 250126815
+                persistentId = 3648958937
+                launchID = 2
+                parent = 0
+                position = -1.15,0.72,-1.26
+                rotation = -0.1227878,-0.6963642,0.1227878,0.6963642
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.0175
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                    animTime = 1
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels4
+                cid = 3381963526
+                uid = 3381963526
+                mid = 250126815
+                persistentId = 192493276
+                launchID = 2
+                parent = 0
+                position = 0,0.72,-1.3
+                rotation = -0.1227878,-0.6963642,0.1227878,0.6963642
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.0175
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                    animTime = 1
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels3
+                cid = 3197344656
+                uid = 3197344656
+                mid = 250126815
+                persistentId = 2172537823
+                launchID = 2
+                parent = 0
+                position = 1.15,0.72,-1.26
+                rotation = -0.1227878,-0.6963642,0.1227878,0.6963642
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.0175
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                    animTime = 1
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels3
+                cid = 664455722
+                uid = 664455722
+                mid = 250126815
+                persistentId = 2811511239
+                launchID = 2
+                parent = 0
+                position = -1.15,0.72,1.26
+                rotation = -0.1053888,0.699209,-0.1053888,0.699209
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.0175
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                    animTime = 1
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels4
+                cid = 1352530620
+                uid = 1352530620
+                mid = 250126815
+                persistentId = 3822260772
+                launchID = 2
+                parent = 0
+                position = 0,0.72,1.3
+                rotation = -0.1053888,0.699209,-0.1053888,0.699209
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.0175
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                    animTime = 1
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = solarPanels3
+                cid = 3472453407
+                uid = 3472453407
+                mid = 250126815
+                persistentId = 941425161
+                launchID = 2
+                parent = 0
+                position = 1.15,0.72,1.26
+                rotation = -0.1053888,0.699209,-0.1053888,0.699209
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.0175
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleDeployableSolarPanel
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                    animTime = 1
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = HighGainAntenna5.v2
+                cid = 3120455561
+                uid = 3120455561
+                mid = 250126815
+                persistentId = 912617299
+                launchID = 2
+                parent = 0
+                position = 1.36,0.37,1.3
+                rotation = 0,-0.7071068,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.07
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                attN = bottom, -1
+                MODULE
+                {
+                    name = ModuleDeployableAntenna
+                    isEnabled = True
+                    stagingEnabled = True
+                    deployState = EXTENDED
+                    animTime = 1
+                }
+                MODULE
+                {
+                    name = ModuleDataTransmitter
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+            PART
+            {
+                name = ladder1
+                cid = 553061939
+                uid = 553061939
+                mid = 250126815
+                persistentId = 37039677
+                launchID = 2
+                parent = 0
+                position = -0.87,-0.57,1.565
+                rotation = 0,0.7071068,0,0.7071068
+                mirror = 1,1,1
+                symMethod = Radial
+                istg = -1
+                resPri = 0
+                dstg = 0
+                sqor = -1
+                sepI = -1
+                sidx = -1
+                attm = 1
+                srfN = srfAttach, 0
+                mass = 0.005
+                shielded = False
+                temp = 285
+                tempExt = 285
+                state = 0
+                attached = True
+                flag = Squad/Flags/default
+                rTrf = _default
+                autostrutMode = Off
+                rigidAttachment = False
+                modCost = 0
+                modMass = 0
+                MODULE
+                {
+                    name = ModuleCargoPart
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+            }
+        }
+    }
+    ROSTER
+    {
+        KERBAL
+        {
+            name = Eddwin Kerman
+            gender = Male
+            type = Crew
+            trait = Pilot
+            brave = 0.95
+            dumb = 0.25
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 1398963561
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 3555679344
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Gordo Kerman
+            gender = Male
+            type = Crew
+            trait = Pilot
+            brave = 0.9
+            dumb = 0.35
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 2947246164
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 3571059948
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Tracie Kerman
+            gender = Female
+            type = Crew
+            trait = Pilot
+            brave = 0.86
+            dumb = 0.25
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 877573679
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 2038089959
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Karrin Kerman
+            gender = Female
+            type = Crew
+            trait = Scientist
+            brave = 0.74
+            dumb = 0.18
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 1335639430
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 2094394941
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Margo Kerman
+            gender = Female
+            type = Crew
+            trait = Engineer
+            brave = 0.67
+            dumb = 0.08
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 2648962650
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 1575923049
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Ellyn Kerman
+            gender = Female
+            type = Crew
+            trait = Pilot
+            brave = 0.85
+            dumb = 0.17
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 962023887
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 426394057
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Danni Kerman
+            gender = Female
+            type = Crew
+            trait = Engineer
+            brave = 0.88
+            dumb = 0.12
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 2339895354
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 3752590685
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Oktavio Kerman
+            gender = Male
+            type = Crew
+            trait = Engineer
+            brave = 0.78
+            dumb = 0.19
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 2300988894
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 1588760295
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Alayda Kerman
+            gender = Female
+            type = Crew
+            trait = Engineer
+            brave = 0.78
+            dumb = 0.07
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 2700074408
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 3621317146
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        KERBAL
+        {
+            name = Mollie Kerman
+            gender = Female
+            type = Crew
+            trait = Pilot
+            brave = 0.96
+            dumb = 0.25
+            state = Available
+            idx = -1
+            veteran = False
+            extraXP = 0
+            CAREER_LOG
+            {
+                flight = 0
+            }
+            FLIGHT_LOG
+            {
+                flight = 0
+            }
+            INVENTORY
+            {
+                name = ModuleInventoryPart
+                isEnabled = True
+                inventory = evaChute,evaJetpack
+                STOREDPARTS
+                {
+                    STOREDPART
+                    {
+                        slotIndex = 0
+                        partName = evaChute
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaChute
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 623489650
+                        }
+                    }
+                    STOREDPART
+                    {
+                        slotIndex = 1
+                        partName = evaJetpack
+                        quantity = 1
+                        stackCapacity = 1
+                        variantName = 
+                        PART
+                        {
+                            name = evaJetpack
+                            cid = 0
+                            uid = 0
+                            mid = 0
+                            launchID = 0
+                            parent = 0
+                            position = 0,0,0
+                            rotation = 0,0,0,1
+                            mirror = 1,1,1
+                            symMethod = Radial
+                            persistentId = 1895972480
+                            RESOURCE
+                            {
+                                name = EVA Propellant
+                                amount = 5
+                                maxAmount = 5
+                                flowState = True
+                                isTweakable = False
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    SCENARIO
+    {
+        name = FAMScenarioObjectives
+        scene = 7
+        fleet = modular
+        mission = sea-dragon
+        focus = Sea Dragon
+        milestone = 
+        fromPad = False
+        completed = 0
+        siteLatitude = -83.1080906
+        siteLongitude = 21.7767579
+        ASSET
+        {
+            role = annex
+            partId = 2038909671
+        }
+        ASSET
+        {
+            role = upper
+            partId = 3360529593
+        }
+        ASSET
+        {
+            role = booster
+            partId = 2662291057
+        }
+        ASSET
+        {
+            role = habitat
+            partId = 3472183339
+        }
+    }
+}

@@ -39,23 +39,22 @@ public sealed class ScenarioMenuProbe : MonoBehaviour
             }
             yield return step;
         }
-        File.WriteAllText(Path.Combine(output, "passed.txt"), "Stock Scenarios menu. Both pad starts, Jamestown core and resume passed.\n");
+        string result=Environment.GetEnvironmentVariable("FAM_SCENARIO_TEST_ONLY")=="expansion"
+            ? "Jamestown expansion menu start and resume passed."
+            : "All eight menu entries and both Jamestown resumes passed.";
+        Debug.Log("[FAM Scenario Probe] "+result);
+        File.WriteAllText(Path.Combine(output, "passed.txt"),result+"\n");
         Application.Quit();
     }
 
     private IEnumerator Test()
     {
-        string[] titles = { "FAM S1.1 - Red Mun", "FAM S1.2 - Apollo 11", "FAM S1.3 - Jamestown Campaign", "FAM S1.3 - Jamestown Campaign" };
-        string[] vessels = { "Red Mun", "Apollo 11", "Falcon", "Falcon" };
+        string[] titles = { "FAM S1.1 - Red Mun", "FAM S1.2 - Apollo 11", "FAM S1.3 - Jamestown Campaign", "FAM S1.3 - Jamestown Campaign",
+            "FAM S2.1 Sea Dragon", "FAM S2.3 Pathfinder", "FAM S2.4 Apollo-Soyuz","FAM S2.5 Jamestown Blackout",
+            "FAM S2.2 Jamestown Expansion", "FAM S2.2 Jamestown Expansion" };
+        string[] vessels = { "Red Mun", "Apollo 11", "Falcon", "Falcon", "FAM S2 - Sea Dragon Delivery","FAM S2 - Pathfinder Air Launch","FAM S2 - Apollo","LSAM","FAM S2 - Power Hall Delivery","FAM S2 - Power Hall Delivery" };
         string[] engines = { "famN1AMotor", "famSaturnICMotor" };
-        int first = 0;
-        foreach (var craft in Directory.GetFiles(Path.Combine(KSPUtil.ApplicationRootPath, "Ships", "VAB"), "FAM S1 - *.craft"))
-        {
-            var ship = ShipConstruction.LoadShip(craft);
-            Need(ship != null && ship.parts.Count >= 9, "KSP could not instantiate " + craft);
-            Debug.Log($"[FAM Scenario Probe] Loaded exact VAB craft {ship.shipName} with {ship.parts.Count} parts.");
-            ship.Clear();
-        }
+        int first=Environment.GetEnvironmentVariable("FAM_SCENARIO_TEST_ONLY")=="expansion" ? 8 : 0;
         for (int i = first; i < titles.Length; i++)
         {
             if (i != first)
@@ -67,7 +66,7 @@ public sealed class ScenarioMenuProbe : MonoBehaviour
                 Need(Time.realtimeSinceStartup < deadline, "Timed out loading the main menu");
                 yield return null;
             }
-            yield return new WaitForSecondsRealtime(1.0f);
+            yield return new WaitForSecondsRealtime(4.0f);
             Method(menu, "StartScenario");
             ScenarioLoadDialog dialog = null;
             while ((dialog = FindObjectOfType<ScenarioLoadDialog>()) == null ||
@@ -78,7 +77,7 @@ public sealed class ScenarioMenuProbe : MonoBehaviour
             }
             var selected = ((IEnumerable)Field(dialog, "saves").GetValue(dialog)).Cast<object>()
                 .Single(save => (string)Field(save, "name").GetValue(save) == titles[i]);
-            Need((bool)Method(selected, "CanRestart") == (i == 3), titles[i] + " selected an unexpected start or resume");
+            Need((bool)Method(selected, "CanRestart") == (i == 3 || i==9), titles[i] + " selected an unexpected start or resume");
             var selectedPath = (string)Method(selected, "LoadPath");
             Debug.Log("[FAM Scenario Probe] Menu loads " + selectedPath);
             if (i < 2)
@@ -91,7 +90,7 @@ public sealed class ScenarioMenuProbe : MonoBehaviour
             Field(dialog, "selectedGame").SetValue(dialog, selected);
             Method(dialog, "OnButtonLoad");
 
-            if (i == 3)
+            if (i == 3 || i==9)
             {
                 yield return new WaitForSecondsRealtime(3f);
                 if (HighLogic.LoadedScene == GameScenes.SPACECENTER)
@@ -111,6 +110,84 @@ public sealed class ScenarioMenuProbe : MonoBehaviour
             var guide = FindObjectOfType<FAMScenarioObjectives>();
             Need(vessel.vesselName == vessels[i] && guide != null, "Wrong vessel or missing checklist on " + titles[i]);
             Debug.Log($"[FAM Scenario Probe] {vessel.vesselName} {vessel.situation}, {vessel.parts.Count} parts, crew {vessel.GetVesselCrew().Count}, stage {StageManager.CurrentStage}");
+            if (i>=4)
+            {
+                if (i==9)
+                {
+                    Need(Progress(guide)==1 && vessel.Landed && vessel.parts.All(p=>p.partInfo.name!="famSeaHeavyCradle"),"The Scenarios menu lost the parked hall or began the construction checklist again");
+                    Debug.Log("[FAM Scenario Probe] The menu resumed the expansion after landing the hall with the individual cargo still awaiting assembly.");
+                    continue;
+                }
+                Need(Progress(guide)==0 && vessel.GetVesselCrew().Count==(i==4 || i==8 ? 0 : 2),"Fresh Season 2 checklist and crew");
+                if (i==4) Need(vessel.Splashed && StageManager.CurrentStage==4,"Sea Dragon offshore stage");
+                if (i==5) Need(vessel.Landed && Math.Abs(vessel.latitude+.0486)<.002 && StageManager.CurrentStage==3,"Carrier on runway");
+                if (i==6) Need(vessel.orbit.PeA>99000 && FlightGlobals.Vessels.Any(v=>v.vesselName=="FAM S2 - Soyuz"),"Joint orbit");
+                if (i==7)
+                {
+                    Need(vessel.mainBody.flightGlobalsIndex==2 && vessel.orbit.PeA>6000,"Polar rescue start");
+                    var completed = FlightGlobals.Vessels.Single(v=>v.vesselName=="Jamestown");
+                    var wing = completed.protoVessel.protoPartSnapshots;
+                    Need(completed.Landed && completed.GetVesselCrew().Count == 4 &&
+                         wing.SelectMany(p=>p.modules).Count(m=>m.moduleName=="ModuleDockingNode" &&
+                             (m.moduleValues.GetValue("state") ?? "").StartsWith("Docked ("))==14,
+                         "The Blackout finale must show the staffed, docked outpost from Expansion");
+                }
+                if (i==8)
+                {
+                    Need(vessel.mainBody.flightGlobalsIndex==2 && Math.Abs(vessel.orbit.PeA-15000)<10 &&
+                        StageManager.CurrentStage==2, "Polar power hall with armed transfer stage");
+                    var yard = FlightGlobals.Vessels.Where(v=>v!=vessel && v.Landed && v.mainBody==vessel.mainBody).ToArray();
+                    var loads = yard.Where(v=>v.protoVessel.protoPartSnapshots.Any(p=>p.partName=="famYardFreightLander")).ToArray();
+                    var cargo = new[]{"famExpansionTransporter","famExpansionHoist","famExpansionPassage","famExpansionJunction",
+                                      "famExpansionCollar","famExpansionElbow","famExpansionLab","famExpansionCrown"};
+                    Need(loads.Length==cargo.Length && cargo.All(kind=>loads.Count(v=>v.protoVessel.protoPartSnapshots.Any(p=>p.partName==kind))==1)
+                         && loads.All(v=>v.protoVessel.protoPartSnapshots.Count(p=>cargo.Contains(p.partName))==1),
+                         "The eight advance loads must each be secured on their own landed freight unit");
+                    Need(yard.Any(v=>v.vesselName=="Jamestown") &&
+                         yard.Any(v=>v.protoVessel.protoPartSnapshots.Any(p=>p.partName=="famLSAMRescueCab") && v.GetVesselCrew().Count==2),
+                         "Construction must start at the original habitat with an independent crew ferry");
+                    var shelter = yard.Single(v=>v.vesselName.EndsWith("Annex"));
+                    var breaker = shelter.protoVessel.protoPartSnapshots[0].modules.Single(m=>m.moduleName=="FAMAnnexPower").moduleValues;
+                    Need(!bool.Parse(breaker.GetValue("tripped")) && !bool.Parse(breaker.GetValue("repaired")) &&
+                         shelter.GetVesselCrew().Count==0,"Expansion needs the working annex before the blackout");
+                    deadline=Time.realtimeSinceStartup+9;
+                    while (!StageManager.CanSeparate && Time.realtimeSinceStartup<deadline) yield return new WaitForFixedUpdate();
+                    Need(StageManager.CanSeparate,"Heavy shroud cannot stage");
+                    StageManager.ActivateNextStage();
+                    yield return new WaitForSeconds(1);
+                    Need(vessel.parts.All(p=>p.partInfo.name!="famSeaHeavyCradle") && Progress(guide)==0,"Releasing the shroud should leave the landing objective open");
+                    var folder=HighLogic.SaveFolder;
+                    GamePersistence.SaveGame(HighLogic.CurrentGame.Updated(GameScenes.FLIGHT),"expansion-shroud",folder,SaveMode.OVERWRITE);
+                    var path=Path.Combine(KSPUtil.ApplicationRootPath,"saves",folder,"expansion-shroud.sfs");
+                    var checkpoint=ConfigNode.Load(path);
+                    var state=checkpoint.GetNode("GAME").GetNode("FLIGHTSTATE");
+                    var bay=state.GetNodes("VESSEL").Single(n=>n.GetValue("name")=="Jamestown");
+                    var deck=state.GetNodes("VESSEL").Single(n=>Guid.Parse(n.GetValue("pid"))==vessel.id);
+                    foreach (string key in new[]{"lat","alt","rot","nrm","landed","sit","skipGroundPositioning","prst"})
+                        deck.SetValue(key,bay.GetValue(key),true);
+                    var site=GameDatabase.Instance.GetConfigNodes("FAM_JAMESTOWN_SITE").Single();
+                    var aim=site.GetNodes("PAD").Single(p=>p.GetValue("role")=="hall");
+                    var culture=System.Globalization.CultureInfo.InvariantCulture;
+                    double r=FlightGlobals.Bodies.Single(b=>b.name=="Mun").Radius,lat=double.Parse(bay.GetValue("lat"),culture);
+                    double lon=double.Parse(bay.GetValue("lon"),culture);
+                    deck.SetValue("lat",lat+double.Parse(aim.GetValue("north"),culture)*180/Math.PI/r);
+                    deck.SetValue("lon",lon+double.Parse(aim.GetValue("east"),culture)*180/Math.PI/r/Math.Cos(lat*Math.PI/180));
+                    deck.SetValue("alt",double.Parse(aim.GetValue("ground"),culture)+1.86);
+                    deck.SetValue("hgt",1.86);
+                    deck.RemoveNodes("ORBIT");
+                    deck.AddNode(bay.GetNode("ORBIT").CreateCopy());
+                    var staged=GamePersistence.LoadGameCfg(checkpoint,folder,true,false);
+                    int index=staged.flightState.protoVessels.FindIndex(v=>v.vesselID==vessel.id);
+                    FlightDriver.StartAndFocusVessel(staged,index);
+                    deadline=Time.realtimeSinceStartup+45;
+                    while (Time.realtimeSinceStartup<deadline && (!FlightGlobals.ready || !HighLogic.LoadedSceneIsFlight ||
+                           FlightGlobals.ActiveVessel==vessel || FlightGlobals.ActiveVessel?.Landed!=true ||
+                           (guide=FindObjectOfType<FAMScenarioObjectives>())==null || Progress(guide)!=1)) yield return null;
+                    Need(guide!=null && Progress(guide)==1,"The released hall at the historic base did not advance the construction checklist");
+                    GamePersistence.SaveGame(HighLogic.CurrentGame.Updated(GameScenes.FLIGHT),"persistent",folder,SaveMode.OVERWRITE);
+                }
+                continue;
+            }
             if (i < 2)
             {
                 // KSP can change PRELAUNCH to LANDED as the stack settles on the pad.

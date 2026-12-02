@@ -95,8 +95,8 @@ def surface_offset(shell, point, outward):
     return distance - closest
 
 
-def surface_pose(parent, child, height, azimuth):
-    shell = mesh_triangles(ART / (parent + ".mu"), ("Exterior",))
+def surface_pose(parent, child, height, azimuth, model_path=None):
+    shell = mesh_triangles(model_path or ART / (parent + ".mu"), ("Exterior",))
     radial = (cos(azimuth), 0, sin(azimuth))
     center = (0, height, 0)
     if child == "parachuteRadial":

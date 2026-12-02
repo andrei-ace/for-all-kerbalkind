@@ -69,12 +69,12 @@ GAME
             lct = 47797
             lastUT = 47797
             root = 0
-            lat = -77.01
-            lon = 11.2302
-            alt = 6038.8
-            hgt = 2.04
+            lat = -83.09605848630225
+            lon = 21.547568388987656
+            alt = 6176.37567
+            hgt = 2.0400717990864927
             nrm = 0,1,0
-            rot = -0.6304543,-0.08742784,-0.7679401,0.07177546
+            rot = -0.5615024,-0.04728093,-0.8255597,0.03050983
             stg = 1
             prst = False
             ref = 3091727653
@@ -82,11 +82,11 @@ GAME
             altDispState = AGL
             ORBIT
             {
-                SMA = 103019.4
+                SMA = 103088.18783589955
                 ECC = 0.9997
-                INC = 77.01
+                INC = 83.09605848630225
                 LPE = 90
-                LAN = 11.2302
+                LAN = 21.547568388987656
                 MNA = 3.141592653589793
                 EPH = 47797
                 REF = 2
@@ -219,6 +219,12 @@ GAME
                     stagingEnabled = False
                     state = Ready
                     dockUId = 0
+                }
+                MODULE
+                {
+                    name = RetractableLadder
+                    isEnabled = True
+                    stagingEnabled = True
                 }
                 RESOURCE
                 {
@@ -500,7 +506,7 @@ GAME
                 ECC = 0
                 INC = 90
                 LPE = 0
-                LAN = 12.0
+                LAN = 196.24411147605872
                 MNA = 4.4
                 EPH = 47797
                 REF = 2
@@ -974,7 +980,7 @@ GAME
                 ECC = 0
                 INC = 90
                 LPE = 0
-                LAN = 12.0
+                LAN = 196.24411147605872
                 MNA = 4.1
                 EPH = 47797
                 REF = 2
@@ -1102,6 +1108,12 @@ GAME
                 MODULE
                 {
                     name = FAMDockControls
+                    isEnabled = True
+                    stagingEnabled = True
+                }
+                MODULE
+                {
+                    name = RetractableLadder
                     isEnabled = True
                     stagingEnabled = True
                 }
@@ -2770,6 +2782,12 @@ GAME
                     isEnabled = True
                     stagingEnabled = True
                 }
+                MODULE
+                {
+                    name = FAMBoardingStairs
+                    isEnabled = True
+                    stagingEnabled = True
+                }
                 RESOURCE
                 {
                     name = ElectricCharge
@@ -3200,7 +3218,7 @@ GAME
                 ECC = 0
                 INC = 90
                 LPE = 0
-                LAN = 12.0
+                LAN = 196.24411147605872
                 MNA = 4.2
                 EPH = 47797
                 REF = 2
@@ -3325,6 +3343,12 @@ GAME
                     stagingEnabled = False
                     state = Ready
                     dockUId = 0
+                }
+                MODULE
+                {
+                    name = RetractableLadder
+                    isEnabled = True
+                    stagingEnabled = True
                 }
                 RESOURCE
                 {
@@ -3560,7 +3584,7 @@ GAME
                 ECC = 0.16
                 INC = 90
                 LPE = 30
-                LAN = 12.0
+                LAN = 196.24411147605872
                 MNA = 1.25
                 EPH = 47797
                 REF = 2
@@ -4739,8 +4763,8 @@ GAME
             milestone = Return the Shackleton core
             fromPad = False
             completed = 0
-            siteLatitude = -77.0
-            siteLongitude = 12.0
+            siteLatitude = -83.1080906
+            siteLongitude = 21.7767579
             ASSET
             {
                 role = lander
@@ -4777,8 +4801,8 @@ GAME
             milestone = Establish Jamestown
             fromPad = False
             completed = 0
-            siteLatitude = -77.0
-            siteLongitude = 12.0
+            siteLatitude = -83.1080906
+            siteLongitude = 21.7767579
             ASSET
             {
                 role = habitat
@@ -4792,8 +4816,8 @@ GAME
             milestone = Establish Jamestown
             fromPad = False
             completed = 0
-            siteLatitude = -77.0
-            siteLongitude = 12.0
+            siteLatitude = -83.1080906
+            siteLongitude = 21.7767579
             ASSET
             {
                 role = habitat
@@ -4824,8 +4848,8 @@ GAME
             milestone = Rescue Apollo 24
             fromPad = False
             completed = 0
-            siteLatitude = -77.0
-            siteLongitude = 12.0
+            siteLatitude = -83.1080906
+            siteLongitude = 21.7767579
             ASSET
             {
                 role = habitat

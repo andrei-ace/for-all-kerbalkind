@@ -11,6 +11,7 @@ from attachments import rotate, world_direction
 from config import Node, read_node
 from craft import Craft, Piece, fleet, rescue_target
 from hardware import add_rcs, module, part_config, resource
+from lander_access import BOARDING
 from modular_models import (
     AIRLOCK,
     AIRLOCK_MASS,
@@ -221,6 +222,7 @@ def cargo_configs():
     )
     add_rcs(airlock, capacity=12, thrust=0.08)
     airlock.child(jamestown_lights(0.02))
+    airlock.child(module("FAMBoardingStairs"))
     adapter = part_config(CARGO)
     adapter.set("title", CARGO.title)
     adapter.children("MODEL")[0].set("model", f"{ADDON}/Parts/{CARGO.id}")
@@ -347,6 +349,8 @@ def configure(game, folder, bases):
                 if index < len(models) - 1:
                     marker = "fuelMount" if structural else "engineMount"
                     node_at(cfg, "bottom", nodes[marker], joint_size)
+            if ident in BOARDING:
+                BOARDING[ident].install(cfg)
             cfg.write(folder / (ident + ".cfg"))
             configs[ident] = cfg
     for stage, ident in TAIL_FINS.items():
@@ -683,7 +687,8 @@ def verify_review(root, game):
         need(model_url.startswith(f"{ADDON}/Parts/"), f"Wrong review model location for {ident}")
         model_path = root / "GameData" / (model_url + ".mu")
         if ident in ("famJamestown", FRAME, AIRLOCK, PAD, POD.id, CARGO.id):
-            editable_export = ROOT / "art/season-1/modular/parts" / model_path.name
+            art = root / "art" if (root / "art").is_dir() else ROOT / "art"
+            editable_export = art / "season-1/modular/parts" / model_path.name
             need(editable_export.read_bytes() == model_path.read_bytes(),
                  f"{ident} in the review game differs from the mesh used to render the gallery")
         model = Mu().read(model_path)
@@ -715,6 +720,15 @@ def verify_review(root, game):
                  for step in steps) and abs(curve.keys[0].value) > 0.9 and abs(curve.keys[-1].value) < 1e-5
                  and any(o.transform.name == "Ground shoe" and hasattr(o, "collider") for o in hinge.children),
                  "The four tread colliders and ground shoe must fold through the airlock hinge")
+            slide = next(o for o in hinge.children if o.transform.name == "stairExtension")
+            moving = {o.transform.name:o for o in slide.children}
+            contacts = ["Extension shoe", *(f"Extension tread {n}" for n in range(1,4))]
+            need("FAMBoardingStairs" in systems and all(not moving[n].collider.isTrigger for n in contacts),
+                 "The airlock needs a moving lower shoe and three load-bearing extension treads")
+            main_grip = next(o for o in hinge.children if o.transform.name == "Stair handhold")
+            need(all(o.tag_and_layer.tag=="Ladder" and o.collider.isTrigger
+                     for o in (main_grip,moving["Extension handhold"])),
+                 "Both flights of stairs need stock EVA handholds that travel with their own treads")
         if ident == FRAME:
             need(STAIR_GROUP not in nodes and "ModuleAnimateGeneric" not in modules(cfg)
                  and "FAMBaseLift" in modules(cfg) and all(f"jack{i}Mount" in nodes for i in range(1, 5)),

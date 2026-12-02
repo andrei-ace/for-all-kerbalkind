@@ -3,12 +3,12 @@
 from config import Node
 from parts import APOLLO, L3, LOGISTICS, SEASON, SHIPS
 from config import read_node
+from yard_site import MARKER_LATITUDE as SITE_LAT, MARKER_LONGITUDE as SITE_LON, campaign_node, survey_config
 
 GROUP = "FAMSeasonOne"
 SOVIET = GROUP + "Soviet"
 AMERICAN = GROUP + "American"
 AGENCY = "Kerbin World-Firsts Record-Keeping Society"
-SITE_LAT, SITE_LON = -77.0, 12.0
 BASE = "FAMS1Jamestown"
 FERRY = "FAMS1RescueFerry"
 OSPREY = "Apollo 24 Osprey"
@@ -264,7 +264,7 @@ def jamestown_campaign():
         targetBody="Mun",
         owned="true",
     )
-    target.child(Node("ORBIT", SMA=295000, ECC=0.16, INC=90, LPE=30, LAN=12, MNA=1.25, EPH=0, REF=2))
+    target.child(Node("ORBIT", SMA=295000, ECC=0.16, INC=90, LPE=30, LAN=campaign_node(0), MNA=1.25, EPH=0, REF=2))
     target.child(Node("CREW", name="@/survivor", gender="Female", count=1, addToRoster="true"))
     c.child(Node("BEHAVIOUR", name="SpawnOsprey", type="SpawnVessel").child(target))
     tasks = (
@@ -365,6 +365,7 @@ def jamestown_campaign():
 
 
 def write_contracts():
+    survey_config().write(SEASON / "JamestownSite.cfg")
     folder = SEASON / "Contracts"
     group_config = Node(
         "CONTRACT_GROUP",

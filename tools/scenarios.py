@@ -2,7 +2,7 @@
 
 from collections import Counter
 from dataclasses import dataclass, replace
-from math import cos, pi, radians, sin
+from math import cos, hypot, pi, radians, sin, sqrt
 from uuid import NAMESPACE_URL, uuid5
 from zlib import crc32
 
@@ -10,6 +10,8 @@ from copy import deepcopy
 
 from config import Node
 from contracts import SITE_LAT, SITE_LON
+from yard_site import (DAYLIGHT as SHACKLETON_DAYLIGHT, FALCON_PAD, HABITAT_HEADING, LEGACY_MARKER, MUN_RADIUS,
+                       campaign_node, pad_coordinates)
 from craft import Craft, fleet, rescue_target, vec
 from crew import (
     ALEXEI,
@@ -33,11 +35,9 @@ SCENARIOS = ROOT / "saves" / "scenarios"
 KERBIN = 1
 KERBIN_RADIUS = 600_000
 MUN = 2
-MUN_RADIUS = 200_000
 # The stock LaunchPad location and deck height from a KSP 1.12.5 prelaunch save.
 PAD_LAT, PAD_LON, PAD_HEIGHT = -0.0972078, -74.5576741, 72.486
 EPOCH = 20_000
-SHACKLETON_DAYLIGHT = 47_797
 FLAG = "Squad/Flags/default"
 OBJECTIVE_ASSETS = {
     "famLK": "lander",
@@ -51,8 +51,16 @@ OBJECTIVE_ASSETS = {
     "famIceCorer": "corer",
     "famJamestown": "habitat",
     "famLSAMCab": "ferry",
+    "famLSAMRescueCab": "ferry",
     "famLSAMDriveTank": "drive",
     "famRescueTank": "tank",
+    "famAnnex": "annex", "famSeaFirstTank": "booster", "famSeaUpperTank": "upper",
+    "famCarrier": "carrier", "famPathfinder": "pathfinder", "famJointAdapter": "adapter",
+    "famSoyuzCabin": "soyuz", "famSoyuzOrbital": "visitor", "famSoyuzService": "soyuzService",
+    "famExpansionHall": "hall", "famExpansionFrame": "hallFrame", "famExpansionJunction": "junction",
+    "famExpansionCrown": "crown", "famExpansionPassage": "passage", "famExpansionCollar": "collar",
+    "famExpansionElbow": "elbow", "famExpansionLab": "lab", "famExpansionTransporter": "transporter",
+    "famExpansionHoist": "hoist",
 }
 
 
@@ -101,6 +109,12 @@ class Surface:
     altitude: float = 2_200
     at_pad: bool = False
     heading: float = 0
+    site: str = ""
+    reference_height: float | None = None
+    pitch: float = 0
+    # When a terrain survey supplies a gradient, altitude is ground ASL and the
+    # reference height is the distance from the local shoe plane to the part root.
+    ground_grade: tuple[float, float] | None = None
 
     def rotation(self):
         # Body-fixed axes. At zero longitude local up points along +X and forward points north.
@@ -118,19 +132,30 @@ class Surface:
             cos(b) * w - sin(b) * y,
         )
         c, s = cos(radians(self.heading) / 2), sin(radians(self.heading) / 2)
-        return vec((c * x - s * z, c * y + s * w, c * z + s * x, c * w - s * y))
+        attitude = (c*x-s*z,c*y+s*w,c*z+s*x,c*w-s*y)
+        if self.ground_grade is not None:
+            from season2_fleet import product
+            east, north = self.ground_grade
+            length = hypot(1, east, north)
+            scale = sqrt(2 * (1 + 1 / length))
+            tilt = (-north / (length * scale), 0, east / (length * scale), scale / 2)
+            attitude = product(product((x, y, z, w), tilt), (0, s, 0, c))
+        if self.site == "Runway":
+            from season2_fleet import SPH_ROTATION, product, rotation
+            attitude = product(product(attitude, SPH_ROTATION),rotation((1,0,0),-radians(self.pitch)))
+        return vec(attitude)
 
     def orbit(self, altitude):
         # A landed vessel still needs an ORBIT reference. KSP positions it with the saved
         # latitude/longitude, then places its feet on the terrain when unpacking it.
         return Orbit(
-            ((KERBIN_RADIUS if self.at_pad else MUN_RADIUS) + altitude) / 2,
+            ((KERBIN_RADIUS if self.at_pad or self.site else MUN_RADIUS) + altitude) / 2,
             abs(self.latitude),
             self.longitude,
             pi,
             0.9997,
             90 if self.latitude < 0 else 270,
-            body=KERBIN if self.at_pad else MUN,
+            body=KERBIN if self.at_pad or self.site else MUN,
         )
 
 
@@ -140,6 +165,9 @@ class Start:
     location: Orbit | Surface
     crew: tuple[Crew, ...] = ()
     active_engine: str = ""
+    parking_brake: bool = False
+    room_crew: tuple[tuple[int, tuple[Crew, ...]], ...] = ()
+    pressure_berths: tuple[tuple[int, int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -150,6 +178,7 @@ class Operation:
     vessels: tuple[str, ...]
     expected_crew: tuple = ()
     from_pad: bool = False
+    yard_steps: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -159,6 +188,7 @@ class Scenario:
     flights: tuple[Start, ...]
     operations: tuple[Operation, ...]
     epoch: int = EPOCH
+    commnet: bool = False
 
 
 def orbiter(title, cabin, separator, service):
@@ -200,7 +230,9 @@ def scenarios():
     falcon = lander("Falcon", "famLMAscent", "famLMDescent", corer=True)
     # Stock Mun terrain sampled across the landing footprint at local daylight.
     # The survey deck stays clear of the future habitat target.
-    survey_site = Surface(-77.01, 11.2302, 6038.80)
+    survey_site = Surface(*pad_coordinates(FALCON_PAD), FALCON_PAD.ground_asl,
+                          heading=(HABITAT_HEADING-180)%360, ground_grade=FALCON_PAD.grade)
+    plane = campaign_node()
     campaigns = (
         Scenario(
             "FAM S1.1 - Red Mun",
@@ -243,13 +275,13 @@ def scenarios():
                 Start(falcon, survey_site, (ED, MOLLY)),
                 Start(
                     orbiter("Endeavour", "famApolloCM", "famRing250", "famApolloSM"),
-                    Orbit(232_000, 90, SITE_LON, 4.4),
+                    Orbit(232_000, 90, plane, 4.4),
                     (WUBBO,),
                     "famApolloSM",
                 ),
-                Start(habitat(), Orbit(234_000, 90, SITE_LON, 4.1), active_engine="famHabCradle"),
-                Start(ferry(), Orbit(231_000, 90, SITE_LON, 4.2), (TRACY, DANIELLE), "famLSAMDrive"),
-                Start(rescue_target(), Orbit(295_000, 90, SITE_LON, 1.25, 0.16, 30), (ELLEN,)),
+                Start(habitat(), Orbit(234_000, 90, plane, 4.1), active_engine="famHabCradle"),
+                Start(ferry(), Orbit(231_000, 90, plane, 4.2), (TRACY, DANIELLE), "famLSAMDrive"),
+                Start(rescue_target(), Orbit(295_000, 90, plane, 1.25, 0.16, 30), (ELLEN,)),
             ),
             (
                 Operation("into-the-crater", "Falcon", "Return the Shackleton core", ("Falcon", "Endeavour")),
@@ -379,9 +411,8 @@ def part_state(start, index, launch_id, ids, stage_order, configs):
     for side in (field.removeprefix("node_stack_") for field, _ in
                  (entry for entry in config.entries if isinstance(entry, tuple)) if field.startswith("node_stack_")):
         part.add("attN", f"{side}, {piece.connections.get(side, -1)}")
-    if index == 0:
-        for kerbal in start.crew:
-            part.add("crew", kerbal.name)
+    for kerbal in start.crew if index == 0 else dict(start.room_crew).get(index, ()):
+        part.add("crew", kerbal.name)
     binding = start.craft.abort_action(piece)
     for definition in config.children("MODULE"):
         name = definition.values("name")[0]
@@ -411,7 +442,15 @@ def part_state(start, index, launch_id, ids, stage_order, configs):
                 module.set("stagingEnabled", "False")
             module.add("EngineIgnited", enabled).add("staged", enabled).add("currentThrottle", 0)
         elif name == "ModuleDockingNode":
-            module.add("state", "Ready").add("dockUId", 0)
+            if not module.values("state"):
+                module.add("state","Ready")
+            if not module.values("dockUId"):
+                module.add("dockUId",0)
+        elif name=="ModuleWheelBrakes" and start.parking_brake:
+            if module.values("brakeInput"):
+                module.set("brakeInput",1)
+            else:
+                module.add("brakeInput",1)
         elif name == "ModuleDeployableSolarPanel" and not module.values("deployState"):
             module.add("deployState", "EXTENDED")
         elif name == "ModuleJettison" and "bottom" not in piece.connections and not module.values("isJettisoned"):
@@ -427,6 +466,9 @@ def part_state(start, index, launch_id, ids, stage_order, configs):
                 )
             )
         part.child(module)
+    for naming in piece.settings:
+        if naming.kind == "VESSELNAMING":
+            part.child(deepcopy(naming))
     for tank in loaded_resources(config, piece.propellant_fraction):
         part.child(tank.add("flowState", "True"))
     return part
@@ -438,8 +480,16 @@ def vessel_state(start, launch_id, group, epoch, configs):
     ids = [stable_number(f"{group}/{name}/{index}") for index, _ in enumerate(craft.pieces)]
     surface = isinstance(start.location, Surface)
     pad = surface and start.location.at_pad
-    height = -min(p.position[1] - PARTS[p.kind].height / 2 for p in craft.sizing if p.kind in PARTS)
-    altitude = start.location.altitude + (height if pad else 0) if surface else start.location.altitude()
+    height = -1
+    if surface:
+        height = start.location.reference_height
+        if height is None:
+            height = -craft.editor_bounds(craft.sizing)[0]
+    site = start.location.site if surface else ""
+    surveyed = surface and start.location.ground_grade is not None
+    if surveyed:
+        height *= hypot(1, *start.location.ground_grade)
+    altitude = start.location.altitude + (height if pad or site or surveyed else 0) if surface else start.location.altitude()
     orbit = start.location.orbit(altitude) if surface else start.location
     last_stage = max(piece.stage for piece in craft.pieces)
     last_stage_is_lit = any(
@@ -451,10 +501,10 @@ def vessel_state(start, launch_id, group, epoch, configs):
         persistentId=stable_number(f"vessel/{group}/{name}"),
         name=name,
         type=craft.kind,
-        sit="PRELAUNCH" if pad else "LANDED" if surface else "ORBITING",
-        landed=str(surface).title(),
+        sit="SPLASHED" if site=="Water" else "PRELAUNCH" if pad or site=="Runway" else "LANDED" if surface else "ORBITING",
+        landed=str(surface and site!="Water").title(),
         skipGroundPositioning="False",
-        splashed="False",
+        splashed=str(site=="Water").title(),
         met=0,
         lct=epoch,
         lastUT=epoch,
@@ -463,7 +513,7 @@ def vessel_state(start, launch_id, group, epoch, configs):
         lon=start.location.longitude if surface else 0,
         alt=f"{altitude:.9g}",
         hgt=height if surface else -1,
-        nrm="0,1,0",
+        nrm=vec((0,sin(radians(start.location.pitch)),-cos(radians(start.location.pitch)))) if site=="Runway" else "0,1,0",
         rot=start.location.rotation() if surface else "0,0,0,1",
         stg=last_stage if last_stage >= 0 and last_stage_is_lit else last_stage + 1,
         prst="False",
@@ -475,9 +525,14 @@ def vessel_state(start, launch_id, group, epoch, configs):
         vessel.add("landedAt", "LaunchPad").add("displaylandedAt", "#autoLOC_6002112").add(
             "launchedFrom", "LaunchPad"
         )
+    elif site == "Runway":
+        vessel.add("landedAt","Runway").add("displaylandedAt","Runway").add("launchedFrom","Runway")
     vessel.child(orbit.node(epoch))
     # MainMenu saves the initial flight before it ever unpacks the vessels.
-    vessel.child(Node("ACTIONGROUPS"))
+    groups=Node("ACTIONGROUPS")
+    if start.parking_brake:
+        groups.add("Brakes","True, 0")
+    vessel.child(groups)
     vessel.child(
         Node(
             "DISCOVERY",
@@ -515,6 +570,26 @@ def vessel_state(start, launch_id, group, epoch, configs):
             )
         )
         stage_counts[piece.stage] += 1
+    if start.pressure_berths:
+        parts = vessel.children("PART")
+        for fixed, incoming, room in start.pressure_berths:
+            for index, mate, state, root, title in (
+                (fixed, incoming, "Docked (dockee)", 0, name),
+                (incoming, fixed, "Docked (docker)", room, configs[craft.pieces[room].kind].values("title")[0]),
+            ):
+                part = parts[index]
+                # Stock rails a top-to-top editor attachment as PreAttached even when
+                # the module names its mate. A captured joint uses the vessel parent tree.
+                part.entries = [
+                    ("attN", "top, -1") if isinstance(field, tuple) and field[0] == "attN" and field[1].startswith("top,")
+                    else field for field in part.entries
+                ]
+                port = next(m for m in part.children("MODULE") if m.values("name") == ["ModuleDockingNode"])
+                port.set("state", state)
+                port.set("dockUId", ids[mate])
+                if not port.values("dockNodeIdx"):
+                    port.add("dockNodeIdx", 0)
+                port.child(Node("DOCKEDVESSEL", vesselName=title, vesselType="Base", rootUId=ids[root]))
     return vessel
 
 
@@ -560,7 +635,7 @@ def scenario_state(scenario, configs):
     settings.child(
         Node(
             "DIFFICULTY",
-            EnableCommNet="False",
+            EnableCommNet=str(scenario.commnet),
             MissingCrewsRespawn="False",
             ReentryHeatScale=1,
         )
@@ -583,21 +658,23 @@ def scenario_state(scenario, configs):
         commNetUIModeFlight="None",
     )
     roster = Node("ROSTER")
+    assigned = set()
     objectives = Node("SCENARIO", name="FAMScenarioObjectives", scene=7, fleet="modular")
     vessels = {}
     for i, flight in enumerate(scenario.flights, 1):
         vessel = vessel_state(flight_kit(flight), i, scenario.filename, scenario.epoch, configs)
         state.child(vessel)
         vessels[flight.craft.title] = vessel
-        for seat_index, kerbal in enumerate(flight.crew):
-            roster.child(loadout(kerbal, seat_index))
+        for group in (flight.crew, *(crew for _, crew in flight.room_crew)):
+            for seat_index, kerbal in enumerate(group):
+                roster.child(loadout(kerbal, seat_index))
+                assigned.add(kerbal.name)
     for operation in scenario.operations:
         destination = objectives
         if len(scenario.operations) > 1:
             destination = Node("OPERATION")
             objectives.child(destination)
         write_operation(operation, vessels, destination)
-    assigned = {kerbal.name for flight in scenario.flights for kerbal in flight.crew}
     for kerbal in SEASON_ONE_CAST:
         if kerbal.name not in assigned:
             roster.child(loadout(kerbal))
@@ -607,11 +684,29 @@ def scenario_state(scenario, configs):
 def write_operation(operation, vessels, node):
     node.add("mission", operation.mission).add("focus", operation.focus).add("milestone", operation.milestone)
     node.add("fromPad", str(operation.from_pad).title()).add("completed", 0)
-    node.add("siteLatitude", SITE_LAT).add("siteLongitude", SITE_LON)
+    # Older scenario readers require both fields even on flights without a ground objective.
+    marker = LEGACY_MARKER if operation.mission in ("red-mun", "apollo-11", "pathfinder", "apollo-soyuz") else (SITE_LAT, SITE_LON)
+    node.add("siteLatitude", marker[0]).add("siteLongitude", marker[1])
+    if operation.yard_steps:
+        node.add("yardLayout","individual")
+        for phase,role,title,hint in operation.yard_steps:
+            node.child(Node("YARD_STEP",phase=phase,role=role,title=title,hint=hint))
+    elif operation.mission=="jamestown-expansion":
+        works=next(v for v in vessels.values() if any("famExpansionJunction" in p.values("name") for p in v.children("PART")))
+        construction=Node("CONSTRUCTION")
+        for wheel in works.children("PART"):
+            if wheel.values("name")==["roverWheel1"]:
+                construction.add("yardWheel",wheel.values("uid")[0])
+        node.child(construction)
     overrides = dict(operation.expected_crew)
     for vessel in operation.vessels:
-        for part in vessels[vessel].children("PART"):
-            role = OBJECTIVE_ASSETS.get(part.values("name")[0])
+        parts = vessels[vessel].children("PART")
+        for part in parts:
+            kind = part.values("name")[0]
+            role = OBJECTIVE_ASSETS.get(kind)
+            if operation.yard_steps and kind=="famYardFreightLander":
+                # Each of eight identical landers must stay paired with its own delivered cargo.
+                role=OBJECTIVE_ASSETS[parts[0].values("name")[0]]+"Lander"
             if role:
                 asset = Node("ASSET", role=role, partId=part.values("persistentId")[0])
                 names = (

@@ -1,4 +1,4 @@
-"""Build the Season 1 release using Python 3.10+ and the included Blender .mu codec."""
+"""Build both seasons using Python 3.10+ and the included Blender .mu codec."""
 
 import argparse
 import os
@@ -33,22 +33,43 @@ def generate(game, regenerate_models=False):
     write_contracts()
     write_cast()
     write_scenarios(configs)
+    from season2_models import write_models as model_season_two
+    from season2_hardware import write_research
+    from season2_fleet import write_fleet
+    from expansion_parts import write_configs as expansion_parts
+    from expansion_fleet import write_fleet as expansion_fleet
+    from season2_contracts import write_contracts as second_contracts
+    from season2_scenarios import write_scenarios as second_scenarios
+    if regenerate_models:
+        model_season_two()
+    expansion_parts()
+    write_fleet(game)
+    second = expansion_fleet(game)
+    write_research()
+    second_contracts(second)
+    second_scenarios(second)
 
 
-def package(game, dist=ROOT / "dist"):
+def package(game, dist=ROOT / "dist", flight_candidate=False):
     dist.mkdir(parents=True, exist_ok=True)
     destination = dist / "FAMSeasons.zip"
     scenario_files = [SCENARIOS / (start.filename + ".sfs") for start in scenarios()]
+    from season2_scenarios import TITLES
+    scenario_files += [SCENARIOS / (title+".sfs") for title in TITLES]
+    second_media = ["season-2-model-review.md", "season-2-flight-guide.md", "season-2-fleet.png", "season-2-scenarios.gif"]
+    if not flight_candidate:
+        second_media += ["season-2-in-ksp.jpg", "season-2-in-ksp.mp4"]
     files = sorted(
         [
             p
-            for parent in (PACK, SHIPS)
+            for parent in (PACK, SHIPS, ROOT/"Ships/SPH", ROOT/"demos/season-2")
             for p in parent.rglob("*")
             if p.is_file() and not p.name.startswith(".")
         ]
         + [
             ROOT / "README.md",
             ROOT / "docs/flight-guide.md",
+            ROOT / "docs/jamestown-landing-site.md",
             ROOT / "docs/how-season-1-was-made.md",
             ROOT / "docs/season-1-model-review.md",
             ROOT / "docs/season-1-fleet.png",
@@ -57,9 +78,14 @@ def package(game, dist=ROOT / "dist"):
             ROOT / "docs/season-1-in-ksp.mp4",
             ROOT / "docs/jamestown-checklist.jpg",
             ROOT / "docs/jamestown-on-the-mun.jpg",
+            ROOT / "site/yard-assembly-console.png",
             ROOT / "art/season-1/famApolloCM.blend",
         ]
-        + review_images(ROOT)
+        + review_images(ROOT,awaiting_film=flight_candidate)
+        + [ROOT/"docs"/name for name in second_media]
+        + list((ROOT/"art/season-2/modular").glob("*.blend"))
+        + [ROOT/"art/season-2/modular/aircraft-fit.json"]
+        + [p for p in (ROOT/"art/season-2/modular/parts").glob("*") if p.suffix in (".mu",".png")]
         + list((ROOT / "art/season-1/modular").glob("*.blend"))
         + [p for p in (ROOT / "art/season-1/modular/parts").glob("*") if p.suffix in (".mu", ".png")]
         + scenario_files
@@ -80,7 +106,7 @@ def package(game, dist=ROOT / "dist"):
                 raise ValueError("Corrupt release archive")
             unpacked = tmp / "unpacked"
             archive.extractall(unpacked)
-        review_images(unpacked)
+        review_images(unpacked,awaiting_film=flight_candidate)
         verify(unpacked, game)
         os.replace(candidate, destination)
     print(destination)
@@ -90,6 +116,7 @@ def package(game, dist=ROOT / "dist"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ksp-root", type=Path, required=True, help="KSP 1.12.5 with Breaking Ground")
+    parser.add_argument("--flight-candidate", action="store_true", help="Build a gameplay archive for flight tests ahead of filming")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--package-only",
@@ -104,4 +131,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.package_only:
         generate(args.ksp_root, args.regenerate_models)
-    package(args.ksp_root)
+    package(args.ksp_root, flight_candidate=args.flight_candidate)

@@ -745,6 +745,12 @@ GAME
                     state = Ready
                     dockUId = 0
                 }
+                MODULE
+                {
+                    name = RetractableLadder
+                    isEnabled = True
+                    stagingEnabled = True
+                }
                 RESOURCE
                 {
                     name = LiquidFuel

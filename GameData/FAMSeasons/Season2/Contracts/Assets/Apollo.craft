@@ -1,0 +1,387 @@
+ship = FAM S2 - Apollo
+version = 1.12.5
+description = Joint flight with a nose-mounted docking and transfer tunnel.
+type = VAB
+size = 2.7,5.16,2.7
+steamPublishedFileId = 0
+persistentId = 2827616559
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Ship
+PART
+{
+    part = famApolloCM_268941903
+    partName = Part
+    persistentId = 1926012336
+    pos = 0,4.085,0
+    attPos = 0,0,0
+    attPos0 = 0,4.085,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = parachuteRadial_1728088793
+    link = parachuteRadial_4262058851
+    link = famJointAdapter_2299456501
+    link = Separator.2_392855126
+    attN = top,famJointAdapter_2299456501_0|0.825|0
+    attN = bottom,Separator.2_392855126_0|-0.825|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 320
+        maxAmount = 320
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = MonoPropellant
+        amount = 18
+        maxAmount = 18
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Ablator
+        amount = 410
+        maxAmount = 410
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleCommand
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDataTransmitter
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleReactionWheel
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceContainer
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleScienceExperiment
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleInventoryPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleRCSFX
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleAblator
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+}
+PART
+{
+    part = parachuteRadial_1728088793
+    partName = Part
+    persistentId = 518203161
+    pos = 0.6854838,4.016277,-0.6854838
+    attPos = 0,0,0
+    attPos0 = 0.6854838,-0.06872312,-0.6854838
+    rot = 0.2470652,-0.368746,0.1023378,0.8902315
+    attRot = 0,0,0,1
+    attRot0 = 0.2470652,-0.368746,0.1023378,0.8902315
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = 0
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famApolloCM_268941903
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = parachuteRadial_4262058851
+    partName = Part
+    persistentId = 588272906
+    pos = -0.6854838,4.016277,0.6854838
+    attPos = 0,0,0
+    attPos0 = -0.6854838,-0.06872312,0.6854838
+    rot = 0.1023378,0.8902315,-0.2470652,0.368746
+    attRot = 0,0,0,1
+    attRot0 = 0.1023378,0.8902315,-0.2470652,0.368746
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = 0
+    resPri = 0
+    dstg = 0
+    sidx = 1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famApolloCM_268941903
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famJointAdapter_2299456501
+    partName = Part
+    persistentId = 3705741955
+    pos = 0,5.535,0
+    attPos = 0,0,0
+    attPos0 = 0,1.45,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 1
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famApolloCM_268941903_0|-0.625|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleDecouple
+        isEnabled = True
+    }
+}
+PART
+{
+    part = Separator.2_392855126
+    partName = Part
+    persistentId = 1610824611
+    pos = 0,3.16,0
+    attPos = 0,0,0
+    attPos0 = 0,-0.925,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 1
+    resPri = 0
+    dstg = 0
+    sidx = 1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famApolloSMBus_1617776320
+    attN = top,famApolloCM_268941903_0|0.1|0
+    attN = bottom,famApolloSMBus_1617776320_0|-0.1|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famApolloSMBus_1617776320
+    partName = Part
+    persistentId = 2337835336
+    pos = 0,1.935,0
+    attPos = 0,0,0
+    attPos0 = 0,-1.225,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famApolloSMMotor_4184088442
+    attN = top,Separator.2_392855126_0|1.125|0
+    attN = bottom,famApolloSMMotor_4184088442_0|-0.745|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 112.5
+        maxAmount = 112.5
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 137.5
+        maxAmount = 137.5
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famApolloSMMotor_4184088442
+    partName = Part
+    persistentId = 2305944099
+    pos = 0,1.935,0
+    attPos = 0,0,0
+    attPos0 = 0,0,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 2
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famApolloSMBus_1617776320_0|-0.745|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}

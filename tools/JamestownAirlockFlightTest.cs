@@ -105,6 +105,8 @@ public sealed class JamestownAirlockFlightTest : MonoBehaviour
             Require(fairing.vessel != hull.vessel && !hull.ShieldedFromAirstream, "Outpost is still on its carrier.");
         }
         Require(hull.vessel == airlock.vessel && !ring.isDecoupled, "Expected an intact roof-stowed airlock.");
+        if (!resume)
+            GamePersistence.SaveGame("before-roof-release", SaveFolder, SaveMode.OVERWRITE);
         string source = Environment.GetEnvironmentVariable("FAM_AIRLOCK_RELEASE") ?? (resume ? "separator" : "hull");
         BaseEvent release;
         switch (source)

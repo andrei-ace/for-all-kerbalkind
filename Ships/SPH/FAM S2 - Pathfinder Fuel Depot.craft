@@ -1,0 +1,2159 @@
+ship = FAM S2 - Pathfinder Fuel Depot
+version = 1.12.5
+description = Carrier and orbiter with a refuellable orbital depot.
+type = SPH
+size = 67.87,26.36633,73.80995
+steamPublishedFileId = 0
+persistentId = 758830396
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Plane
+PART
+{
+    part = famPathfinder_4032194720
+    partName = Part
+    persistentId = 3298019394
+    pos = 0,16.85451,0
+    attPos = 0,0,0
+    attPos0 = 0,16.85451,0
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famPathfinderDrive_2270255158
+    link = famDeltaPanel_509086092
+    link = famPathfinderGear_4147883193
+    link = famDeltaPanelR_2151455791
+    link = famPathfinderGear_1848835331
+    link = famPathfinderGear_4270710930
+    link = famPathfinderRail_2307575812
+    link = dockingPort2_1289825142
+    link = rotoServo.00_3588782796
+    link = famCarrierPylon_281757731
+    attN = bottom,famPathfinderDrive_2270255158_0|-16.2623|3e-06
+    attN = left,famDeltaPanel_509086092_-2.65576|-7.75012|0.116668
+    attN = right,famDeltaPanelR_2151455791_2.65576|-7.75012|0.116668
+    attN = cargo,famPathfinderRail_2307575812_0.390553|-5.10026|1.28333
+    attN = dock,dockingPort2_1289825142_0|2.22242|-0.544441
+    attN = arm,rotoServo.00_3588782796_-1.84861|-8.2996|-0.06222
+    attN = belly,famCarrierPylon_281757731_0|-1.58745|2.87776
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 18900
+        maxAmount = 18900
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 2880
+        maxAmount = 2880
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = MonoPropellant
+        amount = 162
+        maxAmount = 162
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = IntakeAir
+        amount = 27
+        maxAmount = 27
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleAnimateGeneric
+        animTime = 0
+        animSwitch = True
+        ACTIONS
+        {
+            ToggleAction
+            {
+                actionGroup = Custom01
+            }
+        }
+    }
+}
+PART
+{
+    part = famPathfinderDrive_2270255158
+    partName = Part
+    persistentId = 1617655039
+    pos = 0,16.85451,-18.08008
+    attPos = 0,0,0
+    attPos0 = 0,-3e-06,-18.08008
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 0
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famPathfinder_4032194720_0|1.8178|-0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = MultiModeEngine
+        runningPrimary = True
+        autoSwitch = False
+        ACTIONS
+        {
+            ModeAction
+            {
+                actionGroup = Custom02
+            }
+        }
+    }
+}
+PART
+{
+    part = famDeltaPanel_509086092
+    partName = Part
+    persistentId = 3830295276
+    pos = -2.655757,16.73784,-7.75012
+    attPos = 0,0,0
+    attPos0 = -2.655757,-0.116668,-7.75012
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famFlightFin_1767848218
+    attN = root,famPathfinder_4032194720_-0|-1e-06|0
+    attN = tip,famFlightFin_1767848218_-9.42762|-4.92358|-0.492386
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famFlightFin_1767848218
+    partName = Part
+    persistentId = 261041003
+    pos = -12.08337,17.23023,-12.6737
+    attPos = 0,0,0
+    attPos0 = -9.427617,0.492386,-4.923583
+    rot = 0.5939763,-0.3836564,-0.3836564,0.5939763
+    attRot = 0,0,0,1
+    attRot0 = 0.5939763,-0.3836564,-0.3836564,0.5939763
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = root,famDeltaPanel_509086092_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famPathfinderGear_4147883193
+    partName = Part
+    persistentId = 646764010
+    pos = -1.900689,15.27952,-6.496334
+    attPos = 0,0,0
+    attPos0 = -1.900689,-1.57499,-6.496334
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famPathfinder_4032194720
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 1.5
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 75
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleStatusLight
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Retracted
+        position = 0
+        shieldedCanDeploy = True
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = FXModuleConstrainPosition
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleLookAtConstraint
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleLight
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famDeltaPanelR_2151455791
+    partName = Part
+    persistentId = 1577003212
+    pos = 2.655757,16.73784,-7.75012
+    attPos = 0,0,0
+    attPos0 = 2.655757,-0.116668,-7.75012
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famFlightFinR_422956437
+    attN = root,famPathfinder_4032194720_0|-1e-06|0
+    attN = tip,famFlightFinR_422956437_9.42762|-4.92358|-0.492386
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famFlightFinR_422956437
+    partName = Part
+    persistentId = 1412284848
+    pos = 12.08337,17.23023,-12.6737
+    attPos = 0,0,0
+    attPos0 = 9.427617,0.492386,-4.923583
+    rot = 0.3836564,-0.5939762,-0.5939762,0.3836564
+    attRot = 0,0,0,1
+    attRot0 = 0.3836564,-0.5939762,-0.5939762,0.3836564
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = root,famDeltaPanelR_2151455791_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famPathfinderGear_1848835331
+    partName = Part
+    persistentId = 3750816537
+    pos = 1.900689,15.27952,-6.496334
+    attPos = 0,0,0
+    attPos0 = 1.900689,-1.57499,-6.496334
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famPathfinder_4032194720
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 1.5
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 75
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleStatusLight
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Retracted
+        position = 0
+        shieldedCanDeploy = True
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = FXModuleConstrainPosition
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleLookAtConstraint
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleLight
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famPathfinderGear_4270710930
+    partName = Part
+    persistentId = 3610199936
+    pos = 0,15.47397,10.01448
+    attPos = 0,0,0
+    attPos0 = 0,-1.380542,10.01448
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famPathfinder_4032194720
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 0.35
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 15
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 0
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleStatusLight
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Retracted
+        position = 0
+        shieldedCanDeploy = True
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = FXModuleConstrainPosition
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleLookAtConstraint
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleLight
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famPathfinderRail_2307575812
+    partName = Part
+    persistentId = 4226259523
+    pos = 0.390553,15.63118,-5.100261
+    attPos = 0,0,0
+    attPos0 = 0.390553,-1.223325,-5.100261
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famDepotPallet_1004936160
+    attN = bottom,famPathfinder_4032194720_0|-0.06|0
+    attN = top,famDepotPallet_1004936160_0|0.06|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famDepotPallet_1004936160
+    partName = Part
+    persistentId = 1481084418
+    pos = 0.390553,16.03618,-5.100261
+    attPos = 0,0,0
+    attPos0 = 0,0.405,0
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = solarPanels5_893227986
+    link = solarPanels5_1111139140
+    attN = bottom,famPathfinderRail_2307575812_0|-0.345|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 90
+        maxAmount = 90
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = Oxidizer
+        amount = 110
+        maxAmount = 110
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 150
+        maxAmount = 150
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    MODULE
+    {
+        name = ModuleCommand
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleSAS
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleReactionWheel
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDataTransmitter
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+}
+PART
+{
+    part = dockingPort2_1289825142
+    partName = Part
+    persistentId = 71041550
+    pos = 0,17.39895,2.222425
+    attPos = 0,0,0
+    attPos0 = 0,0.544441,2.222425
+    rot = 0,0,0,1
+    attRot = 0,0,0,1
+    attRot0 = 0,0,0,1
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = bottom,famPathfinder_4032194720_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleDockingNode
+        isEnabled = True
+        state = Ready
+        dockUId = 0
+        dockNodeIdx = 0
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleColorChanger
+        isEnabled = True
+    }
+}
+PART
+{
+    part = rotoServo.00_3588782796
+    partName = Part
+    persistentId = 1548883648
+    pos = -1.848615,16.91673,-8.299598
+    attPos = 0,0,0
+    attPos0 = -1.848615,0.06222,-8.299598
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = hinge.01.s_2733591130
+    attN = bottom,famPathfinder_4032194720_0|0|0
+    attN = top,hinge.01.s_2733591130_0|0.21796|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleRoboticRotationServo
+        isEnabled = True
+        targetAngle = 0
+        traverseVelocity = 9
+        servoIsLocked = False
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleResourceAutoShiftState
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = hinge.01.s_2733591130
+    partName = Part
+    persistentId = 1634002206
+    pos = -1.848615,16.91673,-7.978158
+    attPos = 0,0,0
+    attPos0 = 0,8.881784e-16,0.32144
+    rot = 4.32978e-17,0.7071068,0.7071068,4.32978e-17
+    attRot = 0,0,0,1
+    attRot0 = 4.32978e-17,0.7071068,0.7071068,4.32978e-17
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famArmBoom_1015799801
+    attN = bottom,rotoServo.00_3588782796_0|-0.10348|0
+    attN = top,famArmBoom_1015799801_0|0.10348|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleRoboticServoHinge
+        isEnabled = True
+        targetAngle = 0
+        traverseVelocity = 9
+        servoIsLocked = False
+    }
+}
+PART
+{
+    part = famArmBoom_1015799801
+    partName = Part
+    persistentId = 1563798625
+    pos = -1.848615,16.91673,-7.519678
+    attPos = 0,0,0
+    attPos0 = 0,0,0.45848
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = hinge.01.s_1267527535
+    attN = bottom,hinge.01.s_2733591130_0|-0.355|0
+    attN = top,hinge.01.s_1267527535_0|0.355|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = hinge.01.s_1267527535
+    partName = Part
+    persistentId = 1504904123
+    pos = -1.848615,16.91673,-7.061198
+    attPos = 0,0,0
+    attPos0 = 0,-8.881784e-16,0.45848
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famArmBoom_3531980501
+    attN = bottom,famArmBoom_1015799801_0|-0.10348|0
+    attN = top,famArmBoom_3531980501_0|0.10348|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleRoboticServoHinge
+        isEnabled = True
+        targetAngle = 0
+        traverseVelocity = 9
+        servoIsLocked = False
+    }
+}
+PART
+{
+    part = famArmBoom_3531980501
+    partName = Part
+    persistentId = 3615985252
+    pos = -1.848615,16.91673,-6.602718
+    attPos = 0,0,0
+    attPos0 = 0,8.881784e-16,0.45848
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = smallClaw_2776796739
+    attN = bottom,hinge.01.s_1267527535_0|-0.355|0
+    attN = top,smallClaw_2776796739_0|0.355|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = smallClaw_2776796739
+    partName = Part
+    persistentId = 3739792447
+    pos = -1.848615,16.91673,-6.135057
+    attPos = 0,0,0
+    attPos0 = 0,0,0.4676614
+    rot = 0.7071068,0,0,0.7071068
+    attRot = 0,0,0,1
+    attRot0 = 0.7071068,0,0,0.7071068
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = False
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    attN = top,famArmBoom_3531980501_0|-0.112661|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleGrappleNode
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleAnimateGeneric
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleLookAtConstraint
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FlagDecal
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModulePartVariants
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleCargoPart
+        isEnabled = True
+    }
+}
+PART
+{
+    part = solarPanels5_893227986
+    partName = Part
+    persistentId = 4022964666
+    pos = -0.010447,16.03618,-5.100261
+    attPos = 0,0,0
+    attPos0 = -0.401,0,0
+    rot = -0.5,-0.5,0.5,0.5
+    attRot = 0,0,0,1
+    attRot0 = -0.5,-0.5,0.5,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famDepotPallet_1004936160
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = solarPanels5_1111139140
+    partName = Part
+    persistentId = 2775799155
+    pos = 0.791553,16.03618,-5.100261
+    attPos = 0,0,0
+    attPos0 = 0.401,0,0
+    rot = 0.5,0.5,0.5,0.5
+    attRot = 0,0,0,1
+    attRot0 = 0.5,0.5,0.5,0.5
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famDepotPallet_1004936160
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famCarrierPylon_281757731
+    partName = Part
+    persistentId = 97376677
+    pos = 0,11.83002,-4.60266
+    attPos = 0,0,0
+    attPos0 = 0,-5.024485,-4.60266
+    rot = 0.05233596,0,0,0.9986295
+    attRot = 0,0,0,1
+    attRot0 = 0.05233596,0,0,0.9986295
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 1
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famCarrier_1741453493
+    attN = top,famPathfinder_4032194720_0|2.45014|2.7743
+    attN = bottom,famCarrier_1741453493_0|0|0
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famCarrier_1741453493
+    partName = Part
+    persistentId = 3331373319
+    pos = 0,8.753091,-10.11574
+    attPos = 0,0,0
+    attPos0 = 0,-3.076933,-5.513075
+    rot = 0.7431448,0,0,0.6691306
+    attRot = 0,0,0,1
+    attRot0 = 0.7431448,0,0,0.6691306
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famCarrierWing_4274333967
+    link = famCarrierWingR_1621212332
+    link = famCarrierNoseGear_504414225
+    link = famCarrierMainGear_1763176583
+    link = famCarrierMainGear_164657506
+    link = famCarrierMainGear_2128038388
+    link = famCarrierMainGear_3890092110
+    attN = saddle,famCarrierPylon_281757731_0|5.16125|-3.63635
+    attN = left,famCarrierWing_4274333967_-3.5624|-3.09675|-1.887
+    attN = right,famCarrierWingR_1621212332_3.5624|-3.09675|-1.887
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = ElectricCharge
+        amount = 2970
+        maxAmount = 2970
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+    RESOURCE
+    {
+        name = LiquidFuel
+        amount = 6030
+        maxAmount = 6030
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famCarrierWing_4274333967
+    partName = Part
+    persistentId = 3505136557
+    pos = -3.562401,10.95345,-12.99827
+    attPos = 0,0,0
+    attPos0 = -3.562401,2.20036,-2.882539
+    rot = 0.7193398,0,0,0.6946584
+    attRot = 0,0,0,1
+    attRot0 = 0.7193398,0,0,0.6946584
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famCarrierTurbofan_2311199129
+    link = famCarrierTurbofan_396790842
+    attN = root,famCarrier_1741453493_0|-0|1e-06
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famCarrierTurbofan_2311199129
+    partName = Part
+    persistentId = 4079864703
+    pos = -12.09,7.691103,-4.333913
+    attPos = 0,0,0
+    attPos0 = -8.527599,-3.262348,8.664361
+    rot = 0.7431448,0,0,0.6691306
+    attRot = 0,0,0,1
+    attRot0 = 0.7431448,0,0,0.6691306
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 2
+    resPri = 0
+    dstg = 0
+    sidx = 0
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrierWing_4274333967
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = IntakeAir
+        amount = 15.299999999999999
+        maxAmount = 15.299999999999999
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famCarrierTurbofan_396790842
+    partName = Part
+    persistentId = 1062733868
+    pos = -18.87,6.954144,-10.83089
+    attPos = 0,0,0
+    attPos0 = -15.3076,-3.999308,2.167381
+    rot = 0.7431448,0,0,0.6691306
+    attRot = 0,0,0,1
+    attRot0 = 0.7431448,0,0,0.6691306
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 2
+    resPri = 0
+    dstg = 0
+    sidx = 1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrierWing_4274333967
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = IntakeAir
+        amount = 15.299999999999999
+        maxAmount = 15.299999999999999
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famCarrierWingR_1621212332
+    partName = Part
+    persistentId = 4139657772
+    pos = 3.562401,10.95345,-12.99827
+    attPos = 0,0,0
+    attPos0 = 3.562401,2.20036,-2.882539
+    rot = 0.7193398,0,0,0.6946584
+    attRot = 0,0,0,1
+    attRot0 = 0.7193398,0,0,0.6946584
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 0
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    link = famCarrierTurbofan_4188597526
+    link = famCarrierTurbofan_2393890176
+    attN = root,famCarrier_1741453493_-0|-0|1e-06
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+}
+PART
+{
+    part = famCarrierTurbofan_4188597526
+    partName = Part
+    persistentId = 3068808494
+    pos = 12.09,7.691103,-4.333913
+    attPos = 0,0,0
+    attPos0 = 8.527599,-3.262348,8.664361
+    rot = 0.7431448,0,0,0.6691306
+    attRot = 0,0,0,1
+    attRot0 = 0.7431448,0,0,0.6691306
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 2
+    resPri = 0
+    dstg = 0
+    sidx = 2
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrierWingR_1621212332
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = IntakeAir
+        amount = 15.299999999999999
+        maxAmount = 15.299999999999999
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famCarrierTurbofan_2393890176
+    partName = Part
+    persistentId = 9975413
+    pos = 18.87,6.954144,-10.83089
+    attPos = 0,0,0
+    attPos0 = 15.3076,-3.999308,2.167381
+    rot = 0.7431448,0,0,0.6691306
+    attRot = 0,0,0,1
+    attRot0 = 0.7431448,0,0,0.6691306
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = 2
+    resPri = 0
+    dstg = 0
+    sidx = 3
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrierWingR_1621212332
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    RESOURCE
+    {
+        name = IntakeAir
+        amount = 15.299999999999999
+        maxAmount = 15.299999999999999
+        flowState = True
+        isTweakable = True
+        hideFlow = False
+        isVisible = True
+        flowMode = Both
+    }
+}
+PART
+{
+    part = famCarrierNoseGear_504414225
+    partName = Part
+    persistentId = 4086595451
+    pos = 0,3.53813,15.96711
+    attPos = 0,0,0
+    attPos0 = 0,-5.214961,26.08284
+    rot = 0.05233596,0,0,0.9986295
+    attRot = 0,0,0,1
+    attRot0 = 0.05233596,0,0,0.9986295
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrier_1741453493
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 0.35
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = True
+        angleTweakable = 15
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 0
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famCarrierMainGear_1763176583
+    partName = Part
+    persistentId = 4244650726
+    pos = -3.9497,5.736018,-3.222435
+    attPos = 0,0,0
+    attPos0 = -3.9497,-3.017073,6.8933
+    rot = 0.05233596,0,0,0.9986295
+    attRot = 0,0,0,1
+    attRot0 = 0.05233596,0,0,0.9986295
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrier_1741453493
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 1.5
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 75
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleConstrainPosition
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famCarrierMainGear_164657506
+    partName = Part
+    persistentId = 190361040
+    pos = 3.9497,5.736018,-3.222435
+    attPos = 0,0,0
+    attPos0 = 3.9497,-3.017073,6.8933
+    rot = 0.05233596,0,0,0.9986295
+    attRot = 0,0,0,1
+    attRot0 = 0.05233596,0,0,0.9986295
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrier_1741453493
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 1.5
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 75
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleConstrainPosition
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famCarrierMainGear_2128038388
+    partName = Part
+    persistentId = 2923169027
+    pos = -3.9497,6.320121,-8.779825
+    attPos = 0,0,0
+    attPos0 = -3.9497,-2.43297,1.335911
+    rot = 0.05233596,0,0,0.9986295
+    attRot = 0,0,0,1
+    attRot0 = 0.05233596,0,0,0.9986295
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrier_1741453493
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 1.5
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 75
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleConstrainPosition
+        isEnabled = True
+    }
+}
+PART
+{
+    part = famCarrierMainGear_3890092110
+    partName = Part
+    persistentId = 2051577223
+    pos = 3.9497,6.320121,-8.779825
+    attPos = 0,0,0
+    attPos0 = 3.9497,-2.43297,1.335911
+    rot = 0.05233596,0,0,0.9986295
+    attRot = 0,0,0,1
+    attRot0 = 0.05233596,0,0,0.9986295
+    mir = 1,1,1
+    symMethod = Radial
+    autostrutMode = Off
+    rigidAttachment = True
+    istg = -1
+    resPri = 0
+    dstg = 0
+    sidx = -1
+    sqor = -1
+    sepI = -1
+    attm = 1
+    modCost = 0
+    modMass = 0
+    modSize = 0,0,0
+    srfN = srfAttach,famCarrier_1741453493
+    EVENTS
+    {
+    }
+    ACTIONS
+    {
+    }
+    PARTDATA
+    {
+    }
+    MODULE
+    {
+        name = ModuleWheelBase
+        isEnabled = True
+        autoFriction = False
+        frictionMultiplier = 1.5
+    }
+    MODULE
+    {
+        name = ModuleWheelSuspension
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelSteering
+        isEnabled = True
+        steeringEnabled = False
+    }
+    MODULE
+    {
+        name = ModuleWheelBrakes
+        isEnabled = True
+        brakeTweakable = 75
+        ACTIONS
+        {
+            BrakeAction
+            {
+                actionGroup = Brakes
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleWheelDeployment
+        isEnabled = True
+        stateString = Deployed
+        position = 1
+        ACTIONS
+        {
+            ActionToggle
+            {
+                actionGroup = Gear
+            }
+        }
+    }
+    MODULE
+    {
+        name = ModuleTestSubject
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleWheelDamage
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = ModuleDragModifier
+        isEnabled = True
+    }
+    MODULE
+    {
+        name = FXModuleConstrainPosition
+        isEnabled = True
+    }
+}

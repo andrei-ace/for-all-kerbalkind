@@ -33,14 +33,14 @@ class Piece:
 
 def seed_interface_modules(part, config):
     definitions = config.children("MODULE")
-    stateful = {"ModuleDockingNode", "ModuleRoboticServoPiston", "ModuleRoboticRotationServo"}
+    stateful = {"ModuleDockingNode", "ModuleGrappleNode", "ModuleRoboticServoPiston", "ModuleRoboticRotationServo"}
     bare_spark = config.values("name") == ["liquidEngineMini_v2"] and part.children("MODULE")
     if not bare_spark and not any(module.values("name")[0] in stateful for module in definitions):
         return
     saved = part.children("MODULE")
     part.entries = [entry for entry in part.entries if not isinstance(entry, Node) or entry.kind != "MODULE"]
-    # A new stock docking node fills its list of accepted sizes in OnLoad.
-    # Keep the prefab module order so every port on a multi-port part gets that call.
+    # Stock docking and grapple modules initialize their interfaces in flight OnLoad.
+    # Preserve prefab order so each interface, including the second port on a pallet, gets that call.
     for definition in definitions:
         name = definition.values("name")[0]
         state = next((node for node in saved if node.values("name") == [name]), None)
@@ -140,9 +140,9 @@ class Craft:
             return "ModuleDecouple", "DecoupleAction"
         return None
 
-    def render(self, configs=None, sizing=None):
-        configs = configs or {}
-        sizing = sizing or getattr(self, "sizing", self.pieces)
+    editor = "VAB"
+
+    def editor_bounds(self, sizing):
         bottom = min(p.position[1] - PARTS[p.kind].height / 2 for p in sizing if p.kind in PARTS)
         top = max(p.position[1] + PARTS[p.kind].height / 2 for p in sizing if p.kind in PARTS)
         radius = max(
@@ -153,6 +153,12 @@ class Craft:
         )
         if any(p.kind == "famPayloadAdapter" for p in sizing):
             radius = max(radius, max(r for _, r in self.fairing()[1]))
+        return bottom, (radius * 2, top - bottom, radius * 2)
+
+    def render(self, configs=None, sizing=None):
+        configs = configs or {}
+        sizing = sizing or getattr(self, "sizing", self.pieces)
+        bottom, size = self.editor_bounds(sizing)
         origin = 1 - bottom
         vessel_id = crc32(self.title.encode())
         # KSP normalizes underscores in PART names to periods before appending the craft ID.
@@ -165,8 +171,8 @@ class Craft:
             ship=self.title,
             version="1.12.5",
             description=self.description,
-            type="VAB",
-            size=vec((radius * 2, top - bottom, radius * 2)),
+            type=self.editor,
+            size=vec(size),
             steamPublishedFileId=0,
             persistentId=vessel_id,
             rot="0,0,0,1",

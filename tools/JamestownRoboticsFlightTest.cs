@@ -120,6 +120,18 @@ public sealed class JamestownRoboticsFlightTest : MonoBehaviour
         Func<Part, float> heightFromFoot = foot =>
             Vector3.Dot(port.nodeTransform.position - foot.transform.position, hull.transform.up) + 0.10f;
         Func<float> portHeight = () => feet.Average(heightFromFoot);
+        // The pad spawns the full wet vehicle above the concrete. Measure only
+        // after the four stock piston joints finish absorbing that initial load.
+        float stable = 0f, settleUntil = Time.fixedTime + 20f;
+        var previousFeet = feet.Select(heightFromFoot).ToArray();
+        while (stable < 1f && Time.fixedTime < settleUntil)
+        {
+            yield return new WaitForSeconds(.25f);
+            var measured = feet.Select(heightFromFoot).ToArray();
+            stable = measured.Select((h,i) => Mathf.Abs(h-previousFeet[i])).Max() < .0015f ? stable+.25f : 0f;
+            previousFeet = measured;
+        }
+        Verify(stable >= 1f, "All four feet settled before measuring boarding height");
         float boarding = portHeight();
         var boardingFeet = feet.ToDictionary(p => p.persistentId, heightFromFoot);
         // A retracted 1P2 can report a negative stroke when its joint compresses under Kerbin gravity.
@@ -130,6 +142,11 @@ public sealed class JamestownRoboticsFlightTest : MonoBehaviour
             Math.Abs(portHeight() - boarding) < 0.035f;
         var shoeBottom = shoe.transform.TransformPoint(shoe.center) - hull.transform.up * 0.015f;
         float toeGap = feet.Average(foot => Vector3.Dot(shoeBottom - foot.transform.position, hull.transform.up)) + 0.10f;
+        foreach (var foot in feet)
+        {
+            var local = hull.transform.InverseTransformPoint(foot.transform.position);
+            Debug.Log(Tag+$"Loaded foot ({local.x:F3},{local.y:F3},{local.z:F3}); port height {heightFromFoot(foot):F3}");
+        }
         Debug.Log(Tag + $"Airlock KSP scale {airlock.rescaleFactor} model {hinge.lossyScale}, hull-local " +
                   $"airlock {hull.transform.InverseTransformPoint(airlock.transform.position):F3} " +
                   $"hinge {hull.transform.InverseTransformPoint(hinge.position):F3} " +
@@ -207,6 +224,17 @@ public sealed class JamestownRoboticsFlightTest : MonoBehaviour
         lift.LockFeet();
         yield return new WaitForSeconds(1);
         Verify(legs.All(p => p.servoIsLocked), "All four cylinders locked at expansion height");
+        stairsModule.Toggle();
+        yield return new WaitForSeconds(3);
+        var lowerFlight = airlock.FindModelTransform("stairExtension");
+        var lowerShoe = lowerFlight.Find("Extension shoe").GetComponent<BoxCollider>();
+        var lowContact = lowerShoe.transform.TransformPoint(lowerShoe.center)-hull.transform.up*.013f;
+        float expandedGap = feet.Average(foot => Vector3.Dot(lowContact-foot.transform.position,hull.transform.up))+.10f;
+        Verify(lowerFlight.localPosition.z < -.65f && expandedGap>=0 && expandedGap<.055f,
+               $"Telescoping airlock stairs reach the raised outpost foot plane within {expandedGap:F3} m");
+        stairsModule.Toggle();
+        yield return new WaitForSeconds(3);
+        Verify(lowerFlight.localPosition.sqrMagnitude<.00001f,"Lower stair flight nests before the airlock folds");
         var assembled = hull.vessel;
         var assembledId = assembled.id;
         var savedTargets = legs.ToDictionary(p => p.part.persistentId, p => p.targetExtension);

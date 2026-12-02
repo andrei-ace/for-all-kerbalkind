@@ -10,10 +10,10 @@ namespace FAMSeasons
     {
         public Guid Id;
         public int Body;
-        public bool Landed, Splashed, Orbiting, Loaded;
-        public double Altitude, Periapsis, Atmosphere, Radius, Latitude, Longitude, SurfaceSpeed;
+        public bool Landed, Splashed, Orbiting, Flying, Runway, Loaded;
+        public double Altitude, Periapsis, Apoapsis, Atmosphere, Radius, Latitude, Longitude, SurfaceSpeed;
         public double LiquidFuel, Oxidizer;
-        public Vector3d Position;
+        public Vector3d Position, OrbitalVelocity;
     }
 
     internal sealed class ScenarioPart
@@ -21,7 +21,7 @@ namespace FAMSeasons
         public ScenarioVessel Vessel;
         public string[] Crew = Array.Empty<string>();
         public double LiquidFuel, Oxidizer, ElectricCharge;
-        public bool Upright, Core;
+        public bool Upright, Core, Tripped, Repaired;
     }
 
     internal sealed class ScenarioAsset
@@ -45,9 +45,12 @@ namespace FAMSeasons
         }
     }
 
+    internal enum YardControl { None, LowerTractor, ReleaseFreight, ArmFrame, Hitch }
+
     internal sealed class ScenarioFrame
     {
         public double UniversalTime;
+        public ExpansionSite Construction;
         public readonly Dictionary<string, ScenarioPart> Parts = new Dictionary<string, ScenarioPart>();
 
         public ScenarioPart this[string role]
@@ -60,7 +63,7 @@ namespace FAMSeasons
         }
     }
 
-    internal sealed class ScenarioPlan
+    internal sealed partial class ScenarioPlan
     {
         private const int Kerbin = 1, Mun = 2;
         private const double SiteRange = 1200, ParkingRange = 200;
@@ -74,12 +77,16 @@ namespace FAMSeasons
         public bool Finished => Completed == Steps.Count;
         public ScenarioStep CurrentStep => Finished ? null : Steps[Completed];
         public bool ReturnsToKerbin { get; private set; }
+        internal readonly bool SeparateFreight;
         private readonly double latitude, longitude;
+        internal double SiteLatitude => latitude;
+        internal double SiteLongitude => longitude;
         private double steadySince;
 
         public ScenarioPlan(ConfigNode node)
         {
             Mission = node.GetValue("mission");
+            SeparateFreight = Mission=="jamestown-expansion" && node.GetValue("yardLayout")=="individual";
             Focus = node.GetValue("focus") ?? "";
             Milestone = node.GetValue("milestone") ?? "";
             FromPad = node.GetValue("fromPad") == "True";
@@ -112,11 +119,25 @@ namespace FAMSeasons
                 case "apollo-24":
                     AddRescue();
                     break;
+                case "sea-dragon":
+                case "pathfinder":
+                case "apollo-soyuz":
+                case "jamestown-rescue":
+                case "jamestown-expansion":
+                    AddSeasonTwo(node);
+                    break;
                 default:
                     throw new InvalidDataException("Unknown scenario mission " + Mission);
             }
             if (int.TryParse(node.GetValue("completed"), out var completed))
                 Completed = Math.Max(0, Math.Min(completed, Steps.Count));
+            if (Mission == "pathfinder")
+            {
+                Escort.Load(node);
+                bool.TryParse(node.GetValue("needsFreighter"),out NeedsFreighter);
+            }
+            if (SeparateFreight) yard.Load(node);
+            else if (Mission=="jamestown-expansion") construction.Load(node);
             if (!double.TryParse(node.GetValue("steadySince"), NumberStyles.Float, CultureInfo.InvariantCulture,
                 out steadySince))
                 steadySince = -1;
@@ -132,6 +153,35 @@ namespace FAMSeasons
             node.SetValue("siteLongitude", longitude.ToString("R", CultureInfo.InvariantCulture), true);
             node.SetValue("completed", Completed, true);
             node.SetValue("steadySince", steadySince.ToString("R", CultureInfo.InvariantCulture), true);
+            if (Mission == "apollo-soyuz")
+            {
+                node.SetValue("apolloSafe", apolloSafe.ToString(), true);
+                node.SetValue("soyuzSafe", soyuzSafe.ToString(), true);
+            }
+            if (SeparateFreight)
+            {
+                node.SetValue("yardLayout","individual",true);
+                node.RemoveNodes("YARD_STEP");
+                for(int i=0;i<Steps.Count;i++)
+                {
+                    var step=node.AddNode("YARD_STEP");
+                    step.AddValue("phase",YardProgress.Phases[i]);
+                    step.AddValue("role",Steps[i].VesselRole);
+                    step.AddValue("title",Steps[i].Title);
+                    step.AddValue("hint",Steps[i].Hint);
+                }
+                yard.Save(node);
+            }
+            else if (Mission=="jamestown-expansion")
+            {
+                node.RemoveNodes("CONSTRUCTION");
+                construction.Save(node);
+            }
+            if (Mission == "pathfinder")
+            {
+                Escort.Save(node);
+                node.SetValue("needsFreighter",NeedsFreighter,true);
+            }
             node.RemoveNodes("ASSET");
             foreach (var asset in Assets)
             {
@@ -145,6 +195,8 @@ namespace FAMSeasons
 
         public void Advance(ScenarioFrame frame)
         {
+            if (SeparateFreight) yard.Observe(frame.Construction);
+            else if (Mission=="jamestown-expansion") construction.Observe(frame.Construction);
             while (!Finished && Steps[Completed].Check(frame))
                 Completed++;
         }
@@ -155,6 +207,13 @@ namespace FAMSeasons
                 return "";
             var habitat = frame["habitat"];
             var ferry = frame["ferry"];
+            if (Mission=="jamestown-expansion" && frame.Construction is ExpansionSite site)
+            {
+                if (SeparateFreight) return yard.Status(YardProgress.Phases[Completed],site);
+                if (Completed==0 && !double.IsInfinity(site.BayRange)) return $"Historic outpost   {site.BayRange:0} m";
+                if (Completed==2 && site.CargoCaptured) return site.CargoRaised ? "Frame captured and raised. Drive at least 3 m." : "Frame captured. Raise the lift to carry height.";
+                if (Completed==4) return construction.CommissioningStatus(site);
+            }
             if (Mission == "jamestown" && habitat?.Vessel.Body == Mun)
             {
                 if (Completed == 0)
@@ -167,7 +226,39 @@ namespace FAMSeasons
                     $"LF {ferry.Vessel.LiquidFuel:0.0}/180   Ox {ferry.Vessel.Oxidizer:0.0}/220";
             if (Mission == "apollo-24" && Completed == 2 && frame["service"] is ScenarioPart service)
                 return $"Osprey tanks   LF {service.LiquidFuel:0.0}/18   Ox {service.Oxidizer:0.0}/22";
+            if (Mission == "pathfinder" && (Completed == 3 || Completed == 4) &&
+                frame["pathfinder"] is ScenarioPart plane && frame["upper"] is ScenarioPart freight &&
+                plane.Vessel.Body == freight.Vessel.Body)
+                return $"Sea Dragon 17   {(plane.Vessel.Position - freight.Vessel.Position).magnitude / 1000:0.0} km   " +
+                    $"{(plane.Vessel.OrbitalVelocity - freight.Vessel.OrbitalVelocity).magnitude:0.0} m/s relative";
             return "";
+        }
+
+        internal (string Role, string Title, string Hint, YardControl Control) FlightInstruction(ScenarioFrame frame, Guid activeVessel)
+        {
+            var step = CurrentStep;
+            if (!SeparateFreight) return (step.VesselRole, step.Title, step.Hint, YardControl.None);
+            var site = frame?.Construction;
+            if (Completed == 1)
+                return site == null ? (step.VesselRole, step.Title, "Locating the tractor and lifting jib.", YardControl.None) :
+                    YardRiggingInstruction(frame, site, activeVessel);
+            int index = Completed - 2;
+            if (site != null && index >= 0 && index < YardProgress.Roles.Length)
+            {
+                string role = YardProgress.Roles[index];
+                if (role != "hall" && site.Loads.TryGetValue(role, out var cargo))
+                {
+                    var unloading = YardCargoInstruction(frame, role, cargo, activeVessel);
+                    if (unloading.HasValue) return unloading.Value;
+                    if (!yard.Carried.Contains(role)) return YardPickupInstruction(role, cargo.Gripped);
+                    if (role == "junction")
+                        return ("transporter", "Dock the control room to the passage",
+                            "Match the room’s west port to the passage’s open end. Brake with a small gap between the level port faces. " +
+                            "Set the room on its feet. Choose Undock on the small hook and raise it clear. Wait for the large ports to show Docked.",
+                            YardControl.None);
+                }
+            }
+            return (step.VesselRole, step.Title, step.Hint, YardControl.None);
         }
 
         private string[] Crew(string role) => Assets.Single(asset => asset.Role == role).Crew;
@@ -247,7 +338,9 @@ namespace FAMSeasons
         {
             Add("habitat", "Land at the Shackleton site",
                 "Fly the uncrewed Jamestown habitat down from Mun orbit using its four-engine landing platform. " +
-                "Set all four pads on level ground within 1.2 km of 77° S, 12° E. Keep the side stairs attached " +
+                "Set all four pads on level ground within 1.2 km of the Shackleton survey marker (" +
+                Math.Abs(latitude).ToString("0.####",CultureInfo.InvariantCulture)+"° "+(latitude<0?"S":"N")+", "+
+                Math.Abs(longitude).ToString("0.####",CultureInfo.InvariantCulture)+"° "+(longitude<0?"W":"E")+"). Keep the side stairs attached " +
                 "and leave space at both end ports.",
                 f => IsOnGround(f["habitat"], Mun) && AtSurveySite(f["habitat"]) && f["habitat"].Crew.Length == 0);
             Add("habitat", "Hold the habitat upright and powered",

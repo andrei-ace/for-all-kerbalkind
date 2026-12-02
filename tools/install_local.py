@@ -5,12 +5,13 @@ import os
 import re
 from pathlib import Path
 from shutil import copy2, copytree, rmtree
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, mkdtemp
 from zipfile import ZipFile
 
 from config import Node, read_node
 from verify import verify
 from parts import PARTS, ROOT
+from season2_scenarios import PREVIOUS_TITLES
 
 RELEASE = "FAMSeasons.zip"
 REVIEW = "sandbox-review"
@@ -83,11 +84,40 @@ def old_fleet_save(path, retired_parts):
     return game
 
 
+def rename_season_two_scenarios(game, current, check):
+    scenarios = game / "saves/scenarios"
+    moved = []
+    for previous, name in PREVIOUS_TITLES.items():
+        if name not in current:
+            continue
+        progress = scenarios / previous
+        template = scenarios / (previous + ".sfs")
+        banner = scenarios / "banners" / (previous + ".png")
+        paths = [p for p in (progress, template, banner) if p.exists()]
+        if check:
+            moved.extend(str(p) for p in paths)
+            continue
+        if progress.is_dir():
+            target = scenarios / name
+            if target.exists():
+                # Both runs belong to the player. Keep the older progress in a separate backup.
+                base = game / "FAM Scenario Backups"
+                base.mkdir(exist_ok=True)
+                target = Path(mkdtemp(prefix=previous + " - ", dir=base)) / previous
+            progress.rename(target)
+            print(f"Preserved {previous} progress at {target}")
+        template.unlink(missing_ok=True)
+        banner.unlink(missing_ok=True)
+    return moved
+
+
 def install(game, sandbox=None, check=False):
     if not (game / "GameData/Squad").is_dir():
         raise ValueError(f"Squad is missing at {game}")
     if sandbox and (Path(sandbox).name != sandbox or not (game / "saves" / sandbox / "persistent.sfs").is_file()):
         raise ValueError("Choose an existing Sandbox save")
+    if sandbox and read_node(game / "saves" / sandbox / "persistent.sfs").children("GAME")[0].values("Mode") != ["SANDBOX"]:
+        raise ValueError(f"{sandbox} is not a Sandbox save")
     archive = DIST / RELEASE
     with TemporaryDirectory() as scratch:
         payload = Path(scratch)
@@ -96,12 +126,15 @@ def install(game, sandbox=None, check=False):
         verify(payload, game)
         core = Path("GameData/FAMSeasons")
         scenarios = Path("saves/scenarios")
-        sources = [*(payload / "Ships/VAB").glob("*.craft"), *(payload / scenarios).glob("*.sfs"),
+        sources = [*(payload / "Ships/VAB").glob("*.craft"), *(payload/"Ships/SPH").glob("*.craft"), *(payload / scenarios).glob("*.sfs"),
                    *(payload / scenarios / "banners").glob("*.png")]
         files = [(source, game / source.relative_to(payload)) for source in sources]
         if sandbox:
             files.extend((s, game / "saves" / sandbox / s.relative_to(payload)) for s in sources if s.suffix == ".craft")
+            files.extend((s, game/"saves"/sandbox/("FAM S2 Demo - "+s.name))
+                         for s in (payload/"demos/season-2").glob("*.sfs"))
         current_scenarios = {p.stem for p in sources if p.suffix == ".sfs"}
+        renamed = rename_season_two_scenarios(game, current_scenarios, check)
         retired = [game / "GameData/FAMSeasonsReview", DIST / REVIEW]
         for directory in [game / "Ships/VAB", *(game / "saves").glob("*/Ships/VAB")]:
             retired.extend(directory.glob("FAM S1 Review - *.craft"))
@@ -129,7 +162,7 @@ def install(game, sandbox=None, check=False):
                 files.append((target, save))
                 retired.append(save.with_suffix(".loadmeta"))
         obsolete = [p for p in retired if p.exists()]
-        diffs = [str(p) for p in obsolete]
+        diffs = [str(p) for p in obsolete] + renamed
         if not check:
             for path in obsolete:
                 if path.is_dir():
@@ -150,7 +183,9 @@ def install(game, sandbox=None, check=False):
         diffs.extend(str(target) for source, target in files if not same_file(source, target))
         if diffs:
             raise ValueError("Installed game differs from " + archive.name + "\n" + "\n".join(diffs))
-        print(f"Verified all modular parts, six VAB ships and three scenarios from {archive.name} in {game}.")
+        vab=len(list((payload/"Ships/VAB").glob("*.craft")))
+        sph=len(list((payload/"Ships/SPH").glob("*.craft")))
+        print(f"Verified all modular parts, {vab} VAB craft, {sph} SPH craft and {len(current_scenarios)} scenario templates from {archive.name} in {game}.")
 
 
 if __name__ == "__main__":
