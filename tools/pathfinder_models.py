@@ -7,9 +7,12 @@ import season2_hardware as hw
 
 BAY_AFT,BAY_FORE=-2.45,.86
 CREW_HATCH_FORE, CREW_HATCH_HEIGHT = 2.82, -.014
+# Keep a ring at the fitted airframe's 3.30 m longitudinal stretch break.
 STATIONS=((-4.40,.914,.658,.018),(-3.76,.99,.70,0),(BAY_AFT,1.05,.74,0),(BAY_FORE,1.05,.74,0),
-          (1.72,1.02,.750,-.035),(2.23,.94,.745,-.095),(2.81,.78,.650,-.100),
-          (3.30,.63,.45,.035),(3.79,.46,.32,.11),(4.14,.30,.21,.15),(4.34,.15,.10,.155),(4.40,.045,.045,.155))
+          (1.72,1.02,.750,-.035),(2.23,.94,.745,-.095),(2.76,.83,.705,-.095),
+          (3.08,.75,.575,-.008),(3.30,.695,.518,.025),(3.42,.665,.487,.043),(3.78,.553,.413,.079),
+          (4.02,.443,.357,.103),(4.20,.338,.288,.116),(4.31,.228,.201,.128),
+          (4.37,.132,.122,.136),(4.40,.035,.038,.143))
 
 GLYPHS={"O":(14,17,17,17,14),"V":(17,17,10,10,4),"-":(0,0,14,0,0),"2":(30,1,14,16,31),
         "0":(14,19,21,25,14),"1":(4,12,4,4,14),"K":(17,18,28,18,17),"S":(15,16,14,1,30),"C":(15,16,16,16,15)}
@@ -80,18 +83,15 @@ def hull_point(stations, contour_at, side, theta, z, offset=0.):
 
 
 def flush_cockpit(root,skin,stations):
-    # Outlines of the three port panes traced in the front-quarter reference,
-    # expressed as angle from the crown (radians) and longitudinal hull station (m).
-    # The inboard windshield, trapezoidal intermediate pane and deeper side window
-    # have a common brow, with a swept sill as the glazing wraps onto the cheek.
+    # Each side has a forward windshield on the sloped visor and two smaller
+    # panes along the cheek. The outlines use crown angle and hull station.
     panes = (
-        ((.008, 3.14), (.008, 2.80), (.040, 2.76), (.089, 2.77), (.17, 2.82),
-         (.46, 3.04), (.52, 3.09), (.50, 3.12), (.34, 3.17), (.065, 3.18)),
-        ((.54, 3.00), (.28, 2.84), (.19, 2.75), (.19, 2.72), (.27, 2.69),
-         (.36, 2.71), (.42, 2.74), (.92, 2.87), (1.00, 2.92), (.98, 2.95), (.68, 3.03), (.62, 3.03)),
-        ((.46, 2.69), (.35, 2.62), (.34, 2.59), (.42, 2.55), (.50, 2.54),
-         (.99, 2.57), (1.08, 2.57), (1.11, 2.59), (1.18, 2.68), (1.20, 2.75),
-         (1.17, 2.79), (1.09, 2.84), (1.02, 2.85)),
+        ((.014, 2.82), (.052, 2.79), (.31, 2.79), (.36, 2.82),
+         (.55, 3.11), (.52, 3.15), (.45, 3.18), (.055, 3.20), (.014, 3.17)),
+        ((.41, 2.78), (.47, 2.75), (.63, 2.75), (.71, 2.79),
+         (.95, 2.99), (.94, 3.03), (.70, 3.11), (.63, 3.09)),
+        ((.75, 2.69), (.80, 2.63), (.96, 2.63), (1.14, 2.67),
+         (1.24, 2.73), (1.25, 2.82), (1.20, 2.88), (1.09, 2.92), (.99, 2.89)),
     )
 
     cockpit_panes(root,stations,squared_contour,panes)
@@ -210,8 +210,8 @@ def crew_hatch_seam(root, skin_point):
 
 
 def thermal_skin(skin,vertices):
-    threshold=((-4.4,.42),(-2.45,.38),(1.72,.37),(2.81,.32),(3.30,.17),(3.79,-.80),
-               (4.14,-1.01),(4.34,-1.03),(4.4,-1.03))
+    threshold=((-4.4,.42),(-2.45,.38),(1.72,.37),(2.81,.32),(3.30,.17),(3.70,.03),
+               (3.96,-.74),(4.16,-1.02),(4.4,-1.02))
     def distance(v):
         x,y,z=v
         a,b=next((a,b) for a,b in zip(STATIONS,STATIONS[1:]) if a[0]<=z<=b[0])
@@ -557,7 +557,9 @@ def orbiter(skin,root,*,markings=True,square=True):
     for s in (STATIONS[0],STATIONS[-1]):
         cap=[skin_point(s,tau*i/40) for i in range(40)]
         for i in range(1,39): skin.face((cap[0],cap[i],cap[i+1]),"ink")
-    for stations in (STATIONS[:3],STATIONS[3:]):
+    # Separate the forward collision solids at the nose shoulder so the loft's
+    # extra cap stations fit in the convex hulls used by KSP.
+    for stations in (STATIONS[:3],STATIONS[3:9],STATIONS[8:]):
         if square:
             table={s[0]:s for s in stations}
             hull_collider(root,[(s[0],s[1]) for s in stations],24,

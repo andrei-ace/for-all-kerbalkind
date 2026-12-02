@@ -12,6 +12,9 @@ AIRCRAFT_GALLERY = {
     "pathfinder": "Pathfinder from the reference angle",
     "pathfinder-profile": "Pathfinder in profile, with the gear stowed",
     "pathfinder-front": "Pathfinder head-on, with the gear stowed",
+    "windshields": "Two forward windscreens and four side panes",
+    "cockpit-port": "Pathfinder flight deck from the port quarter",
+    "cockpit-starboard": "Pathfinder flight deck from the starboard quarter",
     "carrier-trucks": "Port main bogies and folded doors",
     "scale-profile": "Pathfinder and the C-5A, nose-aligned at the same scale",
     "intakes": "Port intake lip and projecting centerbody",
@@ -148,7 +151,7 @@ def write_aircraft_index(directory, study):
             raise FileNotFoundError(path)
 
     data=json.loads((model_dir/"geometry.json").read_text())
-    nav=('<nav><a href="#proportions">Proportions</a><a href="#scale">Dimensions</a><a href="#intakes">Intakes</a><a href="#gear">Landing gear</a><a href="#carrier">Carrier</a>'
+    nav=('<nav><a href="#proportions">Proportions</a><a href="#scale">Dimensions</a><a href="#pathfinder-cockpit">Flight deck</a><a href="#intakes">Intakes</a><a href="#gear">Landing gear</a><a href="#carrier">Carrier</a>'
          f'<a href="{url(model,directory)}">Editable Blender assembly</a></nav>')
     body=f'<header><h1>Carrier &amp; Pathfinder</h1>{nav}</header>'
     def picture(name):
@@ -185,6 +188,7 @@ def write_aircraft_index(directory, study):
             ("scale","C-5A and Pathfinder at the same scale",picture("scale-profile"),()),
             ("proportions","Pathfinder proportions",picture("pathfinder-profile")+side+picture("tail-plan")+top+picture("pathfinder-front")+end,()),
             ("pathfinder","Pathfinder",front,()),
+            ("pathfinder-cockpit","Pathfinder flight deck",picture("windshields")+picture("cockpit-port")+picture("cockpit-starboard"),()),
             ("intakes","Shoulder intakes",picture("intakes")+picture("intake-front"),
              (("pathfinder2.png","Second flight reference"),("pathfinder_schematics.png","Pathfinder schematic"))),
             ("carrier","Mounted on the carrier",mounted,()),

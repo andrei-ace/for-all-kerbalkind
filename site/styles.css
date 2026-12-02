@@ -102,7 +102,7 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.65rem); line-height: 1.05; }
 .hangar-switch a[aria-current] { background: var(--amber); border-color: var(--amber); color: var(--space); }
 .hangar-switch a:hover { border-color: var(--amber); }
 .dossier { display: grid; grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr); align-items: center; border: 1px solid var(--line); background: #0f181f; }
-.dossier + .dossier { margin-top: 1.3rem; }
+.dossier:not([hidden]) + .dossier { margin-top: 1.3rem; }
 .dossier img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .dossier figcaption { padding: clamp(1rem, 3.2vw, 2.7rem); }
 .dossier h3 { margin-top: .45rem; font-size: clamp(2rem, 3.5vw, 2.85rem); line-height: 1.06; }
