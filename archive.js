@@ -19,6 +19,8 @@ if (typeof film.showModal === 'function') {
       videoDownload.href = link.href;
       video.poster = link.dataset.poster;
       video.src = link.href;
+      const start = Number(link.dataset.start ?? 0);
+      if (start > 0) video.currentTime = start;
       video.play().catch(() => {
         // Native controls stay available when the browser requires a separate play gesture.
       });

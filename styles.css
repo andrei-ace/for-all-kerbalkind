@@ -59,7 +59,7 @@ h1 { margin-top: .9rem; font-size: clamp(2.85rem, 5.4vw, 5.65rem); line-height: 
 .quiet:hover, .quiet:focus-visible { border-color: var(--amber); color: var(--amber); }
 .play span, .poster-control i { width: 0; height: 0; border-top: .32rem solid transparent; border-bottom: .32rem solid transparent; border-left: .5rem solid currentColor; }
 
-.campaign, .hangar, .systems, .install { padding-block: clamp(3.2rem, 6.5vw, 6rem); }
+.campaign, .yard, .hangar, .systems, .install { padding-block: clamp(3.2rem, 6.5vw, 6rem); }
 .section-heading { display: flex; gap: 1rem 2rem; justify-content: space-between; align-items: end; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
 h2 { font-size: clamp(2.25rem, 4.7vw, 3.65rem); line-height: 1.05; }
 .section-heading p { max-width: 27rem; color: var(--muted); }
@@ -85,6 +85,16 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.65rem); line-height: 1.05; }
 .mission-start { grid-column: 1; color: var(--muted); font-size: .9rem; }
 .missions details p { padding: 0 .65rem .95rem; color: var(--muted); }
 .season-note { grid-column: 2; color: var(--muted); font-size: .9rem; }
+
+.yard { border-top: 1px solid var(--line); background: #19221e; }
+.yard-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.7rem, 5vw, 4rem); align-items: center; }
+.yard-inner h2 { margin-top: .55rem; font-size: clamp(2.1rem, 4.5vw, 3.65rem); line-height: 1.03; }
+.yard-inner p:not(.eyebrow) { margin-top: .95rem; color: var(--muted); }
+.yard-inner .button small { font-size: .85em; font-weight: 650; }
+.yard-frame { border: 1px solid #5b6b61; background: #121b17; }
+.yard-frame a { display: block; }
+.yard-frame img { width: 100%; height: auto; }
+.yard-frame figcaption { padding: .6rem .88rem; color: var(--muted); font-size: .89rem; }
 
 .hangar { background: var(--panel); border-block: 1px solid var(--line); }
 .hangar-switch { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1.25rem; }
@@ -139,7 +149,7 @@ h2 { font-size: clamp(2.25rem, 4.7vw, 3.65rem); line-height: 1.05; }
 
 @media (max-width: 44rem) {
   .shell { width: calc(100% - 2rem); }
-  .hero-inner, .season, .dossier, .system-grid, .install-grid { grid-template-columns: 1fr; }
+  .hero-inner, .season, .yard-inner, .dossier, .system-grid, .install-grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(2.7rem, 10.1vw, 4.7rem); }
   .hero-summary { margin-top: 1rem; }
   .hero-frame { margin-top: .5rem; }
