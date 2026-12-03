@@ -159,6 +159,7 @@ internal static class StockSmoke
         if(survey!=null) CheckSavedJamestownLocations(survey);
         var definitions = nodes.Where(n => n.name == "CONTRACT_TYPE").ToArray();
         CheckSeasonOneBriefings(definitions);
+        CheckSeasonTwoBriefings(definitions);
         var objectives = definitions.SelectMany(Descend).ToList();
         var categories = new Dictionary<string, string> {
             { "PARAMETER", "ContractConfigurator.ParameterFactory" },
@@ -279,6 +280,30 @@ internal static class StockSmoke
             archive.ToString() != originalArchive)
             throw new InvalidDataException("Refreshing Season 1 guidance changed flight progress or left stale instructions");
         Console.WriteLine("Season 1 briefing updates preserved contract states, vessel bindings and archived missions.");
+    }
+
+    private static void CheckSeasonTwoBriefings(ConfigNode[] definitions)
+    {
+        var joint = new ConfigNode("CONTRACT");
+        joint.AddValue("subtype", "FAMS2ApolloSoyuz");
+        joint.AddValue("state", "Active");
+        var recovery = joint.AddNode("PARAM");
+        recovery.AddValue("id", "RecoverApollo");
+        recovery.AddValue("state", "Incomplete");
+        recovery.AddValue("notes", "Discard the service hardware.");
+        FAMLunarCareer.RefreshBriefing(joint, definitions);
+        if (recovery.GetValue("notes")?.Contains("docking adapter") != true ||
+            recovery.GetValue("notes")?.Contains("Recover Vessel") != true || recovery.GetValue("state") != "Incomplete")
+            throw new InvalidDataException("Active Apollo–Soyuz must explain which capsule to recover");
+
+        var legacy = new ConfigNode("CONTRACT");
+        legacy.AddValue("subtype", "FAMS2JamestownExpansion");
+        legacy.AddValue("state", "Active");
+        legacy.AddValue("description", "Deliver the preassembled works.");
+        string old = legacy.ToString();
+        FAMLunarCareer.RefreshBriefing(legacy, definitions);
+        if (legacy.ToString() != old)
+            throw new InvalidDataException("The legacy mobile works must retain its own briefing");
     }
 
     private static void CheckSavedJamestownLocations(ConfigNode survey)

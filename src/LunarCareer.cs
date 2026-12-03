@@ -70,7 +70,10 @@ namespace FAMSeasons
         {
             if (contract?.GetValue("state") != "Active") return;
             string kind = contract.GetValue("subtype");
-            if (!IsLunar(kind) && kind != "FAMS1JamestownCampaign") return;
+            if (!IsLunar(kind) && kind != "FAMS1JamestownCampaign" &&
+                kind?.StartsWith("FAMS2", StringComparison.Ordinal) != true) return;
+            if ((kind == "FAMS2JamestownExpansion" && Child(contract, "RigYardHoist") == null) ||
+                (kind == "FAMS2Pathfinder" && Child(contract, "MunEscort") == null)) return;
             var definition = (definitions ?? GameDatabase.Instance?.GetConfigNodes("CONTRACT_TYPE"))?
                 .FirstOrDefault(n => n.GetValue("name") == kind);
             if (definition == null) return;

@@ -16912,14 +16912,14 @@ GAME
             phase = RigYardHoist
             role = transporter
             title = Unload the rover and fit its lifting jib
-            hint = Brake and cut the throttle. Unlock the tractor table and extend it until all wheels touch the ground. Undock the upper transport port. Switch to the empty frame, turn on SAS and activate the Sparks. Lift straight up until the frame clears the load, then park on open ground northwest of the yard. Release the jib and park its frame the same way. Retract the tractor table fully. Select Forward and Control From Here on the tractor and drive under the braked jib from the north. Stop with the hitch ports centred and raise the table until Docked. The jib’s shipping lock releases when the tractor docks.
+            hint = Brake and cut throttle. Choose Unlock shipping lock on the tractor and extend the table until all wheels touch down. Use Undock or Decouple Node on the upper transport port. Switch to the empty frame, turn on SAS and activate its four Sparks. Lift straight up, then park clear of the cargo northwest of the yard. Release the jib and park its frame the same way. Retract the table fully. Open Assembly computer and choose Use tractor control. Drive in from the north, stop under the braked jib and raise Lift table until Docked. The hook unlocks on capture.
         }
         YARD_STEP
         {
             phase = InstallPassage
             role = transporter
             title = Dock the straight passage to the historic habitat
-            hint = Choose Lower to boarding height on the historic frame. Release the passage and park its descent frame clear. Centre the jib’s small port over the roof pickup ring and lower it until Docked. Lift just enough to clear the feet and drive with the passage suspended. Level either end with a free habitat port and creep forward until the ports dock. Undock the small hook and back away.
+            hint = Choose Lower to boarding height on the historic frame. Release the passage and park its descent frame clear. Centre the jib’s small port over the roof pickup ring. Open Assembly computer and lower Jib hook until Docked. Lift just enough to clear the feet and drive until Yard Control reports Transport logged. Level either end with a free habitat port and creep forward until the ports dock. Use Undock small hook and back away.
         }
         YARD_STEP
         {
@@ -16961,7 +16961,7 @@ GAME
             phase = InstallHall
             role = transporter
             title = Carry and berth the heavy power hall
-            hint = Park the jib and undock the tractor. Retract the table fully and drive the bare tractor straight between the hall’s engine pods. Stop with the pickup ports centred and raise the table until Docked. Lift the hall’s legs clear. Select Forward and Control From Here on the tractor, release the brakes and drive with the hall raised. Level the hall’s west port with the collar’s free end. Set the hall onto its legs, undock the table and let the pressure ports capture. Retract the table and reverse straight out.
+            hint = Park the jib and choose Unhitch jib in Yard Control. Retract the table and drive the bare tractor between the hall’s engine pods. Stop beneath the hall’s pickup port and raise Lift table until Docked. Lift the hall’s legs clear, select Use tractor control and drive until Transport logged. Level the hall’s west port with the collar’s free end and set the hall onto its legs. Choose Undock lift table and wait for the pressure ports to capture. Retract the table and reverse straight out.
         }
         YARD_STEP
         {

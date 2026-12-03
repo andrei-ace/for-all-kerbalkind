@@ -207,11 +207,24 @@ internal static class ScenarioSmoke
         } else if (p.Mission=="apollo-soyuz") {
             var apo=f["orbiter"];var soy=f["soyuz"];var visitor=f["visitor"];
             var crew=apo.Crew;var sv=soy.Vessel;
+            sv.Id = Guid.NewGuid();
             soy.Vessel=visitor.Vessel=apo.Vessel;step(1);
             visitor.Crew=new[]{crew[0]};apo.Crew=crew.Skip(1).ToArray();step(2);
             visitor.Crew=new string[0];apo.Crew=crew;soy.Vessel=visitor.Vessel=sv;step(3);
+            Need(p.FlightInstruction(f, sv.Id).Role == "soyuz", "The Soyuz pilot must get the Soyuz entry instructions");
+            var beforeEntry = new ConfigNode("OPERATION");
+            p.Save(beforeEntry);
+            var apolloFirst = new ScenarioPlan(beforeEntry);
+            var apolloOrbit = apo.Vessel;
+            apo.Vessel = new ScenarioVessel {Body=1, Landed=true};
+            apolloFirst.Advance(f);
+            Need(apolloFirst.FlightInstruction(f, apo.Vessel.Id).Role == "soyuz",
+                "After Apollo lands, the checklist must offer the Soyuz return");
+            apo.Vessel = apolloOrbit;
             soy.Vessel=new ScenarioVessel {Body=1,Splashed=true};step(3);
             var saved=new ConfigNode("OPERATION");p.Save(saved);var resumed=new ScenarioPlan(saved);
+            Need(resumed.FlightInstruction(f, soy.Vessel.Id).Role == "orbiter",
+                "A resumed checklist must offer Apollo after Soyuz has landed");
             f.Parts.Remove("soyuz");apo.Vessel=new ScenarioVessel {Body=1,Landed=true};
             resumed.Advance(f);Need(resumed.Finished,"Lost first touchdown on resume");step(4);
         } else if (p.Mission=="jamestown-rescue") {

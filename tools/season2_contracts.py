@@ -110,9 +110,9 @@ def write_contracts(configs):
             hw.CARGO, (sea, base), ("TrackingStation", "MissionControl"), 95000, 105000, 140,
             [fixture("Sea Dragon", "SeaDragon", "Kerbin")], [
                 ("OceanStart", "Take control of Sea Dragon offshore", "Switch to Sea Dragon from the Tracking Station. Confirm that both stages and the uncrewed annex are aboard before liftoff."),
-                ("CargoOrbit", "Carry the annex into Kerbin orbit", "Establish an orbit with periapsis above 70 km. Keep the annex and transfer stage together."),
+                ("CargoOrbit", "Carry the annex into Kerbin orbit", "Stage away the spent ocean booster and circularize above 70 km with the annex still attached to the transfer stage."),
                 ("MunRelease", "Release the annex in a stable Mun orbit", "Capture into a low polar orbit. Open the cargo fairing and stage the annex clear of the transfer stage."),
-                ("AnnexDelivery", "Hold the powered annex upright beside Jamestown for 30 seconds", "Keep the empty annex on its deck within 200 m of the landed habitat at Shackleton. Remain below 0.5 m/s and within 15 degrees of vertical."),
+                ("AnnexDelivery", "Hold the powered annex upright beside Jamestown for 30 seconds", "Land the annex on its deck within 200 m of the Jamestown habitat. Cut throttle and keep the annex empty and upright, with its breaker closed and at least 1 ElectricCharge, until the hold checks off."),
             ])
     write_expansion_contract(configs)
     mission(configs, 2, "Pathfinder", "Kerbin",
@@ -121,13 +121,13 @@ def write_contracts(configs):
             "Sea Dragon 17 is in orbit above Jamestown. Pathfinder and its escort crew are home.",
             hw.FLIGHT, (carrier,freight), ("SpaceplaneHangar", "Runway", "TrackingStation"), 95000, 125000, 140,
             [fixture("Sea Dragon 17","SeaDragon17","Kerbin",freight_parking(0),armed_engine=hw.UPPER_ENGINE)], [
-                ("RunwayStart", "Roll the complete crewed carrier stack onto the KSC runway", "Launch Pathfinder Air Launch from the SPH after accepting this contract. The uncrewed carrier holds the orbiter on its dorsal pylon."),
+                ("RunwayStart", "Take the complete carrier stack to the runway", "Launch FAM S2 - Pathfinder Air Launch from the SPH after accepting the contract. Seat one to three Kerbals in Pathfinder and leave the carrier uncrewed."),
                 ("CarrierClimb", "Climb past 1,500 m with the pylon attached", "Keep the crew aboard Pathfinder and climb on the carrier jets. Continue past 4 km with the orbiter engines off."),
-                ("AirRelease", "Above 4 km, idle the carrier before releasing Pathfinder", "Level the wings. Cut carrier throttle (default X) and let the turbofans spool down. Stage once (default Space) to release the cradle. Once the gap is widening and the carrier tail is clear, stage again for the shoulder jets and throttle up."),
-                ("PathfinderOrbit", "Raise periapsis above Kerbin’s atmosphere", "Once clear of the carrier, stage the shoulder jets and throttle up. Use action group 2 for the orbital NERVA and establish a periapsis above 70 km with the original crew."),
+                ("AirRelease", "Above 4 km, idle the carrier before releasing Pathfinder", "Level the wings above 4 km. Cut carrier throttle (default X) and let the turbofans spool down. Stage once (default Space) to release the cradle. Wait for the gap to widen and the carrier tail to clear."),
+                ("PathfinderOrbit", "Raise periapsis above Kerbin’s atmosphere", "Once clear of the carrier, stage again for the shoulder jets and throttle up. Use action group 2 for the orbital NERVA and establish a periapsis above 70 km with the original crew."),
                 ("KerbinEscort", "Rendezvous with Sea Dragon 17", "Target the independent uncrewed cargo stage in its 100 km orbit. Match its velocity within 2 km and at 10 m/s relative speed or less."),
                 ("MunEscort", "Escort Sea Dragon 17 into Mun orbit", "Fly Pathfinder’s transfer and capture. The resupply stage follows on its own engine. Both orbits need periapsis of at least 12 km and apoapsis no higher than 250 km. Close within 5 km and 25 m/s."),
-                ("RunwayReturn", "Bring Pathfinder and the escort crew to a stop on the KSC runway", "Leave the resupply flight in Mun orbit, return to Kerbin and deorbit for KSC. Deploy the gear and brake to under 2 m/s."),
+                ("RunwayReturn", "Bring Pathfinder and the escort crew to a stop on the KSC runway", "Leave the freighter in Mun orbit. Return to Kerbin and enter from west of KSC. Select the shoulder jets in the lower atmosphere. Action group 2 changes modes. Extend gear and brake to a stop on the runway."),
             ])
     mission(configs, 3, "Apollo–Soyuz", "Kerbin",
             "Two crews are waiting 240 m apart in a 100 km Kerbin orbit. Soyuz has a free seat in its orbital compartment for a visiting Apollo crewmember. Return each crew to its own capsule before undocking.",
@@ -136,12 +136,12 @@ def write_contracts(configs):
             hw.JOINT, (apollo, soyuz), ("TrackingStation", "MissionControl", "AstronautComplex"), 49000, 75000, 65,
             [fixture("Joint Apollo", "Apollo", "Kerbin", Orbit(700000, anomaly=1.55, body=KERBIN), 2, "famApolloSMMotor"),
              fixture("Joint Soyuz", "Soyuz", "Kerbin", Orbit(700000, anomaly=1.55 + 240 / 700000, body=KERBIN), 2, hw.SERVICE)], [
-                ("JointDock", "Dock the Apollo adapter to the Soyuz orbital compartment", "Switch to either ship at the Tracking Station, target the other port, close at walking pace and wait for stock docking capture."),
+                ("JointDock", "Dock the Apollo adapter to the Soyuz orbital compartment", "Switch to either ship at the Tracking Station. Choose Control From Here on your port and Set as Target on the other port. Close below 0.5 m/s and wait for Docked."),
                 ("VisitSoyuz", "Transfer an Apollo visitor into the Soyuz orbital compartment", "While docked, transfer the Apollo crewmember named in this checklist through the tunnel into the single-seat Soyuz orbital compartment."),
                 ("CrewsHome", "Reseat both complete crews in their original return capsules", "Move the visitor back to the Apollo command module. Leave both Soyuz crewmembers in their descent capsule."),
                 ("JointUndock", "Undock the two spacecraft in Kerbin orbit", "Use Undock on the mated docking port after both crews have returned."),
-                ("RecoverApollo", "Recover the Apollo crew in its command module", "Deorbit, discard the service hardware and recover the landed or splashed capsule. Either crew can come home first.", False),
-                ("RecoverSoyuz", "Recover the Soyuz crew in its descent module", "Deorbit, separate the service and orbital modules, deploy the chutes and recover both cosmonauts. Either crew can come home first.", False),
+                ("RecoverApollo", "Recover the Apollo crew in its command module", "Deorbit and separate both the docking adapter and the service module. Land or splash down under the final parachute stage. Choose Recover Vessel on the separate command capsule. Either crew can come home first.", False),
+                ("RecoverSoyuz", "Recover the Soyuz crew in its descent module", "Fold both solar arrays and deorbit. Separate the orbital compartment and service section, then land or splash down under the final parachute stage. Choose Recover Vessel with both cosmonauts aboard. Either crew can come home first.", False),
             ])
     write_rescue_contract(configs, lsam, annex)
 
@@ -157,8 +157,8 @@ def write_rescue_contract(configs, lsam, annex):
                      "famLSAMDriveMotor", BLACKOUT_EPOCH)], [
                 ("RescueOrbit", "Take control of the two-person LSAM in polar Mun orbit", "Switch to Jamestown Rescue LSAM at the Tracking Station and target the annex delivered during Sea Dragon."),
                 ("RescueLanding", "Land both rescuers within 200 m of the original annex", "Keep both assigned rescuers aboard the supplied ferry until it is safely down."),
-                ("ResetPower", "Reset the exterior breaker on EVA", "Walk a Kerbal to the annex hatch, open the part menu and reset the tripped breaker."),
-                ("ShelterCrew", "Board both rescuers into the powered annex", "Board the same annex with both original LSAM crewmembers and keep ElectricCharge available."),
+                ("ResetPower", "Reset the exterior breaker on EVA", "Choose Extend Ladder on the LSAM cabin and send one Kerbal on EVA. Walk to the yellow panel beside the annex hatch, right-click the annex and choose Reset annex breaker."),
+                ("ShelterCrew", "Board both rescuers into the powered annex", "Extend the annex ladder. Approach between the legs beneath the hatch and board both original LSAM crewmembers. Check that the annex has ElectricCharge."),
             ])
 
 

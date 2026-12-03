@@ -6,6 +6,10 @@ namespace FAMSeasons
     internal sealed partial class ScenarioPlan
     {
         private bool apolloSafe, soyuzSafe;
+        private const string ApolloReturn = "Deorbit Apollo. Separate the docking adapter and service module so only the command " +
+            "capsule returns. Use the final parachute stage when safe and land or splash down with the original Apollo crew.";
+        private const string SoyuzReturn = "Fold both solar arrays and deorbit Soyuz. Separate the orbital compartment and service " +
+            "section. Use the final parachute stage when safe and touch down with both original cosmonauts.";
         internal readonly SeaDragonEscort Escort = new SeaDragonEscort();
         internal bool NeedsFreighter;
         private readonly ExpansionProgress construction = new ExpansionProgress();
@@ -70,9 +74,9 @@ namespace FAMSeasons
             if (jibFrame != null && !site.HoistReleased)
                 return ClearYardFrame("hoistLander", "jib", parking);
             return ("transporter", "Dock the tractor to the jib",
-                "Retract the table fully before driving in. Select Forward and Control From Here on the tractor and release its brakes. " +
+                "Retract the lift table before driving in. Open Assembly computer on the tractor, choose Use tractor control and release its brakes. " +
                 "Approach from the north, facing south. Centre the tractor in the lane before driving under the hitch. " +
-                "Stop directly below the port, then raise the table. " +
+                "Stop directly below the port and use Lift table to raise it until Docked. " +
                 "The shipping lock releases when the tractor docks.",
                 YardControl.Hitch);
         }
@@ -108,7 +112,7 @@ namespace FAMSeasons
             if (!gripped)
                 return ("transporter", "Pick up the " + name,
                     "Drive the jib’s small port over the roof pickup ring. Brake with the two ports centred. " +
-                    "Use Target Extension on the jib to lower the hook until the small ports show Docked.", YardControl.None);
+                    "Open Assembly computer on the tractor and lower the Jib hook until the small ports show Docked.", YardControl.None);
             return ("transporter", "Carry the " + name,
                 "Open Assembly computer on the tractor. Extend the counterweight for heavy cargo and raise the hook until the feet clear the ground. " +
                 "Adjust the table until the tractor wheels are down. Use tractor control, release the parking brake and drive until Transport logged.", YardControl.None);
@@ -128,7 +132,8 @@ namespace FAMSeasons
                     Add("annex", "Set the annex down beside Jamestown", "Stage the fairing and payload release, then arm the " +
                         "landing deck. Open the Mun Landing Radar, target Jamestown and land within 200 m.",
                         f => ParkedAt(f["annex"], f["habitat"]) && !Joined(f["annex"], f["upper"]));
-                    Add("annex", "Commission the annex", "Keep the habitat upright and powered for 30 continuous seconds.",
+                    Add("annex", "Commission the annex", "Cut throttle and let the annex settle on its feet. Keep the annex " +
+                        "empty and upright, with its breaker closed and at least 1 ElectricCharge, for 30 continuous seconds.",
                         f => {
                             var annex = f["annex"];
                             if (!ParkedAt(annex,f["habitat"]) || !annex.Upright || annex.Tripped ||
@@ -154,8 +159,8 @@ namespace FAMSeasons
                         "then match velocity within 2 km at 10 m/s relative speed or less.", f => EscortMeeting(f,pilots,false));
                     Add("pathfinder", "Escort Sea Dragon 17 into Mun orbit", "Fly Pathfinder's Mun transfer and capture. The resupply stage follows " +
                         "on its own engine. Bring both ships within 5 km and 25 m/s in a Mun orbit between 12 and 250 km.", f => EscortMeeting(f,pilots,true));
-                    Add("pathfinder", "Return the escort crew to the runway", "Leave Sea Dragon 17 in Mun orbit. Return to Kerbin and deorbit west of KSC. Deploy the orbiter's " +
-                        "landing gear, flare and brake to a stop on the KSC runway.",
+                    Add("pathfinder", "Return the escort crew to the runway", "Leave Sea Dragon 17 in Mun orbit. Return to Kerbin and enter from west of KSC. " +
+                        "Select the shoulder jets in the lower atmosphere. Action group 2 changes modes. Extend gear, flare and brake to a stop on the runway.",
                         f => f["pathfinder"]?.Vessel.Runway == true && f["pathfinder"].Vessel.SurfaceSpeed < 2 && HasCrew(f["pathfinder"],pilots));
                     break;
                 case "apollo-soyuz":
@@ -163,7 +168,7 @@ namespace FAMSeasons
                     bool.TryParse(node.GetValue("soyuzSafe"),out soyuzSafe);
                     var apollo = Crew("orbiter");
                     var soyuz = Crew("soyuz");
-                    Add("adapter", "Dock Apollo and Soyuz", "Set the opposite nose port as target, align the two " +
+                    Add("adapter", "Dock Apollo and Soyuz", "Choose Control From Here on your port and Set as Target on the other ship’s port. Align the two " +
                         "docking faces and close below 0.5 m/s.", f => ParkingOrbit(f["orbiter"]) &&
                             Joined(f["orbiter"],f["adapter"]) && Joined(f["adapter"],f["visitor"]) && Joined(f["visitor"],f["soyuz"]));
                     Add("visitor", "Make the crew visit", $"Transfer {apollo[0]} from Apollo into the Soyuz orbital compartment.",
@@ -172,8 +177,7 @@ namespace FAMSeasons
                         "Undock the adapter from the orbital compartment before either ship leaves orbit.",
                         f => ParkingOrbit(f["orbiter"]) && ParkingOrbit(f["soyuz"]) && !Joined(f["orbiter"],f["soyuz"]) &&
                             HasCrew(f["orbiter"],apollo) && HasCrew(f["soyuz"],soyuz));
-                    Add("orbiter", "Bring both crews home", "Deorbit each ship, release its service hardware and use the " +
-                        "dedicated chute stage. Land or splash down with both original crews. Either ship may land first.",
+                    Add("orbiter", "Bring both crews home", ApolloReturn,
                         f => {
                             apolloSafe |= Home(f["orbiter"],apollo) && !Joined(f["orbiter"],f["service"]);
                             soyuzSafe |= Home(f["soyuz"],soyuz) && !Joined(f["soyuz"],f["soyuzService"]);
@@ -185,9 +189,11 @@ namespace FAMSeasons
                     Add("ferry","Land the repair crew beside the annex","Use the Mun Landing Radar to select the annex. " +
                         "Set the LSAM down within 200 m with both crewmembers.",
                         f => ParkedAt(f["ferry"],f["annex"]) && HasCrew(f["ferry"],rescue));
-                    Add("annex","Reset the exterior breaker","Send one Kerbal on EVA. Approach the yellow panel beside " +
-                        "the annex hatch and choose Reset annex breaker.", f => f["annex"]?.Repaired == true && !f["annex"].Tripped);
-                    Add("annex","Shelter both crewmembers","Board the repaired annex through its hatch with both Kerbals.",
+                    Add("annex","Reset the exterior breaker","Choose Extend Ladder on the LSAM cabin, then send one Kerbal on EVA. " +
+                        "Walk to the yellow panel beside the annex hatch, right-click the annex and choose Reset annex breaker.",
+                        f => f["annex"]?.Repaired == true && !f["annex"].Tripped);
+                    Add("annex","Shelter both crewmembers","Extend the annex ladder and approach between the legs beneath the hatch. " +
+                        "Board at the hatch with both original LSAM crewmembers.",
                         f => IsOnGround(f["annex"],Mun) && f["annex"].Repaired && !f["annex"].Tripped && HasCrew(f["annex"],rescue));
                     break;
                 case "jamestown-expansion":

@@ -248,6 +248,12 @@ namespace FAMSeasons
         internal (string Role, string Title, string Hint, YardControl Control) FlightInstruction(ScenarioFrame frame, Guid activeVessel)
         {
             var step = CurrentStep;
+            if (Mission == "apollo-soyuz" && Completed == Steps.Count - 1)
+            {
+                bool returnSoyuz = apolloSafe || (!soyuzSafe && frame?["soyuz"]?.Vessel.Id == activeVessel);
+                return returnSoyuz ? ("soyuz", "Return the Soyuz crew", SoyuzReturn, YardControl.None) :
+                    ("orbiter", "Return the Apollo crew", ApolloReturn, YardControl.None);
+            }
             if (!SeparateFreight) return (step.VesselRole, step.Title, step.Hint, YardControl.None);
             var site = frame?.Construction;
             if (Completed == 1)
