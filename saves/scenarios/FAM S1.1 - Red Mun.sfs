@@ -2,7 +2,7 @@ GAME
 {
     version = 1.12.5
     Title = FAM S1.1 - Red Mun
-    Description = Soviet program. Launch the complete N1-L3 from Kerbin, insert into Mun orbit and put one pilot on the surface. Reunite in orbit and fly both Kerbals home.
+    Description = Soviet program. Launch the N1-L3 and separate the LOK and LK in Mun orbit. Leave one Kerbal in the LOK and land the other in the LK. Reunite by docking or EVA and fly both home in the LOK.
     linkURL = 
     linkCaption = 
     Mode = SCENARIO

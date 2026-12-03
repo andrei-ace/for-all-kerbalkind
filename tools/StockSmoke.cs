@@ -157,7 +157,9 @@ internal static class StockSmoke
         }
         var survey=nodes.SingleOrDefault(n=>n.name=="FAM_JAMESTOWN_SITE");
         if(survey!=null) CheckSavedJamestownLocations(survey);
-        var objectives = nodes.Where(n => n.name == "CONTRACT_TYPE").SelectMany(Descend).ToList();
+        var definitions = nodes.Where(n => n.name == "CONTRACT_TYPE").ToArray();
+        CheckSeasonOneBriefings(definitions);
+        var objectives = definitions.SelectMany(Descend).ToList();
         var categories = new Dictionary<string, string> {
             { "PARAMETER", "ContractConfigurator.ParameterFactory" },
             { "REQUIREMENT", "ContractConfigurator.ContractRequirement" },
@@ -239,6 +241,44 @@ internal static class StockSmoke
         Console.WriteLine("The shipped scenario checklists passed successful flights, rejected unmet objectives, and restored saved progress.");
         Console.WriteLine("Stock KSP staging predicates verified shrouds and abort motors. Legacy repair preserved ignition and restored a service burn stage before separation.");
         return 0;
+    }
+
+    private static void CheckSeasonOneBriefings(ConfigNode[] definitions)
+    {
+        ConfigNode SavedContract(string mission, string state)
+        {
+            var contract = new ConfigNode("CONTRACT");
+            contract.AddValue("subtype", mission);
+            contract.AddValue("state", state);
+            var parking = contract.AddNode("PARAM");
+            parking.AddValue("id", "ParkOrbiter");
+            parking.AddValue("state", "Complete");
+            parking.AddValue("trackedVessel", "6d57efaa-cbbc-4a14-8d76-5bec4a8f69b3");
+            parking.AddValue("title", "Park the crewed orbiter independently in Mun orbit");
+            var separation = parking.AddNode("PARAM");
+            separation.AddValue("id", mission == "FAMS1RedMun" ? "famLKAbsent" : "famLMAscentAbsent");
+            separation.AddValue("state", "Complete");
+            separation.AddValue("maxCount", 0);
+            return contract;
+        }
+
+        var flown = SavedContract("FAMS1RedMun", "Active");
+        var apollo = SavedContract("FAMS1Apollo11", "Active");
+        var archive = SavedContract("FAMS1RedMun", "Completed");
+        var originalArchive = archive.ToString();
+        foreach (var contract in new[] {flown, apollo, archive})
+            FAMLunarCareer.RefreshBriefing(contract, definitions);
+        var parked = flown.GetNode("PARAM");
+        var separated = parked.GetNode("PARAM");
+        if (parked.GetValue("title") != "Park LOK in Mun orbit with one Kerbal aboard" ||
+            parked.GetValue("notes")?.Contains("docking or EVA") != true ||
+            parked.GetValue("state") != "Complete" || parked.GetValue("trackedVessel") != "6d57efaa-cbbc-4a14-8d76-5bec4a8f69b3" ||
+            separated.GetValue("title") != "Separate LK from LOK" || separated.GetValue("hideChildren") != "true" ||
+            separated.GetValue("state") != "Complete" || separated.GetValue("maxCount") != "0" ||
+            apollo.GetNode("PARAM").GetValue("title") != "Park Columbia in Mun orbit with one Kerbal aboard" ||
+            archive.ToString() != originalArchive)
+            throw new InvalidDataException("Refreshing Season 1 guidance changed flight progress or left stale instructions");
+        Console.WriteLine("Season 1 briefing updates preserved contract states, vessel bindings and archived missions.");
     }
 
     private static void CheckSavedJamestownLocations(ConfigNode survey)

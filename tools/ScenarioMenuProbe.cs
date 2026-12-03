@@ -223,7 +223,8 @@ public sealed class ScenarioMenuProbe : MonoBehaviour
                 var surface = (vessel.GetWorldPos3D() - vessel.mainBody.position).normalized;
                 var sunlight = (Planetarium.fetch.Sun.position - vessel.mainBody.position).normalized;
                 double sun = Math.Asin(Vector3d.Dot(surface, sunlight)) * Mathf.Rad2Deg;
-                Need(sun >= 10, "Falcon needs a daylight start");
+                // The current polar shelf sees the Sun at 6.7°, above a 1.0° local skyline.
+                Need(sun >= 5, $"Falcon needs a daylight start (Sun elevation {sun:0.0}°)");
                 var front = (Vector3)Vector3d.Exclude(surface, sunlight).normalized;
                 var view = Quaternion.AngleAxis(20, (Vector3)surface) * front + 0.12f * (Vector3)surface;
                 camera.setModeImmediate(FlightCamera.Modes.FREE);

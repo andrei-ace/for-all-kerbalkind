@@ -372,6 +372,8 @@ internal static class ScenarioSmoke
         frame.Parts.Remove("descent");
         plan.Advance(frame);
         Expect(plan, prefix + 2);
+        Need(plan.Status(frame).Contains("300 m") && plan.Status(frame).Contains("Relative speed"),
+            "The rendezvous checklist should show separation and relative motion");
         bool eva = plan.Mission == "red-mun";
         if (eva)
         {

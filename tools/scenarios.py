@@ -236,8 +236,8 @@ def scenarios():
     campaigns = (
         Scenario(
             "FAM S1.1 - Red Mun",
-            "Soviet program. Launch the complete N1-L3 from Kerbin, insert into Mun orbit and put one pilot "
-            "on the surface. Reunite in orbit and fly both Kerbals home.",
+            "Soviet program. Launch the N1-L3 and separate the LOK and LK in Mun orbit. Leave one Kerbal in the "
+            "LOK and land the other in the LK. Reunite by docking or EVA and fly both home in the LOK.",
             (Start(n1, pad, (LOK_PILOT, ALEXEI)),),
             (
                 Operation(
@@ -252,8 +252,8 @@ def scenarios():
         ),
         Scenario(
             "FAM S1.2 - Apollo 11",
-            "American program. Launch Saturn V from Kerbin, send Eagle to the Mun and leave Columbia "
-            "with its command pilot. Redock, reunite the crew and complete Kerbin re-entry.",
+            "American program. Launch Saturn V, land two Kerbals in Eagle and leave one aboard Columbia "
+            "in Mun orbit. Reunite by docking or EVA, then bring all three home in Columbia.",
             (Start(saturn, pad, (MICHAEL, NEIL, BUZZ)),),
             (
                 Operation(
@@ -268,9 +268,9 @@ def scenarios():
         ),
         Scenario(
             "FAM S1.3 - Jamestown Campaign",
-            "American program. Start on the Mun aboard Falcon. Open the sampler on the side of the landing deck, "
-            "choose Drill a regolith core, and keep the experiment. Follow the Mission Checklist to return the core, "
-            "establish and crew Jamestown, and rescue Ellyn from Apollo 24 in the same flight save.",
+            "American program. Start aboard Falcon on the Mun. Open its sampler, choose Drill a regolith core, "
+            "then Keep Experiment. The checklist follows the core back to Kerbin, then takes you to the Jamestown "
+            "landing, first crew and Apollo 24 rescue in the same flight save.",
             (
                 Start(falcon, survey_site, (ED, MOLLY)),
                 Start(

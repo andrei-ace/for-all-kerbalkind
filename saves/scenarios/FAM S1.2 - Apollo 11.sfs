@@ -2,7 +2,7 @@ GAME
 {
     version = 1.12.5
     Title = FAM S1.2 - Apollo 11
-    Description = American program. Launch Saturn V from Kerbin, send Eagle to the Mun and leave Columbia with its command pilot. Redock, reunite the crew and complete Kerbin re-entry.
+    Description = American program. Launch Saturn V, land two Kerbals in Eagle and leave one aboard Columbia in Mun orbit. Reunite by docking or EVA, then bring all three home in Columbia.
     linkURL = 
     linkCaption = 
     Mode = SCENARIO

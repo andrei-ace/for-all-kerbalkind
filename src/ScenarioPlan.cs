@@ -35,13 +35,16 @@ namespace FAMSeasons
     {
         public readonly string VesselRole, Title, Hint;
         public readonly Func<ScenarioFrame, bool> Check;
+        public readonly Func<ScenarioFrame, string> Status;
 
-        public ScenarioStep(string vesselRole, string title, string hint, Func<ScenarioFrame, bool> check)
+        public ScenarioStep(string vesselRole, string title, string hint, Func<ScenarioFrame, bool> check,
+            Func<ScenarioFrame, string> status = null)
         {
             VesselRole = vesselRole;
             Title = title;
             Hint = hint;
             Check = check;
+            Status = status;
         }
     }
 
@@ -205,6 +208,8 @@ namespace FAMSeasons
         {
             if (frame == null || Finished)
                 return "";
+            if (CurrentStep.Status != null)
+                return CurrentStep.Status(frame);
             var habitat = frame["habitat"];
             var ferry = frame["ferry"];
             if (Mission=="jamestown-expansion" && frame.Construction is ExpansionSite site)
@@ -218,6 +223,12 @@ namespace FAMSeasons
             {
                 if (Completed == 0)
                     return $"Survey site range {Distance(habitat.Vessel, latitude, longitude):N0} m";
+                if (!IsOnGround(habitat, Mun) || habitat.Vessel.SurfaceSpeed >= 0.5)
+                    return "Cut throttle and let all four feet settle.";
+                if (!AtSurveySite(habitat)) return "Bring the habitat inside the Shackleton survey area.";
+                if (!habitat.Upright) return "Level the habitat to start the stability hold.";
+                if (habitat.Crew.Length > 0) return "Keep the habitat empty until the landing checks off.";
+                if (habitat.ElectricCharge < 100) return $"Restore power   Charge {habitat.ElectricCharge:0}/100";
                 double held = steadySince < 0 ? 0 : frame.UniversalTime - steadySince;
                 return $"Steady {held:0}/30 s   Charge {habitat.ElectricCharge:0}/100";
             }
@@ -263,9 +274,10 @@ namespace FAMSeasons
 
         private string[] Crew(string role) => Assets.Single(asset => asset.Role == role).Crew;
 
-        private void Add(string vesselRole, string title, string hint, Func<ScenarioFrame, bool> check)
+        private void Add(string vesselRole, string title, string hint, Func<ScenarioFrame, bool> check,
+            Func<ScenarioFrame, string> status = null)
         {
-            Steps.Add(new ScenarioStep(vesselRole, title, hint, check));
+            Steps.Add(new ScenarioStep(vesselRole, title, hint, check, status));
         }
 
         private void AddLunarFlight(bool survey)
@@ -273,47 +285,62 @@ namespace FAMSeasons
             var landerCrew = Crew("lander");
             var orbitCrew = Crew("orbiter");
             var returnCrew = landerCrew.Concat(orbitCrew).ToArray();
+            string command = survey ? "Endeavour" : Mission == "red-mun" ? "the LOK" : "Columbia";
+            string lander = survey ? "Falcon" : Mission == "red-mun" ? "the LK" : "Eagle";
+            string landingCrew = string.Join(" and ", landerCrew);
             if (FromPad)
             {
-                Add("orbiter", "Launch and climb to orbit",
-                    Mission == "red-mun" ? "Raise throttle and fire Block A at stage 7. Use stages 6 and 5 for ascent." :
-                        "Raise throttle and fire the S-IC at stage 6. Use stages 5 and 4 to establish Kerbin orbit.",
+                string firstStage = Mission == "red-mun" ? "Block A" : "the S-IC";
+                string transfer = Mission == "red-mun" ? "Block G" : "the S-IVB";
+                Add("orbiter", "Launch into Kerbin orbit",
+                    $"Raise throttle and stage {firstStage}. Turn east during ascent and stage as each booster burns out. " +
+                    $"Keep the crew aboard {command} and raise periapsis above the atmosphere.",
                     f => HasCrew(f["orbiter"], returnCrew) &&
                         (InMunOrbit(f["orbiter"]) || (f["orbiter"].Vessel.Body == Kerbin &&
                             f["orbiter"].Vessel.Orbiting &&
                             f["orbiter"].Vessel.Periapsis >= f["orbiter"].Vessel.Atmosphere)));
-                Add("orbiter", "Bring the lunar train to the Mun",
-                    "Insert into Mun orbit. At zero throttle, stage to release both spacecraft and arm their engines. " +
-                    "Board the lander by docking or EVA. Leave the two vessels flying separately.",
+                Add("orbiter", $"Separate and crew {lander} in Mun orbit",
+                    $"Use {transfer} for the Mun transfer and capture. Cut throttle and stage to release both spacecraft. " +
+                    $"Move {landingCrew} into {lander} by docking or EVA. Leave {string.Join(" and ", orbitCrew)} aboard " +
+                    $"{command} and leave the spacecraft separate in orbit.",
                     f => InMunOrbit(f["orbiter"]) && InMunOrbit(f["lander"]) &&
                         !Joined(f["orbiter"], f["lander"]) && HasCrew(f["orbiter"], orbitCrew) &&
-                        HasCrew(f["lander"], landerCrew));
+                        HasCrew(f["lander"], landerCrew),
+                    f => RendezvousReading(f["orbiter"], f["lander"]));
             }
             if (survey)
                 Add("lander", "Drill a polar core",
                     "Right-click the Shackleton Polar Core Sampler on the side of Falcon's landing deck. " +
-                    "Choose Drill a regolith core, then Keep Experiment.",
+                    "Choose Drill a regolith core, then Keep Experiment in the results window.",
                     f => IsOnGround(f["lander"], Mun) && AtSurveySite(f["lander"]) && f["corer"]?.Core == true);
             else
-                Add("lander", "Land the assigned crew on the Mun", "Fly the lander down and leave the command pilot in Mun orbit.",
+                Add("lander", $"Land {lander} on the Mun",
+                    $"Touch down with {landingCrew} aboard {lander}. Leave {command} in Mun orbit. " +
+                    "Wait for the touchdown check before releasing the landing platform.",
                     f => IsOnGround(f["lander"], Mun) && HasCrew(f["lander"], landerCrew) &&
                         InMunOrbit(f["orbiter"]) && !Joined(f["lander"], f["orbiter"]) &&
                         HasCrew(f["orbiter"], orbitCrew));
             Add("lander", "Return the ascent cabin to Mun orbit",
-                survey ? "Send one Kerbal on EVA. Right-click the sampler, choose Take the core, and board Falcon. " +
-                    "At zero throttle, stage away the landing deck. Throttle up once clear and establish Mun orbit." :
-                    "At zero throttle, stage away the landing deck. Check the orange delta-v total below staging, " +
-                    "then throttle up once clear and establish a low Mun orbit.",
+                survey ? "Send one Kerbal on EVA. Right-click the sampler, choose Take the core, then board Falcon " +
+                    "with the sample before cutting throttle and staging away the deck. Throttle up once clear and circularize." :
+                    $"Cut throttle and stage away {lander}'s landing platform. Wait until it clears the engine, " +
+                    "then throttle up, climb and circularize in Mun orbit.",
                 f => InMunOrbit(f["lander"]) && HasCrew(f["lander"], landerCrew) && !Joined(f["lander"], f["descent"]));
-            Add("lander", "Rendezvous with the command ship",
-                "Match orbits and approach at low relative speed. Dock at the nose port or bring the cabins close for an EVA transfer.",
+            Add("lander", $"Rendezvous with {command}",
+                $"Target {command} in map view and match its orbit. Switch the navball to Target and brake your " +
+                "relative speed. Approach the nose port for docking or stop nearby for EVA.",
                 f => InMunOrbit(f["lander"]) && InMunOrbit(f["orbiter"]) &&
-                    (CloseInOrbit(f["lander"], f["orbiter"]) || HasCrew(f["orbiter"], returnCrew)));
-            Add("orbiter", survey ? "Move the crew and core into Endeavour" : "Reunite the crew",
-                survey ? "Move both Kerbals into Endeavour. On EVA, use Store samples on its command module." :
-                    "Move the landing crew into the return cabin through the docking port or board it on EVA.",
-                f => InMunOrbit(f["orbiter"]) && CabinReady(f["orbiter"], returnCrew, survey));
-            Add("orbiter", "Leave the lander in Mun orbit", "Undock if the cabins are joined, then use the service engine for the Kerbin return.",
+                    (CloseInOrbit(f["lander"], f["orbiter"]) || HasCrew(f["orbiter"], returnCrew)),
+                f => RendezvousReading(f["lander"], f["orbiter"]));
+            Add("orbiter", survey ? "Move the crew and core into Endeavour" : $"Bring the landing crew into {command}",
+                survey ? "Move both Falcon crew into Endeavour. Have the Kerbal carrying the core use Store samples on " +
+                    "Endeavour's command module while on EVA. Confirm it under Review samples." :
+                    $"Bring {landingCrew} aboard {command}. Use Transfer Crew while docked, or fly from {lander} on " +
+                    $"EVA and press B at {command}'s hatch. This checks off with everyone in the return cabin.",
+                f => InMunOrbit(f["orbiter"]) && CabinReady(f["orbiter"], returnCrew, survey),
+                f => RendezvousReading(f["lander"], f["orbiter"]));
+            Add("orbiter", $"Leave {lander} in Mun orbit",
+                $"Use Undock at the port if the cabins are joined. In {command}, keep the service section for the Kerbin return burn.",
                 f => InMunOrbit(f["orbiter"]) && !Joined(f["orbiter"], f["lander"]) &&
                     CabinReady(f["orbiter"], returnCrew, survey));
             AddReentry(returnCrew, survey);
@@ -322,14 +349,19 @@ namespace FAMSeasons
         private void AddReentry(string[] crew, bool survey)
         {
             ReturnsToKerbin = true;
-            Add("orbiter", "Set up atmospheric entry", "Aim for a 36 km Kerbin periapsis. The approach registers in Kerbin's SOI.",
+            Add("orbiter", "Set up the Kerbin entry approach",
+                "Use the service engine to leave the Mun. In Kerbin's sphere of influence, aim for a 36 km periapsis " +
+                "and save while the capsule is still above the atmosphere.",
                 f => OutsideKerbinAtmosphere(f["orbiter"]) && f["orbiter"].Vessel.Periapsis >= 0 &&
                     f["orbiter"].Vessel.Periapsis < f["orbiter"].Vessel.Atmosphere);
-            Add("orbiter", "Separate the service section", "At zero throttle above 70 km, release the ring below the cabin. Set Surface retrograde.",
+            Add("orbiter", "Separate the service section before entry",
+                "Above 70 km, cut throttle and stage the ring below the cabin. Switch the navball to Surface and point retrograde.",
                 f => OutsideKerbinAtmosphere(f["orbiter"]) && !Joined(f["orbiter"], f["service"]) &&
                     !Joined(f["orbiter"], f["lander"]) && CabinReady(f["orbiter"], crew, survey));
             Add("orbiter", survey ? "Touch down with the crew and core" : "Bring the crew safely home",
-                "Hold the heat shield into the airflow. Stage the chutes when safe, then land or splash down on Kerbin.",
+                "Hold the heat shield into the airflow. Stage both chutes when their indicators show safe deployment. " +
+                (survey ? "After touchdown, use the checklist to switch to Jamestown." :
+                    "After landing or splashdown, choose Recover Vessel."),
                 f => f["orbiter"]?.Vessel.Body == Kerbin && (f["orbiter"].Vessel.Landed || f["orbiter"].Vessel.Splashed) &&
                     CabinReady(f["orbiter"], crew, survey) && !Joined(f["orbiter"], f["service"]));
         }
@@ -337,14 +369,15 @@ namespace FAMSeasons
         private void AddJamestown()
         {
             Add("habitat", "Land at the Shackleton site",
-                "Fly the uncrewed Jamestown habitat down from Mun orbit using its four-engine landing platform. " +
-                "Set all four pads on level ground within 1.2 km of the Shackleton survey marker (" +
+                "Switch to the empty Jamestown habitat. Use its four landing engines to set the feet on level ground " +
+                "within 1.2 km of the Shackleton survey marker (" +
                 Math.Abs(latitude).ToString("0.####",CultureInfo.InvariantCulture)+"° "+(latitude<0?"S":"N")+", "+
                 Math.Abs(longitude).ToString("0.####",CultureInfo.InvariantCulture)+"° "+(longitude<0?"W":"E")+"). Keep the side stairs attached " +
                 "and leave space at both end ports.",
                 f => IsOnGround(f["habitat"], Mun) && AtSurveySite(f["habitat"]) && f["habitat"].Crew.Length == 0);
             Add("habitat", "Hold the habitat upright and powered",
-                "Remain within 15° of vertical at under 0.5 m/s, with at least 100 ElectricCharge, for 30 seconds.",
+                "Cut throttle and leave the habitat empty. Keep it upright, powered and under 0.5 m/s for 30 seconds. " +
+                "The hold restarts if the base tips or moves.",
                 f =>
                 {
                     var basePart = f["habitat"];
@@ -368,11 +401,15 @@ namespace FAMSeasons
                 "with both Kerbals aboard and at least 180 LiquidFuel and 220 Oxidizer.",
                 f => FerryParked(f) && HasCrew(f["ferry"], crew));
             if (string.IsNullOrEmpty(Milestone))
-                Add("ferry", "Board Jamestown on EVA", "Leave the ferry parked. Lower and lock the frame, deploy the airlock stairs, board the airlock, then transfer into the habitat.",
+                Add("ferry", "Move one Kerbal into the main habitat",
+                    "Lower Jamestown's frame to boarding height, lock the cylinders and deploy the airlock stairs. Go EVA from the parked " +
+                    "LSAM, board the airlock and use Transfer Crew to enter the main habitat.",
                     f => FerryParked(f) && f["habitat"].Upright && f["habitat"].Crew.Any(crew.Contains));
             else
-                Add("ferry", "Board Jamestown on EVA",
-                    $"Lower and lock the frame, turn on Lights and deploy the stairs. Send {crew[1]} through the airlock into the habitat. Leave {crew[0]} at the LSAM controls.",
+                Add("ferry", "Staff the main Jamestown habitat",
+                    $"Lower Jamestown's frame to boarding height, lock the cylinders and deploy the airlock stairs. Send " +
+                    $"{crew[1]} on EVA to board the side airlock. " +
+                    $"Use Transfer Crew to move them into the main habitat. Leave {crew[0]} in the LSAM.",
                     f => FerryParked(f) && f["habitat"].Upright && f["habitat"].Crew.Contains(crew[1]) &&
                         f["ferry"].Crew.Contains(crew[0]));
         }
@@ -383,18 +420,24 @@ namespace FAMSeasons
             Add("ferry", "Intercept Osprey in Mun orbit",
                 "Take off from Jamestown in the same LSAM. In map view, target Apollo 24 Osprey, " +
                 "match its orbital plane and close within 150 m.",
-                f => InMunOrbit(f["ferry"]) && InMunOrbit(f["orbiter"]) && CloseInOrbit(f["ferry"], f["orbiter"]));
-            Add("ferry", "Dock the LSAM with Osprey", "Match speeds, target the nose port and dock.",
-                f => InMunOrbit(f["ferry"]) && Joined(f["ferry"], f["orbiter"]));
-            Add("ferry", "Refuel Osprey and take the survivor",
-                $"Move {survivor[0]} into the empty LSAM seat. Transfer at least 18 LiquidFuel and 22 Oxidizer " +
-                "to Osprey's service module, then undock.",
+                f => InMunOrbit(f["ferry"]) && InMunOrbit(f["orbiter"]) && CloseInOrbit(f["ferry"], f["orbiter"]),
+                f => RendezvousReading(f["ferry"], f["orbiter"]));
+            Add("ferry", "Dock the LSAM to Osprey's nose port",
+                "Choose Control From Here on the LSAM port and Set as Target on Osprey's port. " +
+                "Hold attitude with SAS and translate slowly with RCS until the ports capture.",
+                f => InMunOrbit(f["ferry"]) && Joined(f["ferry"], f["orbiter"]),
+                f => RendezvousReading(f["ferry"], f["orbiter"]));
+            Add("ferry", "Refuel Osprey and take the survivor aboard the LSAM",
+                $"Move {survivor[0]} into the empty LSAM seat. While docked, transfer at least 18 LiquidFuel and " +
+                "22 Oxidizer into Osprey's service module, then choose Undock at the port.",
                 f => InMunOrbit(f["orbiter"]) && Joined(f["service"], f["orbiter"]) &&
                     f["service"].LiquidFuel >= 18 && f["service"].Oxidizer >= 22 &&
                     InMunOrbit(f["ferry"]) && !Joined(f["orbiter"], f["ferry"]) && HasCrew(f["ferry"], survivor));
             Add("ferry", "Land the survivor by Jamestown", "Return the LSAM to the Mun and park within 200 m of the habitat.",
                 f => BesideHabitat(f) && HasCrew(f["ferry"], survivor));
-            Add("ferry", "Bring the survivor into Jamestown", $"Send {survivor[0]} on EVA from the LSAM and board Jamestown.",
+            Add("ferry", "Bring the survivor into the main habitat",
+                $"Send {survivor[0]} on EVA from the landed LSAM. Board Jamestown and transfer them from the airlock " +
+                "into the main habitat to finish the rescue.",
                 f => BesideHabitat(f) && f["habitat"].Upright && HasCrew(f["habitat"], survivor));
         }
 
@@ -421,6 +464,15 @@ namespace FAMSeasons
         private static bool CloseInOrbit(ScenarioPart ferry, ScenarioPart target) =>
             Joined(ferry, target) || (ferry.Vessel.Loaded && target.Vessel.Loaded &&
                 Vector3d.Distance(ferry.Vessel.Position, target.Vessel.Position) <= 150);
+
+        private static string RendezvousReading(ScenarioPart ship, ScenarioPart target)
+        {
+            if (!InMunOrbit(ship) || !InMunOrbit(target) || Joined(ship, target)) return "";
+            double range = Vector3d.Distance(ship.Vessel.Position, target.Vessel.Position);
+            double speed = (ship.Vessel.OrbitalVelocity - target.Vessel.OrbitalVelocity).magnitude;
+            string distance = range >= 1000 ? $"{range / 1000:0.00} km" : $"{range:0} m";
+            return $"Range {distance}   Relative speed {speed:0.0} m/s";
+        }
 
         private static bool BesideHabitat(ScenarioFrame f) =>
             IsOnGround(f["ferry"], Mun) && IsOnGround(f["habitat"], Mun) && !Joined(f["ferry"], f["habitat"]) &&

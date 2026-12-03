@@ -4,6 +4,7 @@ using System.Linq;
 using Contracts;
 using ContractConfigurator;
 using ContractConfigurator.Parameters;
+using HarmonyLib;
 using UnityEngine;
 
 namespace FAMSeasons
@@ -11,18 +12,27 @@ namespace FAMSeasons
     [KSPAddon(KSPAddon.Startup.Instantly, true)]
     public sealed class FAMLunarCareer : MonoBehaviour
     {
+        private const string BriefingPatch = "fam.seasons.career.briefing";
         private ConfiguredContract flight;
         private uint ascentCabin;
         private float nextCheck;
         private Guid recoveredFlight;
+        private Harmony briefingLoader;
 
         private void Awake()
         {
             DontDestroyOnLoad(gameObject);
             GameEvents.onGameStateLoad.Add(ReadRecovery);
+            var load = AccessTools.Method(typeof(Contract), nameof(Contract.Load), new[] {typeof(Contract), typeof(ConfigNode)});
+            briefingLoader = new Harmony(BriefingPatch);
+            briefingLoader.Patch(load, prefix: new HarmonyMethod(typeof(FAMLunarCareer), nameof(ReadBriefing)));
         }
 
-        private void OnDestroy() => GameEvents.onGameStateLoad.Remove(ReadRecovery);
+        private void OnDestroy()
+        {
+            GameEvents.onGameStateLoad.Remove(ReadRecovery);
+            briefingLoader?.UnpatchAll(BriefingPatch);
+        }
 
         private void ReadRecovery(ConfigNode state)
         {
@@ -51,6 +61,40 @@ namespace FAMSeasons
                     break;
                 }
             }
+        }
+
+        // KSP reads contracts before the game-state load event. Set the text before stock deserializes the objectives.
+        private static void ReadBriefing(ConfigNode __1) => RefreshBriefing(__1);
+
+        internal static void RefreshBriefing(ConfigNode contract, ConfigNode[] definitions = null)
+        {
+            if (contract?.GetValue("state") != "Active") return;
+            string kind = contract.GetValue("subtype");
+            if (!IsLunar(kind) && kind != "FAMS1JamestownCampaign") return;
+            var definition = (definitions ?? GameDatabase.Instance?.GetConfigNodes("CONTRACT_TYPE"))?
+                .FirstOrDefault(n => n.GetValue("name") == kind);
+            if (definition == null) return;
+            CopyBriefingValue(contract, definition, "description");
+            CopyBriefingValue(contract, definition, "synopsis");
+            RefreshParameters(contract, definition);
+        }
+
+        private static void RefreshParameters(ConfigNode saved, ConfigNode definition)
+        {
+            foreach (var parameter in definition.GetNodes("PARAMETER"))
+            {
+                var match = Child(saved, parameter.GetValue("name"));
+                if (match == null) continue;
+                CopyBriefingValue(match, parameter, "title");
+                CopyBriefingValue(match, parameter, "notes");
+                CopyBriefingValue(match, parameter, "hideChildren");
+                RefreshParameters(match, parameter);
+            }
+        }
+
+        private static void CopyBriefingValue(ConfigNode saved, ConfigNode definition, string key)
+        {
+            if (definition.HasValue(key)) saved.SetValue(key, definition.GetValue(key), true);
         }
 
         private void Update()

@@ -58,7 +58,7 @@ Start aboard **Falcon**, already landed on a sunlit shelf near Shackleton. Right
 
 ![Daylight capture of Falcon beside the in-game checklist for the first sampler objective](jamestown-checklist.jpg)
 
-Return the sample aboard **Endeavour**. Next, fly the uncrewed **Jamestown** habitat down from Mun orbit. Land the **LSAM** beside it, board the habitat on EVA, then launch that same LSAM to rescue Ellyn. The checklist names the current craft and offers **Switch to** at a safe point. Jamestown and the ferry keep their positions, crew, and supplies between objectives.
+Bring the sample down to Kerbin aboard **Endeavour**. In the scenario the checklist then offers **Switch to Jamestown** so you can land the habitat from Mun orbit. Land the **LSAM** beside it, board the habitat on EVA, then launch that same LSAM to rescue Ellyn. Jamestown and the ferry keep their positions, crew, and supplies between objectives.
 
 ### Into the Crater
 
@@ -135,10 +135,12 @@ The in-flight **Mission Checklist** highlights the next objective and marks it c
 | Scenario | What the checklist verifies |
 | --- | --- |
 | Red Mun | Launch N1 from the pad, crew the LK in Mun orbit, land, then reunite by docking or EVA and bring both Kerbals home. |
-| Apollo 11 | Launch Saturn V, crew Eagle in Mun orbit, land and redock, then bring all three crew home. |
+| Apollo 11 | Launch Saturn V, crew Eagle in Mun orbit, land, then reunite by docking or EVA and bring all three crew home. |
 | Jamestown Campaign | Bring back Falcon's core, land the habitat upright and powered within 1.2 km of the site, and park the two-seat crew beside it with rescue fuel. Fly the same LSAM to Osprey, refuel its service module, and bring Ellyn into Jamestown. |
 
-The Kerbin objectives finish at safe touchdown or splashdown with the crew and any required sample in the return cabin. Use **Recover Vessel** to close out the flight.
+After Red Mun and Apollo 11 touch down or splash down, use **Recover Vessel**. When Endeavour returns with the core in the Jamestown scenario, the checklist offers **Switch to Jamestown** to continue the campaign.
+
+In Career, expand the current objective in the **Contracts** panel for the action and its conditions. After landing or splashing down with the required crew or sample, use **Recover Vessel** to earn the contract credit.
 
 ## Season 1 flight reel
 
